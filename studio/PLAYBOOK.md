@@ -25,14 +25,26 @@ Captions: hook line + one-line payoff + "Free at plair.dev" (Instagram: "plair.d
 (#discord #discordserver #discordbot + topic tags like #gaming #discordtips #discordmod). YouTube title under 70 chars, ends with #shorts.
 
 ## Owner's preferences (important)
-- **No music.** Sound effects only (`sfx.py`), on every action: pops, whooshes, key clicks, thuds, low chimes.
-- **No high-pitched sounds.** Keep sfx.py as is (low dings, soft wooden ticks, low-pass at 4.5 kHz). Don't add bright/beepy sounds.
-- No voiceover. On-screen text only.
+- **No music.** Sound effects (`sfx.py`) on every action: pops, whooshes, key clicks, thuds, low chimes.
+- **No high-pitched sounds.** Keep sfx.py as is (low dings, soft wooden ticks, low-pass at 4.5 kHz). Don't add bright/beepy sounds. Pip's voice only mildly pitched (+3 semitones, as tts.py does), never chipmunk.
 - Posting time 18:00 Oslo. Daily approval message around 10:40.
+
+## Creative freedom (owner said so on 2026-12-06)
+The owner wants us to experiment to get engagement. Allowed and encouraged:
+- **Own styles**: try new formats, layouts, pacing, skits, memes, POV jokes, quizzes ("guess the setup"), countdowns. Don't make every video look like the first one.
+- **AI voices** (`tts.py`, Kokoro, runs locally): narrator voices am_puck / af_heart / am_michael / af_bella, or Pip's voice (`pip` flag).
+  Mix it up: some days voice, some days text-only. Always also show the words on screen (most people watch muted).
+  Mix voice with sfx: `ffmpeg -i fx.wav -i voice.wav -filter_complex "[1]adelay=1200|1200[v];[0][v]amix=inputs=2:normalize=0" out.wav`
+  (voice at full level, sfx under it). The posts already set isAiGenerated: true.
+- **Pip instead of the logo at special moments**: e.g. the P in the logo pops and turns into Pip, Pip peeks out from behind the logo on the end card,
+  Pip takes over the corner logo when something big happens, Pip reacts to the viewer ("comment your server name"). 
+- **Seasonal/special times**: December = Christmas (Pip with a Santa hat, snow), New Year countdown, Halloween, Plair updates/version releases.
+- **Engagement hooks**: ask a question in the caption or on screen ("Which template would you pick?"), "part 2?" endings, "comment X" prompts.
+Rules that stay: only show real Plair features, no real people/brands/characters, no copyrighted music, keep it friendly. Note in LOG.md what style was tried.
 
 ## Making a video
 Tools: `render.py` (Playwright + Chrome → mp4, 1080x1920, 30 fps), `lib.js` (helpers, Pip, logo, end card), `base.css` (brand look), `sfx.py`.
-Setup in a fresh session: `apt-get install -y fonts-noto-color-emoji` (emoji), Playwright + /usr/bin/google-chrome, numpy, scipy, ffmpeg.
+Setup in a fresh session: `apt-get install -y fonts-noto-color-emoji` (emoji), Playwright + /usr/bin/google-chrome, numpy, scipy, ffmpeg; for voices `pip install --break-system-packages kokoro-onnx soundfile` (tts.py downloads the model from GitHub).
 
 1. Copy the newest page in `studio/videos/` as a starting point. A page defines `window.seek(t)` that draws the frame at time t.
 2. Check stills first: `python render.py videos/X.html /tmp/x.mp4 0 1.5 5 9 12 15` → `stills/` (look at them).
