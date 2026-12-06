@@ -1,0 +1,2 @@
+pop@0.0:5 swoosh@0.3 whoosh@1.3 thud@2.1 pop@3.0:2 swoosh@3.1 pop@4.9:3 pop@5.5:4 swoosh@6.0 pop@7.6:2 pop@8.0:1 pop@8.4:0 glitch@8.9 whoosh@9.0 pop@9.6:5 whoosh@10.2 pop@10.6:3 riser@12.9:0.7 whoosh@13.2 sparkle@13.35 boing@14.1
+voice (tts.py af_heart): v4a@0.4 'Watch this. Join one channel...' | v4b@3.0 'and you get your own voice room.' | v4c@7.4 'Everyone leaves, and it deletes itself.' | v4d@10.6 'No more empty voice channels.'
