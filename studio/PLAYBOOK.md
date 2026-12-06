@@ -3,13 +3,16 @@
 Every day one short vertical video about Plair goes to YouTube Shorts, TikTok and Instagram Reels through Buffer.
 The owner approves each video before it is scheduled. Nothing is posted without an explicit "yes" from the owner in chat.
 
-## Daily flow
-1. Make today's video (see "Making a video"). Pick a concept not in `LOG.md`.
-2. Push the mp4 to this repo as `videos/YYYY-MM-DD-<slug>.mp4` and its page as `studio/videos/YYYY-MM-DD-<slug>.html`.
-3. Send the mp4 to the owner (SendUserFile) with the captions, and send a push notification. Ask: reply "yes" to post today at 18:00 Oslo time.
-4. On "yes": create 3 Buffer posts (below) with `mode: customScheduled`, `dueAt: YYYY-MM-DDT18:00:00+01:00` (use +02:00 in summer time; check get_account currentTime).
-   On change requests: change it, re-push, re-send, ask again. No answer = nothing is posted.
-5. Add a line to `LOG.md` (date, slug, concept, status).
+## Weekly flow (every Sunday, done by 11:00 Oslo)
+One video per day, Monday to Sunday, posted at 18:00 Oslo. All 7 are made in one batch on Sunday morning.
+1. Make 7 videos for the coming Monday-Sunday (see "Making a video"). Each a different concept/style, none already in `LOG.md`. Skip any date that already has a row in LOG.md.
+2. Push each mp4 as `videos/YYYY-MM-DD-<slug>.mp4` (date = the day it will post) and its page as `studio/videos/YYYY-MM-DD-<slug>.html`.
+3. Send all 7 to the owner (SendUserFile) with a numbered list: day, concept, caption, YouTube title. Push notification: "This week's 7 videos are ready". Ask the owner to go through them and say yes / what to change per video.
+4. Schedule only the videos the owner approves: 3 Buffer posts each, `mode: customScheduled`, `dueAt: <its day>T18:00:00+01:00` (+02:00 in summer time; check get_account currentTime).
+   Change requests: change, re-push, re-send that video, ask again. Unapproved videos are not posted.
+5. Add a row per video to `LOG.md` (date, slug, concept, style, status).
+
+A separate daily task at about 18:12 checks Buffer and tells the owner when that day's video went live (or failed).
 
 ## Buffer (organization "My organization", id 6b14d886f4c7640bdccb5a2d)
 | Platform | channelId | metadata |
@@ -19,7 +22,7 @@ The owner approves each video before it is scheduled. Nothing is posted without 
 | Instagram (plaircontact, business) | 6b14db685ead0a865d2bdd9b | `instagram: {type: "reel", shouldShareToFeed: true, isAiGenerated: true}` |
 
 `schedulingType: "automatic"`. Video asset URL: `https://raw.githubusercontent.com/PlairDiscordbot/plair-media/main/videos/<file>.mp4`.
-Free plan: max 10 queued posts per channel.
+Free plan: max 10 queued posts per channel (a week of 7 fits).
 
 Captions: hook line + one-line payoff + "Free at plair.dev" (Instagram: "plair.dev (link in bio)") + 4-5 hashtags
 (#discord #discordserver #discordbot + topic tags like #gaming #discordtips #discordmod). YouTube title under 70 chars, ends with #shorts.
@@ -28,7 +31,7 @@ Captions: hook line + one-line payoff + "Free at plair.dev" (Instagram: "plair.d
 - **No music.** Sound effects (`sfx.py`) on every action: pops, whooshes, key clicks, thuds, low chimes.
 - **No high-pitched sounds.** Keep sfx.py as is (low dings, soft wooden ticks, low-pass at 4.5 kHz). Don't add bright/beepy sounds.
 - **Pip has no voice.** Pip only "talks" in text: speech bubbles, signs, chat messages. Never give Pip a spoken voice.
-- Posting time 18:00 Oslo. Daily approval message around 10:40.
+- Posting time 18:00 Oslo. Weekly batch of 7 ready by 11:00 on Sunday; a "video is live" update each day after 18:00.
 
 ## Creative freedom (owner said so on 2026-12-06)
 The owner wants us to experiment to get engagement. Allowed and encouraged:
