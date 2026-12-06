@@ -1,0 +1,64 @@
+# Plair daily video playbook
+
+Every day one short vertical video about Plair goes to YouTube Shorts, TikTok and Instagram Reels through Buffer.
+The owner approves each video before it is scheduled. Nothing is posted without an explicit "yes" from the owner in chat.
+
+## Daily flow
+1. Make today's video (see "Making a video"). Pick a concept not in `LOG.md`.
+2. Push the mp4 to this repo as `videos/YYYY-MM-DD-<slug>.mp4` and its page as `studio/videos/YYYY-MM-DD-<slug>.html`.
+3. Send the mp4 to the owner (SendUserFile) with the captions, and send a push notification. Ask: reply "yes" to post today at 18:00 Oslo time.
+4. On "yes": create 3 Buffer posts (below) with `mode: customScheduled`, `dueAt: YYYY-MM-DDT18:00:00+01:00` (use +02:00 in summer time; check get_account currentTime).
+   On change requests: change it, re-push, re-send, ask again. No answer = nothing is posted.
+5. Add a line to `LOG.md` (date, slug, concept, status).
+
+## Buffer (organization "My organization", id 6b14d886f4c7640bdccb5a2d)
+| Platform | channelId | metadata |
+|---|---|---|
+| YouTube (Plair) | 6b14d93f5ead0a865d2bcff8 | `youtube: {type: "short", title: "<title> #shorts", categoryId: "28", madeForKids: false, privacy: "public", isAiGenerated: true}` |
+| TikTok (plairbot) | 6b14d9565ead0a865d2bd08e | `tiktok: {isAiGenerated: true}` |
+| Instagram (plaircontact, business) | 6b14db685ead0a865d2bdd9b | `instagram: {type: "reel", shouldShareToFeed: true, isAiGenerated: true}` |
+
+`schedulingType: "automatic"`. Video asset URL: `https://raw.githubusercontent.com/PlairDiscordbot/plair-media/main/videos/<file>.mp4`.
+Free plan: max 10 queued posts per channel.
+
+Captions: hook line + one-line payoff + "Free at plair.dev" (Instagram: "plair.dev (link in bio)") + 4-5 hashtags
+(#discord #discordserver #discordbot + topic tags like #gaming #discordtips #discordmod). YouTube title under 70 chars, ends with #shorts.
+
+## Owner's preferences (important)
+- **No music.** Sound effects only (`sfx.py`), on every action: pops, whooshes, key clicks, thuds, low chimes.
+- **No high-pitched sounds.** Keep sfx.py as is (low dings, soft wooden ticks, low-pass at 4.5 kHz). Don't add bright/beepy sounds.
+- No voiceover. On-screen text only.
+- Posting time 18:00 Oslo. Daily approval message around 10:40.
+
+## Making a video
+Tools: `render.py` (Playwright + Chrome → mp4, 1080x1920, 30 fps), `lib.js` (helpers, Pip, logo, end card), `base.css` (brand look), `sfx.py`.
+Setup in a fresh session: `apt-get install -y fonts-noto-color-emoji` (emoji), Playwright + /usr/bin/google-chrome, numpy, scipy, ffmpeg.
+
+1. Copy the newest page in `studio/videos/` as a starting point. A page defines `window.seek(t)` that draws the frame at time t.
+2. Check stills first: `python render.py videos/X.html /tmp/x.mp4 0 1.5 5 9 12 15` → `stills/` (look at them).
+3. Render: `python render.py videos/X.html X_video.mp4 <seconds>` (15-20 s).
+4. Sound: `python sfx.py X.wav <seconds> pop@0.0:5 swoosh@0.15 key@3.8 ... sparkle@13.35` — one cue per thing that moves.
+   Cues: whoosh, swoosh, pop:n (n = pitch step 0-7), key, enter, tick, thud, ding, chime:n, boing, glitch, riser:len, sparkle.
+5. Mux: `ffmpeg -i X_video.mp4 -i X.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest out.mp4`.
+6. Save the sfx cue list in `studio/videos/<same name>.sfx.txt`.
+
+Style: dark navy + dotted grid, Inter font, cyan→indigo→violet gradient text (`.grad`), teal pills, Plair logo top left,
+Pip the mascot (`makePip`, moods: hi, idle, think, yay, oops, sleep, point, lost). Big hook text in the first second.
+Keep important things out of the bottom 300 px (app buttons cover it). Always end with the shared end card (`END_HTML` + `endCard`).
+
+## What Plair does (only show real features)
+- `/setup` one-click server setup: templates gaming, streamer, community, study. Roles, channels, permissions, rules channel. Own fonts, separators, emojis. Backup before every change. Never deletes anything.
+- Tickets with a panel, FAQ smart answers, ticket ratings.
+- Automod: scam links, invite ads, spam (deletes the whole spam burst). Warnings, timeouts, bans with case numbers, automatic punishments.
+- Verification (button or captcha) and anti-raid: locks the server and removes raid accounts. Anti-nuke counts mass bans/kicks and undoes them.
+- Levels & XP with role rewards, /rank, /leaderboard.
+- Voice rooms: join one channel, get your own room, deleted when empty.
+- Community: announcements (scheduled/repeating), giveaways, suggestions with voting, self-roles/reaction roles, welcome messages, member count channel, lockdown.
+- Stream alerts for Twitch/YouTube (Premium). AI answers in tickets (Premium/Pro).
+- Backups (restore channels and roles in one click), logs, insights. Dashboard at plair.dev with an emoji picker on every text field.
+- 9 languages. Free plan covers setup, safety and community.
+
+## Concept ideas (rotate formats)
+before/after server · raid stopped live · "POV: you're a mod at 3am" · ticket answered by itself · levels/XP role-up · voice room appears and vanishes ·
+"3 bots you can replace with one" · Pip skit (Pip sleeps, raid hits, Pip wakes up) · tip of the day (e.g. hide staff channels) ·
+backup saves the day · scam link deleted · giveaway in 10 seconds · update/changelog spotlight · "rate my server setup" · templates compared.

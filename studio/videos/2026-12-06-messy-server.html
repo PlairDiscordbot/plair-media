@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script>
+<style>
+#hook { top: 230px; font-size: 92px; }
+#hook2 { top: 230px; font-size: 92px; }
+#mess { left: 110px; top: 520px; width: 860px; padding: 34px 26px; }
+#mess .chan { color: #e2e8f0; }
+#good { left: 110px; top: 470px; width: 860px; padding: 30px 26px 36px; }
+#good .title { font-size: 40px; font-weight: 800; color: #fff; padding: 0 12px 10px; border-bottom: 2px solid rgba(148,163,184,.15); }
+#bar { left: 110px; top: 1560px; width: 860px; height: 120px; border-radius: 28px; background: #1e293b; border: 2px solid rgba(148,163,184,.2);
+  display: flex; align-items: center; padding: 0 36px; font-size: 44px; color: #fff; font-weight: 600; }
+#bar .slash { color: #a5b4fc; font-weight: 800; }
+#bar .opt { background: rgba(99,102,241,.3); border-radius: 10px; padding: 4px 14px; margin-left: 14px; color: #c7d2fe; font-size: 38px; }
+#caret { display: inline-block; width: 4px; height: 52px; background: #fff; margin-left: 6px; }
+#timer { top: 380px; }
+#done { left: 0; right: 0; text-align: center; top: 1000px; transform-origin: center; white-space: nowrap; }
+#done span { display: inline-block; background: #2dd4bf; color: #0b1124; font-weight: 800; font-size: 84px; padding: 22px 44px; border-radius: 26px; transform: rotate(-5deg); box-shadow: 0 20px 60px rgba(45,212,191,.35); }
+#checks { top: 1560px; display: flex; justify-content: center; gap: 22px; }
+.ck { background: rgba(52,211,153,.14); border: 2px solid rgba(52,211,153,.5); color: #6ee7b7; font-size: 40px; }
+#pip { left: 700px; top: 1180px; }
+</style></head><body>
+<div id="hook" class="abs center h">Your Discord server<br>right now 💀</div>
+<div id="hook2" class="abs center h" style="opacity:0">Pip, fix it. <span class="grad">Please.</span></div>
+
+<div id="mess" class="abs card">
+  <div class="chan"><b>#</b>general</div>
+  <div class="chan"><b>#</b>general-2</div>
+  <div class="chan"><b>#</b>general-OLD-dont-use</div>
+  <div class="chan"><b>#</b>new-channel</div>
+  <div class="chan"><b>#</b>memes-real</div>
+  <div class="chan"><b>#</b>asdfgh</div>
+  <div class="chan"><b>#</b>rules?? (empty)</div>
+  <div class="chan"><b>#</b>bot-spam-3</div>
+  <div class="chan"><b>#</b>who-made-this</div>
+  <div class="chan"><b>🔊</b>vc 1</div>
+  <div class="chan"><b>🔊</b>vc 1 (new)</div>
+</div>
+
+<div id="good" class="abs card" style="opacity:0">
+  <div class="title">🎮 My Gaming Server</div>
+  <div class="cat g">📌 INFO</div>
+  <div class="chan g"><b>#</b>rules</div>
+  <div class="chan g"><b>#</b>announcements</div>
+  <div class="chan g"><b>#</b>welcome</div>
+  <div class="cat g">💬 COMMUNITY</div>
+  <div class="chan g"><b>#</b>general</div>
+  <div class="chan g"><b>#</b>looking-for-group</div>
+  <div class="chan g"><b>#</b>clips-and-highlights</div>
+  <div class="cat g">🎮 VOICE</div>
+  <div class="chan g"><b>🔊</b>Lobby</div>
+  <div class="chan g"><b>🔊</b>Squad 1</div>
+  <div class="cat g">🛡️ STAFF</div>
+  <div class="chan g"><b>#</b>staff-chat</div>
+</div>
+
+<div id="timer" class="abs center" style="opacity:0"><span class="pill" style="border:3px solid #2dd4bf;color:#5eead4;background:rgba(45,212,191,.1)">⏱ <span id="tt">00:00</span></span></div>
+
+<div id="bar" class="abs" style="opacity:0"><span id="typed"></span><span id="caret"></span></div>
+<div id="done" class="abs" style="opacity:0"><span>Done in 9 seconds.</span></div>
+<div id="checks" class="abs center" style="opacity:0;left:0;right:0">
+  <span class="pill ck c1">✓ Roles</span><span class="pill ck c2">✓ Permissions</span><span class="pill ck c3">✓ Rules</span>
+</div>
+<div id="pip" class="abs" style="opacity:0"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const setPip = makePip('#pip', 300);
+const setEndPip = makePip('#endpip', 230);
+const CMD = '/setup';
+window.seek = function (t) {
+  // hook
+  const h = $('#hook');
+  pop(h, t, 0.0, { d: 0.5, out: 3.0 });
+  // messy card with jitter
+  const m = $('#mess');
+  const mi = prog(t, 0.15, 0.6), mo = prog(t, 5.4, 6.0);
+  const jit = t < 5.4 ? Math.sin(t * 37) * 4 * prog(t, 0.6, 1.2) : 0;
+  m.style.opacity = Math.min(mi, 1 - mo);
+  m.style.transform = `translate(${jit + eIn(mo) * -1100}px, ${(1 - eOut(mi)) * 80}px) rotate(${Math.sin(t * 23) * 0.8 * (t < 5.4 ? 1 : 0) - mo * 12}deg)`;
+  $$('#mess .chan').forEach((c, i) => { c.style.transform = `translateX(${Math.sin(t * 9 + i * 2) * 10 * prog(t, 1, 1.5)}px)`; });
+  // second hook
+  pop($('#hook2'), t, 3.1, { out: 5.7 });
+  // Pip
+  const pipEl = $('#pip');
+  setPip(t < 3.6 ? 'oops' : t < 5.4 ? 'think' : t < 10.8 ? 'point' : 'yay');
+  pop(pipEl, t, 1.6, { out: 13.0 });
+  if (t > 5.4 && t < 11) pipEl.style.transform += ` translateY(${Math.sin(t * 6) * 10}px)`;
+  if (t >= 10.8) pipEl.style.transform += ` translateY(${-Math.abs(Math.sin((t - 10.8) * 7)) * 50}px)`;
+  // command bar + typing
+  const bar = $('#bar');
+  bar.style.opacity = Math.min(prog(t, 3.4, 3.7), 1 - prog(t, 6.0, 6.3));
+  const n = Math.floor(clamp((t - 3.8) / 0.12, 0, CMD.length));
+  const opt = t > 4.7 ? '<span class="opt">template: gaming</span>' : '';
+  $('#typed').innerHTML = `<span class="slash">${CMD.slice(0, n)}</span>${opt}`;
+  $('#caret').style.opacity = Math.floor(t * 3) % 2 ? 1 : 0;
+  if (t > 5.1 && t < 5.4) bar.style.transform = `scale(${1 - 0.04 * Math.sin(prog(t, 5.1, 5.4) * Math.PI)})`;
+  // organized server
+  const g = $('#good');
+  g.style.opacity = Math.min(prog(t, 5.9, 6.3), 1 - prog(t, 13.0, 13.4));
+  g.style.transform = `translateY(${(1 - eOut(prog(t, 5.9, 6.4))) * 120}px)`;
+  $$('#good .g').forEach((c, i) => pop(c, t, 6.3 + i * 0.32, { d: 0.35, dy: 30, scale: false }));
+  // timer
+  const tm = $('#timer');
+  tm.style.opacity = Math.min(prog(t, 5.9, 6.2), 1 - prog(t, 13.0, 13.3));
+  const secs = Math.min(9, Math.max(0, Math.floor((t - 6.0) * 1.9)));
+  $('#tt').textContent = '00:0' + secs;
+  // done stamp + checks
+  const d = $('#done');
+  const dp = prog(t, 10.6, 10.95);
+  d.style.opacity = Math.min(dp * 2, 1 - prog(t, 13.0, 13.3));
+  d.style.transform = `scale(${mix(2.2, 1, eOut(dp))})`;
+  $('#checks').style.opacity = 1 - prog(t, 13.0, 13.3);
+  ['.c1', '.c2', '.c3'].forEach((s, i) => pop($('#checks ' + s), t, 11.2 + i * 0.25));
+  // end
+  setEndPip('yay');
+  endCard(t, 13.3);
+  pop($('#endpip'), t, 14.2, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>
