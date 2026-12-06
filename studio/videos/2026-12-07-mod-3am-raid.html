@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script>
+<style>
+#hook { top: 220px; font-size: 84px; }
+#hook2 { top: 220px; font-size: 84px; }
+#clock { top: 450px; }
+#clock .pill { background: rgba(15,23,42,.85); border: 3px solid #475569; color: #e2e8f0; font-size: 46px; }
+#alert { top: 560px; }
+#alert .pill { background: rgba(239,68,68,.16); border: 3px solid #ef4444; color: #fca5a5; font-size: 40px; }
+#chat { left: 70px; top: 660px; width: 940px; height: 580px; padding: 18px 20px; overflow: hidden; }
+#chat .list { position: absolute; left: 20px; right: 20px; bottom: 18px; }
+#chat .chanh { font-size: 34px; color: #94a3b8; font-weight: 800; padding: 6px 12px 14px; border-bottom: 2px solid rgba(148,163,184,.15); position: relative; z-index: 2; background: rgba(21,33,59,1); }
+#pip { left: 380px; top: 1320px; }
+#bub { left: 110px; top: 1262px; }
+#lock { left: 0; right: 0; top: 880px; text-align: center; }
+#lock span { display: inline-block; background: #2dd4bf; color: #0b1124; font-weight: 800; font-size: 70px; padding: 20px 40px; border-radius: 26px; transform: rotate(-4deg); box-shadow: 0 20px 60px rgba(45,212,191,.35); }
+</style></head><body>
+<div id="hook" class="abs center h">POV: you're a Discord<br>mod at <span class="grad">3am</span> 😴</div>
+<div id="hook2" class="abs center h" style="opacity:0">Pip slept through<br>the <span class="grad">whole raid.</span></div>
+<div id="clock" class="abs center"><span class="pill">🌙 <span id="ct">03:00 AM</span></span></div>
+<div id="alert" class="abs center" style="opacity:0"><span class="pill">⚠️ 48 new accounts in 10 seconds</span></div>
+<div id="chat" class="abs card" style="opacity:0"><div class="chanh"># general</div><div class="list" id="list"></div></div>
+<div id="lock" class="abs" style="opacity:0"><span>🔒 Raid stopped</span></div>
+<div id="pip" class="abs" style="opacity:0"></div>
+<div id="bub" class="abs" style="opacity:0"><div class="bubble" style="position:relative">did I miss anything? 🥱</div></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const setPip = makePip('#pip', 320);
+const setEndPip = makePip('#endpip', 230);
+const L = $('#list');
+const RAID = [];
+for (let i = 0; i < 9; i++) RAID.push(msgHTML({ name: 'raid_acc_' + (100 + i * 7), color: '#ef4444', letter: '☠', text: ['JOIN NOW 🔥🔥🔥', 'free stuff here!!!', '@everyone @everyone', 'spam spam spam', 'JOIN NOW 🔥🔥🔥', '😈😈😈😈😈', 'get in here', '@everyone', 'lol'][i], time: '03:0' + (i % 3 + 1) + ' AM' }));
+const BOT = msgHTML({ name: 'Plair', bot: true, color: 'linear-gradient(135deg,#38bdf8,#6366f1,#8b5cf6)', letter: 'P', text: '', time: '03:01 AM',
+  embed: '<div class="embed" style="border-color:#2dd4bf"><div class="et">🛡️ Anti-raid: server locked</div>48 raid accounts removed · messages cleaned<br><span style="color:#94a3b8">Case #212 · logged for the mods</span></div>' });
+L.innerHTML = RAID.map((h) => `<div class="r">${h}</div>`).join('') + `<div class="b">${BOT}</div>`;
+window.seek = function (t) {
+  pop($('#hook'), t, 0, { d: 0.5, out: 9.0 });
+  pop($('#hook2'), t, 9.4, { out: 14.4 });
+  const clk = $('#clock');
+  clk.style.opacity = 1 - prog(t, 14.4, 14.7);
+  $('#ct').textContent = t < 11.6 ? (t < 3 ? '03:00 AM' : '03:01 AM') : '08:00 AM';
+  if (t >= 11.6 && t < 12.0) clk.style.transform = `scale(${1 + 0.15 * Math.sin(prog(t, 11.6, 12.0) * Math.PI)})`; else clk.style.transform = '';
+  // alert
+  const al = $('#alert');
+  al.style.opacity = env(t, 2.4, 6.2, 0.25);
+  al.style.transform = `scale(${1 + 0.05 * Math.sin(t * 18) * (t < 6 ? 1 : 0)})`;
+  // chat
+  const c = $('#chat');
+  c.style.opacity = Math.min(prog(t, 1.6, 2.0), 1 - prog(t, 14.4, 14.7));
+  const shake = t > 2.6 && t < 5.8 ? Math.sin(t * 50) * 6 : 0;
+  c.style.transform = `translate(${shake}px, ${(1 - eOut(prog(t, 1.6, 2.1))) * 80}px)`;
+  const rs = $$('#list .r');
+  rs.forEach((r, i) => {
+    const a = 2.6 + i * 0.33;
+    const gone = prog(t, 6.0 + i * 0.06, 6.3 + i * 0.06);
+    r.style.display = t < a || gone >= 1 ? 'none' : '';
+    r.style.opacity = (1 - gone).toFixed(2);
+    r.style.transform = `translateX(${(1 - eOut(prog(t, a, a + 0.2))) * -60 + gone * 120}px)`;
+    r.style.filter = t > 5.8 ? 'grayscale(1)' : '';
+  });
+  const b = $('#list .b');
+  b.style.display = t < 5.9 ? 'none' : '';
+  pop(b, t, 5.9, { dy: 40, scale: false });
+  // lock stamp
+  const lk = $('#lock'); const lp = prog(t, 7.2, 7.5);
+  lk.style.opacity = Math.min(lp * 2, 1 - prog(t, 9.0, 9.3));
+  lk.style.transform = `scale(${mix(2.2, 1, eOut(lp))})`;
+  // pip: sleeps through it, wakes at 8am
+  setPip(t < 12.0 ? 'sleep' : 'hi');
+  const pe = $('#pip');
+  pop(pe, t, 0.3, { out: 14.4 });
+  if (t < 12) pe.style.transform += ` translateY(${Math.sin(t * 2.2) * 8}px) scale(${1 + Math.sin(t * 2.2) * 0.02})`;
+  else pe.style.transform += ` translateY(${-Math.abs(Math.sin((t - 12) * 6)) * 30 * (t < 12.6 ? 1 : 0)}px)`;
+  pop($('#bub'), t, 12.4, { out: 14.4, dy: 30 });
+  setEndPip('sleep');
+  endCard(t, 14.7);
+  pop($('#endpip'), t, 15.5, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>
