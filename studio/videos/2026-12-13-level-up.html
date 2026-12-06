@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script>
+<style>
+.hk { top: 210px; font-size: 84px; }
+#chat { left: 70px; top: 460px; width: 940px; height: 480px; padding: 18px 20px; overflow: hidden; }
+#chat .list { position: absolute; left: 20px; right: 20px; bottom: 14px; }
+.xp { position: absolute; font-size: 48px; font-weight: 800; color: #fbbf24; text-shadow: 0 4px 16px rgba(0,0,0,.6); }
+#hud { left: 70px; top: 980px; width: 940px; padding: 28px 34px; }
+#hud .top { display: flex; justify-content: space-between; font-size: 40px; font-weight: 800; color: #fff; }
+#hud .lv { color: #a5b4fc; }
+#hud .track { margin-top: 18px; height: 44px; border-radius: 22px; background: rgba(148,163,184,.18); overflow: hidden; }
+#fill { height: 100%; border-radius: 22px; background: linear-gradient(90deg, #38bdf8, #6366f1, #a78bfa); }
+#lvup { left: 0; right: 0; top: 600px; text-align: center; }
+#lvup span { display: inline-block; font-size: 130px; font-weight: 800; color: #fde68a; text-shadow: 0 0 40px rgba(251,191,36,.7), 0 8px 0 #b45309; transform: rotate(-4deg); }
+#flash { inset: 0; background: #fde68a; }
+#role { top: 1180px; }
+#role .pill { background: rgba(251,191,36,.16); border: 3px solid #fbbf24; color: #fde68a; font-size: 46px; }
+#cpip { left: 28px; top: 50px; }
+#rank { left: 110px; top: 640px; width: 860px; padding: 34px; display: flex; gap: 30px; align-items: center; }
+#rank .av { width: 150px; height: 150px; border-radius: 50%; background: #ec4899; display: flex; align-items: center; justify-content: center; font-size: 70px; font-weight: 800; color: #fff; border: 6px solid #a78bfa; flex: none; }
+#rank .n { font-size: 52px; font-weight: 800; color: #fff; }
+#rank .s { font-size: 36px; color: #a5b4fc; margin-top: 6px; }
+#rank .track { margin-top: 18px; height: 30px; border-radius: 15px; background: rgba(148,163,184,.18); overflow: hidden; width: 560px; }
+#rank .track div { height: 100%; width: 12%; background: linear-gradient(90deg, #38bdf8, #a78bfa); }
+.cmd { font-size: 40px; font-weight: 800; color: #a5b4fc; }
+#c1 { left: 120px; top: 570px; } #c2 { left: 120px; top: 1000px; }
+#lb { left: 110px; top: 1070px; width: 860px; padding: 20px 30px; }
+#lb .r { display: flex; align-items: center; gap: 24px; font-size: 44px; color: #e2e8f0; padding: 14px 10px; border-radius: 16px; }
+#lb .r .l { margin-left: auto; color: #94a3b8; font-size: 36px; }
+#lb .me { background: rgba(99,102,241,.25); color: #fff; font-weight: 800; }
+</style></head><body>
+<div id="h1" class="abs center h hk">Chatting in your server<br>is now a <span class="grad">game</span> 🎮</div>
+<div id="h2" class="abs center h hk" style="opacity:0">What level are you<br><span class="grad">in your server?</span> 👇</div>
+<div id="chat" class="abs card" style="opacity:0"><div class="list" id="list"></div></div>
+<div id="xps"></div>
+<div id="hud" class="abs card" style="opacity:0"><div class="top"><span class="lv" id="lv">LVL 4</span><span id="xpt">420 / 500 XP</span></div><div class="track"><div id="fill"></div></div></div>
+<div id="flash" class="abs" style="opacity:0"></div>
+<div id="lvup" class="abs" style="opacity:0"><span>LEVEL UP!</span></div>
+<div id="role" class="abs center" style="opacity:0"><span class="pill">🏅 Role unlocked: Regular</span></div>
+<div id="c1" class="abs cmd" style="opacity:0">/rank</div>
+<div id="rank" class="abs card" style="opacity:0"><div class="av">Y</div><div><div class="n">you</div><div class="s">Level 5 · Rank #3 · 510 XP</div><div class="track"><div></div></div></div></div>
+<div id="c2" class="abs cmd" style="opacity:0">/leaderboard</div>
+<div id="lb" class="abs card" style="opacity:0">
+  <div class="r">🥇 kai<span class="l">Level 12</span></div>
+  <div class="r">🥈 mia<span class="l">Level 9</span></div>
+  <div class="r me">🥉 you<span class="l" style="color:#c7d2fe">Level 5</span></div>
+</div>
+<div id="cpip" class="abs" style="opacity:0"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const setCPip = makePip('#cpip', 100);
+const setEndPip = makePip('#endpip', 230);
+const MS = ['gg everyone 🔥', 'who wants to play later?', 'that clip was insane 😂', 'ok one more game', 'good morning chat ☀️'];
+const MT = [0.8, 1.8, 2.8, 3.8, 4.8];
+$('#list').innerHTML = MS.map((m) => `<div class="m">${msgHTML({ name: 'you', color: '#ec4899', letter: 'Y', text: m })}</div>`).join('');
+$('#xps').innerHTML = MT.map(() => '<div class="abs xp">+15 XP</div>').join('');
+const LU = 5.2;
+window.seek = function (t) {
+  pop($('#h1'), t, 0, { d: 0.5, out: 12.1 });
+  pop($('#h2'), t, 12.3, { out: 14.3 });
+  const c = $('#chat');
+  c.style.opacity = Math.min(prog(t, 0.3, 0.6), 1 - prog(t, 7.3, 7.6)) * (1 - 0.75 * prog(t, LU, LU + 0.2));
+  c.style.transform = `translateY(${(1 - eOut(prog(t, 0.3, 0.8))) * 80}px)`;
+  $$('#list .m').forEach((m, i) => { m.style.display = t < MT[i] ? 'none' : ''; pop(m, t, MT[i], { dy: 40, scale: false }); });
+  $$('#xps .xp').forEach((x, i) => {
+    const p = prog(t, MT[i] + 0.15, MT[i] + 1.1);
+    x.style.opacity = p > 0 && p < 1 ? Math.min(1, p * 5) * (1 - eIn(p)) : 0;
+    x.style.left = 700 + (i % 2) * 60 + 'px'; x.style.top = 880 - eOut(p) * 160 + 'px';
+  });
+  // XP bar
+  const h = $('#hud');
+  h.style.opacity = Math.min(prog(t, 0.4, 0.7), 1 - prog(t, 7.3, 7.6));
+  let xp = 420; MT.forEach((m) => { xp += 16 * eOut(prog(t, m + 0.2, m + 0.5)); });
+  const lvl5 = t >= LU;
+  const shown = lvl5 ? 10 * eOut(prog(t, LU, LU + 0.5)) : Math.min(500, xp);
+  $('#fill').style.width = (lvl5 ? shown / 600 * 100 : (shown - 0) / 500 * 100) + '%';
+  $('#xpt').textContent = lvl5 ? `${500 + Math.round(shown)} / 1100 XP` : `${Math.round(Math.min(500, xp))} / 500 XP`;
+  $('#lv').textContent = lvl5 ? 'LVL 5' : 'LVL 4';
+  $('#lv').style.color = lvl5 ? '#fde68a' : '#a5b4fc';
+  h.style.transform = t > LU && t < LU + 0.4 ? `scale(${1 + 0.05 * Math.sin(prog(t, LU, LU + 0.4) * Math.PI)})` : '';
+  // level up
+  $('#flash').style.opacity = t > LU ? 0.55 * (1 - prog(t, LU, LU + 0.35)) : 0;
+  const lp = prog(t, LU, LU + 0.3), lu = $('#lvup');
+  lu.style.opacity = Math.min(lp * 2, 1 - prog(t, 7.1, 7.4));
+  lu.style.transform = `scale(${mix(2.4, 1, eOut(lp)) + Math.sin(t * 8) * 0.02 * (lp >= 1 ? 1 : 0)})`;
+  pop($('#role'), t, 6.0, { out: 7.3 });
+  // Pip takes over the corner logo
+  const lg = $('.logo svg');
+  const tp = prog(t, LU, LU + 0.25);
+  lg.style.transform = `scale(${1 - tp}) rotate(${tp * 180}deg)`;
+  setCPip(t < 10 ? 'yay' : 'point');
+  pop($('#cpip'), t, LU + 0.15, { dy: 0 });
+  if (t > LU + 0.6) $('#cpip').style.transform += ` translateY(${-Math.abs(Math.sin((t - LU) * 5)) * 10}px)`;
+  // rank + leaderboard
+  pop($('#c1'), t, 7.7, { out: 14.3, dy: 20 });
+  pop($('#rank'), t, 7.9, { out: 14.3, dy: 80, scale: false });
+  pop($('#c2'), t, 9.9, { out: 14.3, dy: 20 });
+  pop($('#lb'), t, 10.1, { out: 14.3, dy: 80, scale: false });
+  $$('#lb .r').forEach((r, i) => pop(r, t, 10.3 + i * 0.3, { dy: 30, scale: false }));
+  setEndPip('yay');
+  endCard(t, 14.5);
+  pop($('#endpip'), t, 15.3, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>

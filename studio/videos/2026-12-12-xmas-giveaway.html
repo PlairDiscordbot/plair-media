@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script>
+<style>
+body { background:
+  radial-gradient(900px 700px at 85% 10%, rgba(220,38,38,.28), transparent 70%),
+  radial-gradient(800px 800px at 10% 95%, rgba(22,163,74,.22), transparent 70%),
+  linear-gradient(180deg, #0b1124 0%, #111a35 55%, #0d1530 100%); }
+#hook { top: 210px; font-size: 84px; }
+.xg { background: linear-gradient(90deg, #f87171, #fbbf24 50%, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#timer { top: 440px; }
+#timer .pill { border: 3px solid #f87171; color: #fecaca; background: rgba(220,38,38,.14); font-size: 46px; }
+#bar { left: 90px; top: 550px; width: 900px; padding: 26px 30px; border-radius: 28px; background: #1e293b; border: 2px solid rgba(148,163,184,.25); font-size: 44px; color: #fff; font-weight: 700; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; min-height: 116px; }
+#bar .slash { color: #a5b4fc; font-weight: 800; }
+#bar .opt { background: rgba(99,102,241,.3); border-radius: 10px; padding: 4px 14px; color: #c7d2fe; font-size: 36px; }
+#gw { left: 90px; top: 760px; width: 900px; padding: 30px 34px; border-left: 12px solid #ef4444; }
+#gw .t { font-size: 50px; font-weight: 800; color: #fff; }
+#gw .l { font-size: 38px; color: #cbd5e1; margin-top: 14px; }
+#gw .row2 { display: flex; align-items: center; gap: 24px; margin-top: 26px; }
+#join { background: #2dd4bf; color: #0b1124; font-weight: 800; font-size: 42px; padding: 16px 36px; border-radius: 18px; }
+#ent { font-size: 38px; color: #e2e8f0; }
+#pick { top: 1205px; }
+#pick .pill { background: rgba(251,191,36,.14); border: 2px solid rgba(251,191,36,.6); color: #fde68a; font-size: 38px; }
+#caps { top: 1310px; }
+#done { left: 0; right: 0; text-align: center; top: 640px; }
+#done span { display: inline-block; background: #16a34a; color: #fff; font-weight: 800; font-size: 66px; white-space: nowrap; padding: 22px 40px; border-radius: 26px; transform: rotate(-4deg); box-shadow: 0 20px 60px rgba(22,163,74,.45); }
+#pipw { left: 760px; top: 1340px; width: 240px; height: 240px; }
+#pip { position: absolute; left: 0; top: 0; }
+#bub { left: 230px; top: 1230px; }
+</style></head><body>
+<div id="hook" class="abs center h">🎄 Christmas giveaway<br>in <span class="xg">10 seconds</span></div>
+<div id="timer" class="abs center" style="opacity:0"><span class="pill">⏱ <span id="tn">10</span></span></div>
+<div id="bar" class="abs" style="opacity:0"><span class="slash" id="typed"></span><span class="opt o1">prize: 🎁 Mystery gift</span><span class="opt o2">time: 24h</span><span class="opt o3">winners: 3</span></div>
+<div id="gw" class="abs card" style="opacity:0">
+  <div class="t">🎄 Christmas Giveaway</div>
+  <div class="l">🎁 Mystery gift · 🏆 3 winners · ⏰ ends in 24h</div>
+  <div class="row2"><span id="join">🎉 Join</span><span id="ent">👥 <b id="en">0</b> entries</span></div>
+</div>
+<div id="pick" class="abs center" style="opacity:0"><span class="pill">🏆 When it ends, Plair picks the winners</span></div>
+<div id="caps" class="abs cap"></div>
+<div id="done" class="abs" style="opacity:0"><span>Done. Merry Christmas! 🎄</span></div>
+<div id="pipw" class="abs" style="opacity:0"><div id="pip"></div><div id="hat"></div></div>
+<div id="bub" class="abs" style="opacity:0"><div class="bubble" style="position:relative">join fast!! 🎁</div></div>
+<script>
+header();
+snowInit(60);
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const setPip = makePip('#pip', 240);
+$('#hat').innerHTML = santaHat(240);
+const setEndPip = makePip('#endpip', 230);
+$('#endpip').style.position = 'absolute';
+$('#endpip').insertAdjacentHTML('afterend', `<div id="endhat" class="abs" style="left:760px;top:1480px;opacity:0">${santaHat(230)}</div>`);
+const CAPS = [[0.3, 2.7, 'Christmas giveaway, in ten seconds. Go!'], [3.0, 5.3, 'Slash giveaway. Prize, time, winners.'], [6.2, 8.8, 'Members click to join, and Plair picks the winner.']];
+const CMD = '/giveaway';
+window.seek = function (t) {
+  snow(t);
+  pop($('#hook'), t, 0, { d: 0.5, out: 12.5 });
+  // timer from 2.6, freezes at 10.6
+  const tm = $('#timer');
+  tm.style.opacity = Math.min(prog(t, 2.4, 2.7), 1 - prog(t, 12.5, 12.8));
+  const el = Math.min(t, 10.6) - 2.6;
+  $('#tn').textContent = t < 10.6 ? Math.max(1, 10 - Math.floor(Math.max(0, el))) : '8 s ✓';
+  tm.querySelector('.pill').style.borderColor = t < 10.6 ? '#f87171' : '#4ade80';
+  // command
+  const bar = $('#bar');
+  bar.style.opacity = Math.min(prog(t, 2.9, 3.2), 1 - prog(t, 10.4, 10.7));
+  const n = Math.floor(clamp((t - 3.1) / 0.08, 0, CMD.length));
+  $('#typed').textContent = CMD.slice(0, n);
+  ['.o1', '.o2', '.o3'].forEach((s, i) => { const o = $('#bar ' + s); o.style.display = t < 3.9 + i * 0.45 ? 'none' : ''; pop(o, t, 3.9 + i * 0.45, { dy: 20 }); });
+  if (t > 5.3 && t < 5.6) bar.style.transform = `scale(${1 - 0.04 * Math.sin(prog(t, 5.3, 5.6) * Math.PI)})`; else bar.style.transform = '';
+  // giveaway embed
+  const g = $('#gw');
+  pop(g, t, 5.6, { out: 10.4, dy: 80, scale: false });
+  const ep = prog(t, 6.3, 9.6);
+  $('#en').textContent = Math.round(248 * (1 - Math.pow(1 - ep, 2)));
+  const click = [6.4, 6.9, 7.3, 7.7, 8.1].some((c) => t > c && t < c + 0.15);
+  $('#join').style.transform = click ? 'scale(0.92)' : '';
+  pop($('#pick'), t, 8.0, { out: 10.4 });
+  // captions
+  const cp = CAPS.find(([a, b]) => t >= a && t < b);
+  $('#caps').innerHTML = cp ? `<span>${cp[2]}</span>` : '';
+  // done
+  const d = $('#done'), dp = prog(t, 10.6, 10.9);
+  d.style.opacity = Math.min(dp * 2, 1 - prog(t, 12.5, 12.8));
+  d.style.transform = `scale(${mix(2.2, 1, eOut(dp))})`;
+  // pip with santa hat
+  setPip(t < 10.6 ? (t < 8 ? 'hi' : 'point') : 'yay');
+  const pw = $('#pipw');
+  pop(pw, t, 0.6, { out: 12.5 });
+  if (t > 10.6) pw.style.transform += ` translate(${-eOut(prog(t, 10.6, 11.0)) * 340}px, ${-eOut(prog(t, 10.6, 11.0)) * 200 - Math.abs(Math.sin((t - 10.6) * 6)) * 30}px) scale(1.3)`;
+  
+  setEndPip('yay');
+  endCard(t, 12.8);
+  pop($('#endpip'), t, 13.6, { dy: 80 });
+  pop($('#endhat'), t, 13.6, { dy: 80 });
+  $('#endhat').style.opacity = Math.min(+$('#endhat').style.opacity, +$('#end').style.opacity);
+};
+window.seek(0);
+</script></body></html>

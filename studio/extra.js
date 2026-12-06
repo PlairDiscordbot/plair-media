@@ -22,7 +22,7 @@ function msgHTML({ name, color = '#6366f1', letter, text, bot = false, time = 'T
 }
 // snow: call snowInit(n) once, snow(t) per frame
 function snowInit(n = 70) {
-  const box = document.createElement('div'); box.id = 'snow'; box.className = 'abs'; box.style.cssText = 'inset:0;pointer-events:none;z-index:5';
+  const box = document.createElement('div'); box.id = 'snow'; box.className = 'abs'; box.style.cssText = 'inset:0;pointer-events:none';
   let r = 12345; const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < n; i++) {
     const f = document.createElement('div'); const s = 6 + rnd() * 14;
@@ -30,7 +30,7 @@ function snowInit(n = 70) {
     f.dataset.x = rnd() * 1080; f.dataset.y = rnd() * 2100; f.dataset.v = 60 + rnd() * 120; f.dataset.w = rnd() * 6;
     box.appendChild(f);
   }
-  document.body.appendChild(box);
+  document.body.prepend(box);
 }
 function snow(t) {
   $$('#snow div').forEach((f) => {
