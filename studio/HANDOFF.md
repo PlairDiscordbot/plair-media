@@ -1,0 +1,23 @@
+# Plair marketing handoff
+
+Start here in a new Plair Marketing chat. Read this, then `PLAYBOOK.md` and `LOG.md`.
+
+## State on 2026-12-06 (05:25 Oslo)
+- **Buffer** (account plaircontact, free plan, 3 channels) is connected to Claude: YouTube "Plair", TikTok "plairbot", Instagram "plaircontact" (business). IDs are in PLAYBOOK.md.
+- **This repo** (PlairDiscordbot/plair-media, public) hosts the videos for Buffer (raw.githubusercontent.com links) and the video studio. Claude's GitHub connection is the PlairDiscordbot account (owner keeps it separate from his personal account Norgee on purpose).
+- **Video 1** (`videos/2026-12-06-messy-server.mp4`, messy server → /setup → "Done in 9 seconds") is approved and scheduled on all 3 platforms for 2026-12-06 18:00 Oslo.
+- **Scheduled tasks** (run in the cloud, PC can be off):
+  - "Plair weekly videos": Sundays 09:17 Oslo. Makes the 7 videos for Monday-Sunday, ready by 11:00, sends them for review, schedules only approved ones at 18:00. First run 2026-12-06 (videos for Dec 7-13).
+  - "Plair video live update": daily 18:12 Oslo. Tells the owner if today's post went live or failed. Read-only.
+- Owner gets notifications in the Claude mobile app and approves there.
+
+## Owner's decisions (from the chat)
+- No music at all. Sound effects on every action. No high-pitched sounds (tested: dings/ticks were too shrill, now low).
+- Pip has no voice; Pip only talks in text bubbles. AI narrator voices (tts.py, Kokoro) are allowed some days.
+- Creative freedom: new styles, Pip replacing the logo at special moments, seasonal themes, engagement hooks.
+- Trending in-app sounds were considered and dropped (Buffer can't add them; brand accounts may only use commercial sounds).
+- Weekly batch review instead of daily approvals; "video is live" update each day.
+
+## Possible next steps
+- After a week or two: check Buffer analytics (get_aggregated_post_metrics) to see which styles work, and adjust the playbook.
+- If more than 3 platforms are wanted (e.g. X): Buffer Essentials, about $6/channel/month.
