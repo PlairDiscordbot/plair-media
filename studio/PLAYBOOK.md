@@ -26,13 +26,14 @@ Captions: hook line + one-line payoff + "Free at plair.dev" (Instagram: "plair.d
 
 ## Owner's preferences (important)
 - **No music.** Sound effects (`sfx.py`) on every action: pops, whooshes, key clicks, thuds, low chimes.
-- **No high-pitched sounds.** Keep sfx.py as is (low dings, soft wooden ticks, low-pass at 4.5 kHz). Don't add bright/beepy sounds. Pip's voice only mildly pitched (+3 semitones, as tts.py does), never chipmunk.
+- **No high-pitched sounds.** Keep sfx.py as is (low dings, soft wooden ticks, low-pass at 4.5 kHz). Don't add bright/beepy sounds.
+- **Pip has no voice.** Pip only "talks" in text: speech bubbles, signs, chat messages. Never give Pip a spoken voice.
 - Posting time 18:00 Oslo. Daily approval message around 10:40.
 
 ## Creative freedom (owner said so on 2026-12-06)
 The owner wants us to experiment to get engagement. Allowed and encouraged:
 - **Own styles**: try new formats, layouts, pacing, skits, memes, POV jokes, quizzes ("guess the setup"), countdowns. Don't make every video look like the first one.
-- **AI voices** (`tts.py`, Kokoro, runs locally): narrator voices am_puck / af_heart / am_michael / af_bella, or Pip's voice (`pip` flag).
+- **AI voices** (`tts.py`, Kokoro, runs locally): narrator voices only: am_puck / af_heart / am_michael / af_bella (a narrator, never Pip).
   Mix it up: some days voice, some days text-only. Always also show the words on screen (most people watch muted).
   Mix voice with sfx: `ffmpeg -i fx.wav -i voice.wav -filter_complex "[1]adelay=1200|1200[v];[0][v]amix=inputs=2:normalize=0" out.wav`
   (voice at full level, sfx under it). The posts already set isAiGenerated: true.

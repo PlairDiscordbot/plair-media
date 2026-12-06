@@ -1,7 +1,7 @@
 """AI voice lines for Plair videos (Kokoro TTS, open-source, runs locally).
 usage: python tts.py out.wav "text" [voice] [speed] [pip]
 voices: am_puck (upbeat guy), af_heart (warm woman), am_michael (calm guy), af_bella (bright woman)
-add "pip" as 5th arg for Pip's voice (same voice, pitched up 3 semitones; keep it mild, owner dislikes high pitch).
+NOTE: Pip has NO voice (Pip only talks in text bubbles). Do not use the old "pip" pitch option.
 First run downloads the model (~120 MB) from GitHub releases into ~/.cache/kokoro.
 Setup: pip install --break-system-packages kokoro-onnx soundfile"""
 import sys, os, subprocess, urllib.request
