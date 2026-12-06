@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script>
+<style>
+.hk { top: 220px; font-size: 84px; }
+#chat { left: 70px; top: 540px; width: 940px; height: 625px; padding: 18px 20px; overflow: hidden; }
+#chat .chanh { font-size: 34px; color: #94a3b8; font-weight: 800; padding: 6px 12px 14px; border-bottom: 2px solid rgba(148,163,184,.15); }
+#scam { position: relative; border-radius: 18px; }
+#ring { position: absolute; inset: -6px; border: 5px solid #ef4444; border-radius: 20px; box-shadow: 0 0 40px rgba(239,68,68,.5); }
+#stamp { position: absolute; right: 30px; top: 30px; font-size: 64px; font-weight: 800; color: #ef4444; border: 7px solid #ef4444; border-radius: 16px; padding: 4px 22px; background: rgba(11,17,36,.85); }
+#del { font-size: 34px; color: #94a3b8; padding: 18px 20px; font-style: italic; background: rgba(15,23,42,.6); border-radius: 16px; margin: 8px 0; }
+#timer { top: 1200px; }
+#timer .pill { border: 3px solid #2dd4bf; color: #5eead4; background: rgba(45,212,191,.1); }
+#caps { top: 1210px; }
+#pills { top: 1420px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; }
+.ck { background: rgba(52,211,153,.14); border: 2px solid rgba(52,211,153,.5); color: #6ee7b7; font-size: 38px; padding: 16px 26px; }
+#case { top: 1530px; }
+#case .pill { background: rgba(99,102,241,.2); border: 2px solid #818cf8; color: #c7d2fe; font-size: 36px; }
+</style></head><body>
+<div id="h1" class="abs center h hk">This message says you<br>won a <span class="grad">free gift</span> 🎁</div>
+<div id="h2" class="abs center h hk" style="opacity:0">It's a <span style="color:#f87171">scam.</span><br>Watch this 👇</div>
+<div id="h3" class="abs center h hk" style="opacity:0">Plair automod<br><span class="grad">handled it.</span> 🛡️</div>
+<div id="chat" class="abs card" style="opacity:0"><div class="chanh"># general</div>
+  <div id="m1"></div><div id="m2"></div>
+  <div id="scam"></div><div id="del" style="display:none">🛡️ Message deleted by Plair · scam link</div>
+  <div id="emb"></div>
+</div>
+<div id="timer" class="abs center" style="opacity:0"><span class="pill">⏱ deleted in 0.4 s</span></div>
+<div id="caps" class="abs cap"></div>
+<div id="pills" class="abs"><span class="pill ck p1" style="opacity:0">✓ Scam links</span><span class="pill ck p2" style="opacity:0">✓ Invite ads</span><span class="pill ck p3" style="opacity:0">✓ Spam</span></div>
+<div id="case" class="abs center" style="opacity:0"><span class="pill">📋 Every case logged · #213</span></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const setEndPip = makePip('#endpip', 230);
+$('#m1').innerHTML = msgHTML({ name: 'alex', color: '#f59e0b', text: 'gg last night 🔥' });
+$('#m2').innerHTML = msgHTML({ name: 'sam', color: '#10b981', text: "who's on tonight?" });
+$('#scam').innerHTML = msgHTML({ name: 'gift_bot_x', color: '#ef4444', letter: '🎁', text: '🎁 You won a FREE gift! Claim it before it expires: <a>free-gift-claim.xyz/claim</a>' }) + '<div id="ring"></div><div id="stamp">SCAM</div>';
+$('#emb').innerHTML = msgHTML({ name: 'Plair', bot: true, color: 'linear-gradient(135deg,#38bdf8,#6366f1,#8b5cf6)', letter: 'P', text: '',
+  embed: '<div class="embed" style="border-color:#f59e0b"><div class="et">🛡️ Automod · Case #213</div>gift_bot_x timed out for 1 hour<br><span style="color:#94a3b8">Reason: scam link</span></div>' });
+const CAPS = [[0.4, 2.8, 'This message says you won a free gift.'], [3.3, 6.2, "It's a scam. And it's gone in under a second."],
+  [6.8, 9.9, "Plair's automod deletes scam links, invite ads, and spam."], [9.9, 13.2, 'Every case, logged with a number.']];
+window.seek = function (t) {
+  pop($('#h1'), t, 0, { d: 0.5, out: 3.1 });
+  pop($('#h2'), t, 3.3, { out: 6.5 });
+  pop($('#h3'), t, 6.8, { out: 13.6 });
+  const c = $('#chat');
+  c.style.opacity = Math.min(prog(t, 0.2, 0.5), 1 - prog(t, 13.6, 13.9));
+  c.style.transform = `translateY(${(1 - eOut(prog(t, 0.2, 0.7))) * 80}px)`;
+  pop($('#m1'), t, 0.3, { dy: 30, scale: false }); pop($('#m2'), t, 0.55, { dy: 30, scale: false });
+  const s = $('#scam');
+  s.style.display = t < 4.6 ? '' : 'none';
+  pop(s, t, 1.0, { dy: 40, scale: false });
+  if (t > 4.3) s.style.transform += ` scale(${1 - eIn(prog(t, 4.3, 4.6)) * 0.3})`, s.style.filter = `blur(${prog(t, 4.3, 4.6) * 6}px)`;
+  else s.style.filter = '';
+  $('#ring').style.opacity = t > 3.3 ? 0.6 + 0.4 * Math.sin(t * 14) : 0;
+  const sp = prog(t, 3.7, 3.95); const st = $('#stamp');
+  st.style.opacity = sp > 0 ? 1 : 0; st.style.transform = `rotate(-8deg) scale(${mix(2.4, 1, eOut(sp))})`;
+  const d = $('#del'); d.style.display = t >= 4.6 ? '' : 'none'; pop(d, t, 4.6, { dy: 0 });
+  const e = $('#emb'); e.style.display = t >= 5.6 ? '' : 'none'; pop(e, t, 5.6, { dy: 40, scale: false });
+  const tm = $('#timer'); pop(tm, t, 4.9, { out: 6.5 });
+  // captions
+  const cp = CAPS.find(([a, b]) => t >= a && t < b);
+  $('#caps').innerHTML = cp ? `<span>${cp[2]}</span>` : '';
+  $('#caps').style.opacity = t < 6.5 ? 0 : 1; // first lines are shown as the big hook text
+  if (t < 6.5 && cp && t >= 4.9) $('#caps').style.opacity = 0;
+  pop($('.p1'), t, 7.9, { out: 13.6 }); pop($('.p2'), t, 8.5, { out: 13.6 }); pop($('.p3'), t, 9.1, { out: 13.6 });
+  pop($('#case'), t, 10.3, { out: 13.6 });
+  setEndPip('point');
+  endCard(t, 13.9);
+  pop($('#endpip'), t, 14.7, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>

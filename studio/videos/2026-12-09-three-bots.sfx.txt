@@ -1,0 +1,1 @@
+pop@0.0:5 swoosh@0.2 thud@1.4 swoosh@1.75 glitch@2.60 whoosh@3.05 chime@3.35:0 whoosh@4.55 thud@4.9 swoosh@5.25 glitch@6.10 whoosh@6.55 chime@6.85:2 whoosh@8.05 thud@8.4 swoosh@8.75 glitch@9.60 whoosh@10.05 chime@10.35:4 whoosh@11.55 thud@12.0 ding@12.1 pop@12.4:3 pop@12.6:2 pop@12.85:3 pop@13.1:4 boing@12.7 pop@13.4:6 riser@14.5:0.7 whoosh@14.9 sparkle@15.25 boing@16.0
