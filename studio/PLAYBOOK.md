@@ -75,6 +75,51 @@ Keep important things out of the bottom 300 px (app buttons cover it). Always en
 - Backups (restore channels and roles in one click), logs, insights. Dashboard at plair.dev with an emoji picker on every text field.
 - 9 languages. Free plan covers setup, safety and community.
 
+## Dashboard reference (checked on the real plair.dev/dashboard, 2026-12-07, v2.2.0)
+
+Use this for every dashboard mockup. Mockups use made-up server, channel and member names; never copy real ones.
+
+### Look and colours
+- Dark navy page with two soft glows: a sky-blue glow top left and a violet glow top right. Font: system sans (Segoe UI / Inter look). Emoji are used as icons everywhere.
+- CSS colours: background `#0f172a` (also `#111c33`), cards `#15213b` → `#111c33` (top-to-bottom gradient), raised card `#1b2a48`, text `#e2e8f0`, muted text `#94a3b8`, faint `#8c9bb1`, lines `rgba(148,163,184,.14)`.
+- Accents: indigo `#6366f1`, sky `#38bdf8`, violet `#8b5cf6`. Brand gradient `linear-gradient(135deg,#38bdf8 0%,#6366f1 55%,#8b5cf6 100%)`. Good `#34d399` (green), warn `#fbbf24`, bad `#f87171`.
+- Cards: 18px corners, 1px faint border. Inputs and dropdowns: background `#0f172a`, 1px sky border `rgba(56,189,248,.28)`, 10px corners, grey placeholder ("e.g. Discord Nitro (1 month)").
+- Main buttons (Start giveaway, Build server, Save settings): pill shape (fully round), brand gradient, white bold text. Small secondary buttons ("Open", "1h", "6h", "1 day"): dark pill with faint border.
+- Toggles: small round switch, grey when off. Green check circles mark finished steps.
+- Pip (blue round mascot with an antenna) peeks over the top-right edge of the first card on every page.
+
+### Layout
+- **Top bar:** Plair "P" logo + "Plair" + version pill "v2.2.0" on the left; language picker (flag + "English"), user avatar + name, and a "Log out" pill on the right.
+- **Server header:** "← All servers" link, then the server icon (rounded square) + big bold server name + "8 members" in grey under it.
+- **Left sidebar** (a card): group headers in small coloured CAPS with an emoji and a ▾ arrow; items below in normal text. The active item has a lighter background and an indigo bar on its left. A small dot on the right of items shows status: green = on, grey = off.
+- **Main area** to the right of the sidebar: a page title bar card (emoji + title, e.g. "🎉 New giveaway"), then stacked setting cards. Many pages have a **"Preview in Discord"** panel on the right that shows the real embed/message as it will look in Discord and updates live.
+
+### Sidebar (exact names, top to bottom)
+- 🚀 START: Getting started · 10/11, Insights
+- 💎 PLAIR PREMIUM: Plans & billing, Plair's look 💎
+- 🧱 SERVER CREATION: Build from template, Clean up
+- 🎫 TICKETS: Setup, Panel, FAQ, History
+- 📣 ANNOUNCEMENTS: New announcement, Scheduled & posted
+- 🎉 GIVEAWAYS: All giveaways, New giveaway
+- 👥 MEMBERS: Verification, Welcome & auto-roles, Self-roles, Applications, Invite tracking, Temp roles, Modmail
+- 💬 COMMUNITY: Levels & XP, Voice rooms, Suggestions, Auto-responders, Starboard, Sticky messages, Polls, Member count, Stream alerts 💎
+- 🛡️ SECURITY: Automod, Mod cases, Protection & Logs, Anti-raid (joins), Mod logs, Backups
+
+### Pages
+- **Getting started:** "🆕 What's new in v2.2.0" card (3 lines, each with an "Open" pill, ✕ to close). Progress ring "10/11" + "✨ The basics are done". Checklist cards: "🛡️ Keep your server safe" (Give Plair its permissions, Build your server, Pick a log channel, Turn on automod, Set up verification, Anti-raid on joins, Make a backup) and "✨ Make it nicer" (Post a ticket panel, Add FAQ answers, Welcome new members, Post a self-role panel → "Set up →"). Done steps have a green check and crossed-out title.
+- **Insights:** range pills 7 days / 30 days / 90 days 💎. Stat tiles: 👥 Members, 💬 Messages, 🙋 Active members, 📥 Joins / 📤 Leaves, 🛡️ Mod actions. Charts: Messages per day, Joins and leaves, Busiest hours, Mod actions per day, 🎫 Tickets.
+- **Build from template:** "1. Pick a template" cards: Gaming community, Streamer community, General community, Study group, ✨ Describe your server (💎 Premium). "2. Pick a style" grid with a mini channel preview each: Classic, Modern (`📜・rules`), Pipes (`📜┃rules`), Aesthetic, Bold, Tree (`├📜・rules`), Brackets (`「📜」rules`), Gamer, Dark, Minimal. "3. Write your rules": rule list with suggestion chips (🤝 The basics, 💬 Chat, 🛡️ Safety & privacy, 🔊 Voice, 🎮 Gaming …) and "+" rows, "Recommended set", "Clear all". Toggle "🎨 Restyle my existing channels too" (shows "29 NAMES CHANGE" with old → new names). Right side: "Preview in Discord" channel list with collapsible categories (📌 INFO, 💬 COMMUNITY, 🎮 VOICE, 🎫 SUPPORT, 🛡️ STAFF 🔒) and "ROLES · 3: Admin, Moderator, Member". Footer line "5 categories · 15 channels · 3 roles. Nothing is deleted; things that already exist are skipped." Button: **Build server**.
+- **Tickets → Setup** ("⚙️ Ticket setup", "0 open tickets", **Save changes**): ⚙️ Ticket settings (Tickets on, Staff role, Ticket category "Automatic: Plair creates 🎫 Tickets", Open tickets per person, Answer automatically from the FAQ, match: Relaxed / Normal (recommended) / Strict), 👋 First message in a ticket, 🤖 AI answers (Premium; tone Friendly / Professional / Short and to the point), ⭐ After closing (Ask for a rating, Also ask for a comment, Send them the conversation, Post transcripts in).
+- **Tickets → Panel** ("📌 Ticket panel"): 📌 Panel message (Post the panel in, Title, Text, Reply-time line, Small text at the bottom, Show "How it works", "💡 Common questions" button), 📂 Topics (each: emoji + name + ↑ ↓ ×, Staff for this topic, Ticket channel name; "+ Add topic"). Preview: embed "🎫 Need help? We've got you." with a topic menu.
+- **Giveaways → All giveaways:** "🎉 Giveaways · 0 running", button "+ New giveaway", empty text "No giveaways yet. Create your first one, and give your boosters or VIPs extra entries."
+- **Giveaways → New giveaway:** cards 🎁 Prize (Prize, Description, Post in, Number of winners, Ping when it starts), ⏱️ Timing (Ends at date field + pills 1h / 6h / 1 day / 3 days / 1 week, toggle "Schedule the start for later"), 📋 Requirements (Members need any/all of these roles, Blocked roles, Min. account age (days), Min. days in server, Min. level, Min. invites), ✨ Bonus entries ("+ Add bonus role", "×3 means three tickets in the hat"). Button **Start giveaway**. Preview: "Plair Giveaways" embed, "🎉 Your prize", Ends / Winners / Entries / Hosted by, small "EVENTS · Giveaway" banner, footer "Plair Giveaways · Click 🎉 to enter", indigo button "🎉 Enter (0)".
+- **Verification:** status card "✅ Verification is on" with "Re-post panel" and "Turn off". 🧩 How members verify: two choice cards "👆 One click" and "🔐 Image captcha". 🔑 Access (Verify channel, Roles to give after verifying, Channels new members can still read). 🛡️ Extra safety (Minimum account age (days), Kick members who haven't verified after, Log every verification). **Save settings**. Preview embed "Plair Verification · Welcome to <server>" with green "✅ Verify" button.
+- **Welcome & auto-roles:** 👋 Welcome message (Send a welcome message, Channel, Title, Message, insert chips `{user} {username} {server} {count} {inviter} {invites}`, Ping the member, Plair banner, Their avatar), 🖼️ Welcome image (designs: Plair, Ocean, Sunset, Forest, Candy, Midnight), 🎭 Auto-roles (Give these roles to new members, …to new bots, Wait until they verify), ✉️ Private message (Also send a DM), 🚪 Goodbye message.
+- **Levels & XP** ("⭐ Levels", toggle "Levels on"): XP per message (range), XP at most once every (15 seconds … 5 minutes), "How fast people level up" table (Level 1 = 100 XP ≈ 5 messages … Level 50), 🎉 Level-up message (In the channel where they chatted / In a channel I pick / In a DM / Don't announce it), 🏅 Level roles ("+ Add a level role"), 🚀 XP boosts 💎, 🖼️ Rank card (designs Plair, Ocean, Sunset, Forest, Candy, Midnight), 🏆 Leaderboard, 🙈 No XP in.
+- **Voice rooms** ("🔊 Voice rooms", toggle "Voice rooms on"): Join this channel to make a room + "➕ Create it for me", Put the rooms in, Room name (`{user}`), Max people per room. 👀 Preview: category "╭─ 🔊 VOICE ROOMS" with "➕・Create a room" and "<name>'s room". 🎛️ Room controls list (👥 Size free; 💎 Pro: ✏️ Rename, 🔒 Lock / 🙈 hide, ✅ Let someone in, 👢 Kick, 👑 Give the room away, 🙋 Claim). 🎧 Rooms right now.
+- **Automod** ("🛡️ Automod", toggles "Automod on", "Tell people why"): Quick start cards 🌿 Relaxed / ⭐ Recommended / 🔒 Strict, 🙈 Never check (roles, channels), 📏 Rules list, each with an action dropdown (Delete message / Delete + warning / Delete + timeout / Delete + kick): 🎣 Scam links, ✉️ Invite links, 💨 Spam ("messages in seconds"), 📢 Mass pings, 🔁 Repeated messages, 🚫 Blocked words, 🔗 All other links, 🔠 CAPS. **Save settings**.
+- **Anti-raid (joins):** live card "🛡️ Watching joins · A raid is 10 joins within 15 seconds" with lockdown pills 10 min / 30 min / 1 hour / 3 hours and "Start lockdown". 📈 Raid detection (Protection on; Joins + Within (seconds); presets Small server / Medium / Big server), 🚨 During a raid (Kick them / Time them out / Only alert; Lockdown lasts (minutes); ping role), 🆕 New-account filter, 📜 Join raids history.
+
 ## Concept ideas (rotate formats)
 before/after server · raid stopped live · "POV: you're a mod at 3am" · ticket answered by itself · levels/XP role-up · voice room appears and vanishes ·
 "3 bots you can replace with one" · Pip skit (Pip sleeps, raid hits, Pip wakes up) · tip of the day (e.g. hide staff channels) ·

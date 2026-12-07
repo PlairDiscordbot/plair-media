@@ -31,3 +31,7 @@ Start here in a new Plair Marketing chat. Read this, then `PLAYBOOK.md` and `LOG
   3. Write a **"Dashboard reference"** section in PLAYBOOK.md: layout, colours, sidebar/menu names, field labels, button labels. Then commit as "Plair" <plaircontact@gmail.com> and push.
   4. The Sunday task then builds dashboard mockups from that section.
 - **Privacy:** this repo is public. Put no server names, member names or IDs in it. Ask the owner before committing any screenshot; a written description is the default.
+
+## Update 2026-12-07 (18:50): dashboard reference written
+- The desktop chat went through the real dashboard (logged in, English, v2.2.0) and wrote **"Dashboard reference"** in PLAYBOOK.md: colours, layout, exact sidebar names, field and button labels for Getting started, Insights, Build from template, Tickets, Giveaways, Verification, Welcome, Levels, Voice rooms, Automod, Anti-raid. Written description only, no screenshots, no server/member names or IDs.
+- The Sunday task (from 2026-12-13) builds dashboard mockups from that section. The open task above is done.
