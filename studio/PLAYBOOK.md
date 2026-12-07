@@ -31,6 +31,7 @@ Captions: hook line + one-line payoff + "Free at plair.dev" (Instagram: "plair.d
 - **No music.** Sound effects (`sfx.py`) on every action: pops, whooshes, key clicks, thuds, low chimes.
 - **No high-pitched sounds.** Keep sfx.py as is (low dings, soft wooden ticks, low-pass at 4.5 kHz). Don't add bright/beepy sounds.
 - **Pip has no voice.** Pip only "talks" in text: speech bubbles, signs, chat messages. Never give Pip a spoken voice.
+- **Show the dashboard, not commands** (owner said so on 2026-12-07). From the week of 2026-12-14 on, videos show features being set up in the Plair dashboard (plair.dev/dashboard: browser-style window, sidebar with feature pages, toggles, dropdowns, Save button, emoji picker on text fields), not typed slash commands like `/setup` or `/giveaway`. The site itself says "Set up in the dashboard, no commands needed." Members' own commands inside Discord (e.g. /rank) may still appear briefly, but the setup action is always a dashboard click. Keep dashboard mockups generic and plausible; don't invent features that aren't in the list below.
 - Posting time 18:00 Oslo. Weekly batch of 7 ready by 11:00 on Sunday; a "video is live" update each day after 18:00.
 
 ## Creative freedom (owner said so on 2026-12-06)
@@ -47,7 +48,7 @@ The owner wants us to experiment to get engagement. Allowed and encouraged:
 Rules that stay: only show real Plair features, no real people/brands/characters, no copyrighted music, keep it friendly. Note in LOG.md what style was tried.
 
 ## Making a video
-Tools: `render.py` (Playwright + Chrome → mp4, 1080x1920, 30 fps), `lib.js` (helpers, Pip, logo, end card), `base.css` (brand look), `sfx.py`.
+Tools: `render.py` (Playwright + Chrome → mp4, 1080x1920, 30 fps), `lib.js` (helpers, Pip, logo, end card), `extra.js` (chat messages, speech bubbles, captions, snow, Santa hat), `base.css` (brand look), `sfx.py`.
 Setup in a fresh session: `apt-get install -y fonts-noto-color-emoji` (emoji), Playwright + /usr/bin/google-chrome, numpy, scipy, ffmpeg; for voices `pip install --break-system-packages kokoro-onnx soundfile` (tts.py downloads the model from GitHub).
 
 1. Copy the newest page in `studio/videos/` as a starting point. A page defines `window.seek(t)` that draws the frame at time t.
@@ -59,7 +60,7 @@ Setup in a fresh session: `apt-get install -y fonts-noto-color-emoji` (emoji), P
 6. Save the sfx cue list in `studio/videos/<same name>.sfx.txt`.
 
 Style: dark navy + dotted grid, Inter font, cyan→indigo→violet gradient text (`.grad`), teal pills, Plair logo top left,
-Pip the mascot (`makePip`, moods: hi, idle, think, yay, oops, sleep, point, lost). Big hook text in the first second.
+dashboard mockups for setup actions (see Owner's preferences), Pip the mascot (`makePip`, moods: hi, idle, think, yay, oops, sleep, point, lost). Big hook text in the first second.
 Keep important things out of the bottom 300 px (app buttons cover it). Always end with the shared end card (`END_HTML` + `endCard`).
 
 ## What Plair does (only show real features)
