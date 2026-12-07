@@ -21,3 +21,13 @@ Start here in a new Plair Marketing chat. Read this, then `PLAYBOOK.md` and `LOG
 ## Possible next steps
 - After a week or two: check Buffer analytics (get_aggregated_post_metrics) to see which styles work, and adjust the playbook.
 - If more than 3 platforms are wanted (e.g. X): Buffer Essentials, about $6/channel/month.
+
+## Update 2026-12-07: next job, look at the real dashboard
+- **Week 7-13 Dec** is done: 7 videos approved and scheduled in Buffer at 18:00 Oslo (rows in LOG.md).
+- **Owner's new rule:** videos show setup in the Plair dashboard, not slash commands (in PLAYBOOK.md under the owner's preferences). Fri 11 and Sat 12 were remade as `-dash` versions and swapped into their Buffer posts.
+- **Open task for a chat in the Claude desktop app** (it can use the built-in browser or Claude in Chrome; the weekly cloud task can't reach the PC):
+  1. The owner opens plair.dev/dashboard in the browser (logged in).
+  2. Go through the main view + sidebar, templates/setup, giveaways, automod, levels, tickets, welcome, voice rooms.
+  3. Write a **"Dashboard reference"** section in PLAYBOOK.md: layout, colours, sidebar/menu names, field labels, button labels. Then commit as "Plair" <plaircontact@gmail.com> and push.
+  4. The Sunday task then builds dashboard mockups from that section.
+- **Privacy:** this repo is public. Put no server names, member names or IDs in it. Ask the owner before committing any screenshot; a written description is the default.
