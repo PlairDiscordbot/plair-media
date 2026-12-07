@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
-<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script>
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script>
 <style>
 .hk { top: 210px; font-size: 86px; }
 #srv { left: 110px; top: 450px; width: 860px; padding: 26px 26px 30px; }
@@ -8,10 +8,12 @@
 #srv .cat { margin: 14px 0 2px 10px; }
 #timer { top: 1215px; }
 #timer .pill { border: 3px solid #f59e0b; color: #fcd34d; background: rgba(245,158,11,.12); font-size: 46px; }
-#bar { top: 1215px; }
-#bar .pill { background: #0f172a; border: 2px solid rgba(148,163,184,.3); color: #94a3b8; font-size: 32px; gap: 16px; padding: 12px 14px 12px 26px; }
-#bar .sel { background: #1e293b; border: 2px solid #818cf8; color: #fff; border-radius: 12px; padding: 6px 16px; font-size: 34px; }
-#bar .ap { background: #2dd4bf; color: #0b1124; border-radius: 12px; padding: 8px 22px; font-size: 34px; font-weight: 800; }
+#dwin { left: 60px; top: 440px; width: 960px; height: 800px; }
+.tg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tc { background: #0f172a; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px 14px; font-size: 20px; font-weight: 800; color: #e2e8f0; }
+.tc small { display: block; font-size: 15px; font-weight: 600; color: #94a3b8; margin-top: 4px; }
+.tc.on { border: 2px solid #818cf8; background: rgba(99,102,241,.2); }
+#okb { display: inline-block; margin-left: 12px; font-size: 20px; font-weight: 800; color: #34d399; }
 #opts { top: 1320px; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; }
 .op { font-size: 38px; padding: 20px 24px; border-radius: 24px; background: rgba(30,41,59,.95); border: 3px solid #475569; color: #e2e8f0; font-weight: 800; }
 .op b { color: #a5b4fc; margin-right: 10px; }
@@ -33,11 +35,23 @@
   <div class="chan g"><b>🔊</b>Study group</div>
 </div>
 <div id="timer" class="abs center" style="opacity:0"><span class="pill">⏱ <span id="tn">5</span></span></div>
-<div id="bar" class="abs center" style="opacity:0"><span class="pill">🌐 Dashboard · Template <span class="sel">📚 Study ▾</span><span class="ap" id="ap">Apply</span></span></div>
+<div id="dwrap" class="abs" style="opacity:0;left:0;top:0"></div>
+<div id="cur" class="cursor" style="opacity:0"></div>
 <div id="opts" class="abs"><div class="op o0" style="opacity:0"><b>A</b>🎮 Gaming</div><div class="op o1" style="opacity:0"><b>B</b>📺 Streamer</div><div class="op o2" style="opacity:0"><b>C</b>📚 Study</div></div>
 <div id="pip" class="abs" style="opacity:0"></div>
 <script>
 header();
+$('#dwrap').innerHTML = dashHTML({ id: 'dwin', open: ['SERVER CREATION'], active: 'Build from template', server: 'Study Hub', icon: '📚', members: '42 members',
+  body: `<div class="cd"><div class="ct">1. Pick a template</div><div class="tg">
+    <div class="tc">Gaming community<small>LFG, clips, voice lobbies</small></div>
+    <div class="tc">Streamer community<small>Stream alerts, fan chat</small></div>
+    <div class="tc">General community<small>A clean all-round server</small></div>
+    <div class="tc on" id="tstudy">Study group<small>Subjects, homework help, focus rooms</small></div></div></div>
+  <div class="cd"><div class="ct">2. Pick a style</div><div class="chips"><span class="chip on">Classic</span><span class="chip">Modern</span><span class="chip">Pipes</span><span class="chip">Tree</span><span class="chip">Minimal</span></div></div>
+  <div class="cd"><div class="note" style="margin:0 0 12px">5 categories · 15 channels · 3 roles. Nothing is deleted; things that already exist are skipped.</div>
+  <span class="go" id="ap">Build server</span><span id="okb"></span></div>` });
+$('#dwin').style.cssText = 'left:60px;top:440px;width:960px;height:780px;';
+$('#cur').innerHTML = CURSOR_SVG;
 document.body.insertAdjacentHTML('beforeend', END_HTML);
 const setPip = makePip("#pip", 210);
 const setEndPip = makePip('#endpip', 230);
@@ -46,7 +60,7 @@ window.seek = function (t) {
   pop($('#h1'), t, 0, { d: 0.5, out: 11.2 });
   pop($('#h2'), t, 11.4, { out: 14.2 });
   const s = $('#srv');
-  s.style.opacity = Math.min(prog(t, 0.4, 0.7), 1 - prog(t, 14.2, 14.5));
+  s.style.opacity = Math.min(prog(t, 0.4, 0.7), 1 - prog(t, 9.6, 9.95));
   s.style.transform = `translateY(${(1 - eOut(prog(t, 0.4, 0.9))) * 80}px)`;
   $$('#srv .g').forEach((c, i) => pop(c, t, 0.7 + i * 0.25, { d: 0.3, dy: 24, scale: false }));
   $('#ttl').textContent = t < R ? '❓ ??? Server' : '📚 Study Server';
@@ -69,9 +83,13 @@ window.seek = function (t) {
   const n = Math.max(1, 5 - Math.floor(t - 3.6));
   $('#tn').textContent = n;
   const beat = (t - 3.6) % 1; tm.style.transform = t > 3.6 ? `scale(${1 + 0.1 * Math.max(0, 1 - beat * 5)})` : '';
-  pop($('#bar'), t, 10.0, { out: 14.2 });
-  $('#ap').style.transform = t > 10.7 && t < 10.9 ? 'scale(0.9)' : '';
-  $('#ap').textContent = t < 10.8 ? 'Apply' : 'Applied ✓';
+  pop($('#dwrap'), t, 10.0, { out: 14.2, dy: 60, scale: false });
+  $('#ap').style.transform = t > 10.7 && t < 10.9 ? 'scale(0.92)' : '';
+  $('#okb').textContent = t < 10.85 ? '' : '✓ Server built';
+  // cursor: from the Study group card to Build server
+  const cu = $('#cur'); cu.style.opacity = Math.min(prog(t, 10.2, 10.35), 1 - prog(t, 11.6, 11.8));
+  const k = eOut(prog(t, 10.3, 10.7));
+  cu.style.left = mix(880, 470, k) + 'px'; cu.style.top = mix(800, 1160, k) + 'px';
   setPip(t < R ? 'think' : 'yay');
   pop($('#pip'), t, 3.9, { out: 14.2 });
   if (t > R) $('#pip').style.transform += ` translateY(${-Math.abs(Math.sin((t - R) * 6)) * 30 * (t < R + 1.6 ? 1 : 0)}px)`;

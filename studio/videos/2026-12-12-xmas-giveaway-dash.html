@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
-<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script>
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script>
 <style>
 body { background:
   radial-gradient(900px 700px at 85% 10%, rgba(220,38,38,.28), transparent 70%),
@@ -9,26 +9,20 @@ body { background:
 .xg { background: linear-gradient(90deg, #f87171, #fbbf24 50%, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #timer { top: 440px; }
 #timer .pill { border: 3px solid #f87171; color: #fecaca; background: rgba(220,38,38,.14); font-size: 46px; }
-#dash { left: 70px; top: 540px; width: 940px; height: 470px; border-radius: 30px; background: #0f172a; border: 2px solid rgba(148,163,184,.28); overflow: hidden; box-shadow: 0 30px 80px rgba(2,6,23,.55); }
-#dash .chrome { height: 64px; background: #1e293b; display: flex; align-items: center; gap: 12px; padding: 0 22px; }
-#dash .chrome i { width: 16px; height: 16px; border-radius: 50%; background: #475569; display: inline-block; }
-#dash .url { margin-left: 16px; flex: 1; background: #0b1124; border-radius: 12px; font-size: 26px; color: #94a3b8; padding: 8px 18px; }
-#dash .side { position: absolute; left: 0; top: 64px; bottom: 0; width: 250px; background: #111a35; padding: 18px 14px; }
-#dash .side div { font-size: 28px; color: #94a3b8; padding: 12px 14px; border-radius: 12px; margin-bottom: 4px; }
-#dash .side .on { background: rgba(99,102,241,.3); color: #fff; font-weight: 800; }
-#dash .main { position: absolute; left: 272px; right: 26px; top: 84px; }
-#dash .h { font-size: 38px; font-weight: 800; color: #fff; margin-bottom: 16px; }
-.fld { margin-bottom: 14px; }
-.fld .lb { font-size: 24px; color: #94a3b8; margin-bottom: 6px; }
-.fld .in { height: 58px; border-radius: 12px; background: #1e293b; border: 2px solid rgba(148,163,184,.25); font-size: 30px; color: #fff; display: flex; align-items: center; padding: 0 18px; }
-#start { display: inline-block; margin-top: 6px; background: #2dd4bf; color: #0b1124; font-weight: 800; font-size: 32px; padding: 14px 30px; border-radius: 14px; }
 #cur { width: 44px; height: 44px; z-index: 20; }
-#gw { left: 90px; top: 760px; width: 900px; padding: 30px 34px; border-left: 12px solid #ef4444; }
-#gw .t { font-size: 50px; font-weight: 800; color: #fff; }
-#gw .l { font-size: 38px; color: #cbd5e1; margin-top: 14px; }
-#gw .row2 { display: flex; align-items: center; gap: 24px; margin-top: 26px; }
-#join { background: #2dd4bf; color: #0b1124; font-weight: 800; font-size: 42px; padding: 16px 36px; border-radius: 18px; }
-#ent { font-size: 38px; color: #e2e8f0; }
+#gw { left: 90px; top: 540px; width: 900px; padding: 30px 34px; border-left: 12px solid #ec4899; background: rgba(43,45,49,.97); border-radius: 22px; }
+#gw .au { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 800; color: #fff; }
+#gw .au svg { width: 40px; height: 40px; }
+#gw .t { font-size: 46px; font-weight: 800; color: #fff; margin-top: 16px; }
+#gw .l { font-size: 33px; color: #dbdee1; margin-top: 10px; line-height: 1.45; }
+#gw .l b { color: #fff; }
+#gw .bn { margin-top: 18px; height: 96px; border-radius: 14px; background: linear-gradient(90deg,#2a1840,#1b2a48); border-bottom: 4px solid #ec4899; display: flex; align-items: center; gap: 18px; padding: 0 22px; }
+#gw .bn .bi { width: 62px; height: 62px; border-radius: 14px; background: rgba(236,72,153,.25); display: flex; align-items: center; justify-content: center; font-size: 34px; }
+#gw .bn small { display: block; font-size: 18px; letter-spacing: 3px; color: #f472b6; font-weight: 800; }
+#gw .bn span { font-size: 38px; font-weight: 800; color: #fff; }
+#gw .ft { font-size: 24px; color: #b5bac1; margin-top: 14px; }
+#gw .row2 { margin-top: 20px; }
+#join { display: inline-block; background: #5865f2; color: #fff; font-weight: 800; font-size: 38px; padding: 14px 32px; border-radius: 14px; }
 #pick { top: 1205px; }
 #pick .pill { background: rgba(251,191,36,.14); border: 2px solid rgba(251,191,36,.6); color: #fde68a; font-size: 38px; }
 #caps { top: 1310px; }
@@ -40,17 +34,15 @@ body { background:
 </style></head><body>
 <div id="hook" class="abs center h">🎄 Christmas giveaway<br>in <span class="xg">10 seconds</span></div>
 <div id="timer" class="abs center" style="opacity:0"><span class="pill">⏱ <span id="tn">10</span></span></div>
-<div id="dash" class="abs" style="opacity:0"><div class="chrome"><i></i><i></i><i></i><span class="url">plair.dev/dashboard</span></div>
-  <div class="side"><div>🏠 Overview</div><div>🛡️ Automod</div><div>🎫 Tickets</div><div>📈 Levels</div><div class="on">🎉 Giveaways</div></div>
-  <div class="main"><div class="h">New giveaway</div>
-    <div class="fld"><div class="lb">Prize</div><div class="in" id="f1"></div></div>
-    <div style="display:flex;gap:16px"><div class="fld" style="flex:1"><div class="lb">Duration</div><div class="in" id="f2"></div></div><div class="fld" style="flex:1"><div class="lb">Winners</div><div class="in" id="f3"></div></div></div>
-    <span id="start">🎉 Start giveaway</span></div></div>
-<div id="cur" class="abs" style="opacity:0"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M4 2l15 10-7 1.5 4 7.5-3 1.5-4-7.5L4 19z" fill="#fff" stroke="#0b1124" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-<div id="gw" class="abs card" style="opacity:0">
-  <div class="t">🎄 Christmas Giveaway</div>
-  <div class="l">🎁 Mystery gift · 🏆 3 winners · ⏰ ends in 24h</div>
-  <div class="row2"><span id="join">🎉 Join</span><span id="ent">👥 <b id="en">0</b> entries</span></div>
+<div id="dwrap" class="abs" style="opacity:0;left:0;top:0"></div>
+<div id="cur" class="cursor" style="opacity:0"></div>
+<div id="gw" class="abs" style="opacity:0">
+  <div class="au"><span id="gwlogo"></span>Plair Giveaways</div>
+  <div class="t">🎉 Christmas mystery gift</div>
+  <div class="l"><b>Ends:</b> in 24 h<br><b>Winners:</b> 3<br><b>Entries:</b> <span id="en2">0</span><br><b>Hosted by:</b> @SnowMod</div>
+  <div class="bn"><div class="bi">🎁</div><div><small>EVENTS</small><span>Giveaway</span></div></div>
+  <div class="ft">Plair Giveaways · Click 🎉 to enter</div>
+  <div class="row2"><span id="join">🎉 Enter (<b id="en">0</b>)</span></div>
 </div>
 <div id="pick" class="abs center" style="opacity:0"><span class="pill">🏆 When it ends, Plair picks the winners</span></div>
 <div id="caps" class="abs cap"></div>
@@ -60,6 +52,15 @@ body { background:
 <script>
 header();
 snowInit(60);
+$('#dwrap').innerHTML = dashHTML({ id: 'dwin', open: ['GIVEAWAYS'], active: 'New giveaway', server: 'Cozy Corner', icon: '🎄', members: '312 members',
+  body: `<div class="tb">🎉 New giveaway</div>
+  <div class="cd"><div class="ct">🎁 Prize</div><div class="lb">Prize</div><div class="in ph" id="f1">e.g. Discord Nitro (1 month)</div>
+    <div class="lb">Number of winners</div><div class="in" id="f3" style="width:140px">1</div></div>
+  <div class="cd"><div class="ct">⏱️ Timing</div><div class="lb">Ends at</div><div class="chips"><span class="chip">1h</span><span class="chip">6h</span><span class="chip" id="c1d">1 day</span><span class="chip">3 days</span><span class="chip">1 week</span></div></div>
+  <span class="go" id="start">Start giveaway</span>` });
+$('#dwin').style.cssText = 'left:60px;top:520px;width:960px;height:745px;';
+$('#gwlogo').innerHTML = LOGO;
+$('#cur').innerHTML = CURSOR_SVG;
 document.body.insertAdjacentHTML('beforeend', END_HTML);
 const setPip = makePip('#pip', 240);
 $('#hat').innerHTML = santaHat(240);
@@ -77,13 +78,14 @@ window.seek = function (t) {
   $('#tn').textContent = t < 10.6 ? Math.max(1, 10 - Math.floor(Math.max(0, el))) : '8 s ✓';
   tm.querySelector('.pill').style.borderColor = t < 10.6 ? '#f87171' : '#4ade80';
   // command
-  const dash = $('#dash');
-  pop(dash, t, 2.9, { out: 5.5, dy: 60, scale: false });
-  const F = [['#f1', '🎁 Mystery gift', 3.9], ['#f2', '24 hours', 4.35], ['#f3', '3', 4.8]];
-  F.forEach(([id, txt, a]) => { $(id).textContent = t < a ? '' : txt; $(id).style.borderColor = t >= a && t < a + 0.4 ? '#818cf8' : 'rgba(148,163,184,.25)'; });
+  pop($('#dwrap'), t, 2.9, { out: 5.5, dy: 60, scale: false });
+  const f1 = $('#f1'); f1.textContent = t < 3.9 ? 'e.g. Discord Nitro (1 month)' : '🎁 Christmas mystery gift'; f1.classList.toggle('ph', t < 3.9); f1.classList.toggle('focus', t >= 3.8 && t < 4.25);
+  $('#c1d').classList.toggle('on', t >= 4.3);
+  const f3 = $('#f3'); f3.textContent = t < 4.8 ? '1' : '3'; f3.classList.toggle('focus', t >= 4.7 && t < 5.1);
   const st = $('#start'); st.style.transform = t > 5.15 && t < 5.35 ? 'scale(0.92)' : '';
-  // cursor: field 1 -> field 2 -> field 3 -> start button
-  const P = [[3.0, 900, 1250], [3.8, 700, 745], [4.25, 500, 852], [4.7, 830, 852], [5.1, 520, 936]];
+  // cursor targets come from the real element positions
+  const c = (sel, dx = 0.3) => { const r = $(sel).getBoundingClientRect(); return [r.left + r.width * dx, r.top + r.height * 0.55]; };
+  const P = [[3.0, 900, 1250], [3.8, ...c('#f1')], [4.25, ...c('#c1d', 0.5)], [4.7, ...c('#f3', 0.5)], [5.1, ...c('#start', 0.5)]];
   let cx = P[0][1], cy = P[0][2];
   for (let i = 1; i < P.length; i++) { const k = eOut(prog(t, P[i - 1][0] + 0.15, P[i][0])); if (t >= P[i - 1][0]) { cx = mix(P[i - 1][1], P[i][1], k); cy = mix(P[i - 1][2], P[i][2], k); } }
   const cu = $('#cur'); cu.style.opacity = Math.min(prog(t, 3.0, 3.2), 1 - prog(t, 5.4, 5.6));
@@ -92,7 +94,7 @@ window.seek = function (t) {
   const g = $('#gw');
   pop(g, t, 5.6, { out: 10.4, dy: 80, scale: false });
   const ep = prog(t, 6.3, 9.6);
-  $('#en').textContent = Math.round(248 * (1 - Math.pow(1 - ep, 2)));
+  const n = Math.round(248 * (1 - Math.pow(1 - ep, 2))); $('#en').textContent = n; $('#en2').textContent = n;
   const click = [6.4, 6.9, 7.3, 7.7, 8.1].some((c) => t > c && t < c + 0.15);
   $('#join').style.transform = click ? 'scale(0.92)' : '';
   pop($('#pick'), t, 8.0, { out: 10.4 });
