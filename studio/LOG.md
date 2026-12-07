@@ -7,6 +7,6 @@
 | 2026-12-08 | 2026-12-08-scam-link | Scam gift link deleted by automod in 0.4 s, case #213 logged · style: Narrated explainer (am_michael) + live captions | Approved, scheduled 18:00 (YT, TikTok, IG) |
 | 2026-12-09 | 2026-12-09-three-bots | 3 bots you can replace with one (tickets, levels, automod) · style: Countdown list 3-2-1 with card flips, text only | Approved, scheduled 18:00 (YT, TikTok, IG) |
 | 2026-12-10 | 2026-12-10-voice-rooms | Join to create: voice room appears, deletes itself when empty · style: Minimal zoomed sidebar, narrated (af_heart) | Approved, scheduled 18:00 (YT, TikTok, IG) |
-| 2026-12-11 | 2026-12-11-guess-template | Guess the server template (study), /setup template: study · style: Quiz with 5 s countdown + comment prompt, text only | Approved, scheduled 18:00 (YT, TikTok, IG) |
-| 2026-12-12 | 2026-12-12-xmas-giveaway | Christmas giveaway in 10 seconds · style: Seasonal: snow, Santa-hat Pip, narrated (am_puck) | Approved, scheduled 18:00 (YT, TikTok, IG) |
+| 2026-12-11 | 2026-12-11-guess-template-dash | Guess the server template (study), dashboard "Apply" template · style: Quiz with 5 s countdown + comment prompt, text only (v2: dashboard instead of /setup) | Approved, scheduled 18:00 (YT, TikTok, IG) |
+| 2026-12-12 | 2026-12-12-xmas-giveaway-dash | Christmas giveaway in 10 seconds, set up in the dashboard · style: Seasonal: snow, Santa-hat Pip, narrated (am_puck) (v2: dashboard form instead of /giveaway) | Approved, scheduled 18:00 (YT, TikTok, IG) |
 | 2026-12-13 | 2026-12-13-level-up | Chatting is a game: XP, LEVEL UP, role reward, /rank, /leaderboard · style: Game HUD, Pip takes over the corner logo at level-up, text only | Approved, scheduled 18:00 (YT, TikTok, IG) |

@@ -1,0 +1,1 @@
+pop@0.0:5 swoosh@0.4 pop@0.70:0 pop@0.95:1 pop@1.20:2 pop@1.45:3 pop@1.70:0 pop@1.95:1 pop@2.20:2 pop@2.45:3 pop@2.70:0 pop@2.95:1 pop@3.20:2 pop@3.3:2 pop@3.55:3 pop@3.8:4 swoosh@3.9 tick@3.6 tick@4.6 tick@5.6 tick@6.6 tick@7.6 thud@8.6 chime@8.65:0 boing@8.8 chime@8.9:4 pop@10.0:3 key@10.75 chime@10.85:2 whoosh@11.3 pop@11.4:4 riser@14.0:0.6 whoosh@14.2 sparkle@14.55 boing@15.3

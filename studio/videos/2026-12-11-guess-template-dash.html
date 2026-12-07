@@ -9,8 +9,9 @@
 #timer { top: 1215px; }
 #timer .pill { border: 3px solid #f59e0b; color: #fcd34d; background: rgba(245,158,11,.12); font-size: 46px; }
 #bar { top: 1215px; }
-#bar .pill { background: #1e293b; border: 2px solid rgba(148,163,184,.3); color: #fff; font-size: 42px; }
-#bar .slash { color: #a5b4fc; } #bar .opt { background: rgba(99,102,241,.3); border-radius: 10px; padding: 2px 12px; color: #c7d2fe; font-size: 36px; }
+#bar .pill { background: #0f172a; border: 2px solid rgba(148,163,184,.3); color: #94a3b8; font-size: 32px; gap: 16px; padding: 12px 14px 12px 26px; }
+#bar .sel { background: #1e293b; border: 2px solid #818cf8; color: #fff; border-radius: 12px; padding: 6px 16px; font-size: 34px; }
+#bar .ap { background: #2dd4bf; color: #0b1124; border-radius: 12px; padding: 8px 22px; font-size: 34px; font-weight: 800; }
 #opts { top: 1320px; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; }
 .op { font-size: 38px; padding: 20px 24px; border-radius: 24px; background: rgba(30,41,59,.95); border: 3px solid #475569; color: #e2e8f0; font-weight: 800; }
 .op b { color: #a5b4fc; margin-right: 10px; }
@@ -32,7 +33,7 @@
   <div class="chan g"><b>🔊</b>Study group</div>
 </div>
 <div id="timer" class="abs center" style="opacity:0"><span class="pill">⏱ <span id="tn">5</span></span></div>
-<div id="bar" class="abs center" style="opacity:0"><span class="pill"><span class="slash">/setup</span><span class="opt">template: study</span></span></div>
+<div id="bar" class="abs center" style="opacity:0"><span class="pill">🌐 Dashboard · Template <span class="sel">📚 Study ▾</span><span class="ap" id="ap">Apply</span></span></div>
 <div id="opts" class="abs"><div class="op o0" style="opacity:0"><b>A</b>🎮 Gaming</div><div class="op o1" style="opacity:0"><b>B</b>📺 Streamer</div><div class="op o2" style="opacity:0"><b>C</b>📚 Study</div></div>
 <div id="pip" class="abs" style="opacity:0"></div>
 <script>
@@ -69,6 +70,8 @@ window.seek = function (t) {
   $('#tn').textContent = n;
   const beat = (t - 3.6) % 1; tm.style.transform = t > 3.6 ? `scale(${1 + 0.1 * Math.max(0, 1 - beat * 5)})` : '';
   pop($('#bar'), t, 10.0, { out: 14.2 });
+  $('#ap').style.transform = t > 10.7 && t < 10.9 ? 'scale(0.9)' : '';
+  $('#ap').textContent = t < 10.8 ? 'Apply' : 'Applied ✓';
   setPip(t < R ? 'think' : 'yay');
   pop($('#pip'), t, 3.9, { out: 14.2 });
   if (t > R) $('#pip').style.transform += ` translateY(${-Math.abs(Math.sin((t - R) * 6)) * 30 * (t < R + 1.6 ? 1 : 0)}px)`;
