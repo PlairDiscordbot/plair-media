@@ -36,6 +36,8 @@ A separate daily task at about 18:12 checks Buffer and tells the owner when that
 `schedulingType: "automatic"`. Video asset URL: `https://raw.githubusercontent.com/PlairDiscordbot/plair-media/main/videos/<file>.mp4`.
 Free plan: max 10 queued posts per channel (a week of 7 fits).
 
+Links: website https://plair.dev · Discord support server https://discord.gg/plair (the old discord.gg/JRB9eXanD7 link is retired).
+
 Captions: hook line + one-line payoff + "Free at plair.dev" (Instagram: "plair.dev (link in bio)") + 4-5 hashtags
 (#discord #discordserver #discordbot + topic tags like #gaming #discordtips #discordmod). YouTube title under 70 chars, ends with #shorts.
 
