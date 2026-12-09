@@ -5,6 +5,7 @@ The owner approves each video before it is scheduled. Nothing is posted without 
 
 ## Weekly flow (every Sunday, done by 11:00 Oslo)
 One video per day, Monday to Sunday, posted at 18:00 Oslo. All 7 are made in one batch on Sunday morning.
+0. **Check last week's numbers first.** Buffer `list_posts` (status sent, `includeMetrics: true`) for every post since the last batch. Per video and platform, note views, average watch time (sec) vs. video length, likes, comments. Metrics lag up to 24 h, so ignore posts younger than a day. Add a dated block to "What the numbers say" below (keep only the last 4 weeks), then let it shape this week's 7 videos: more of what held attention, less of what didn't.
 1. Make 7 videos for the coming Monday-Sunday (see "Making a video"). Each a different concept/style, none already in `LOG.md`. Skip any date that already has a row in LOG.md.
 2. Push each mp4 as `videos/YYYY-MM-DD-<slug>.mp4` (date = the day it will post) and its page as `studio/videos/YYYY-MM-DD-<slug>.html`.
 3. Send all 7 to the owner (SendUserFile) with a numbered list: day, concept, caption, YouTube title. Push notification: "This week's 7 videos are ready". Ask the owner to go through them and say yes / what to change per video.
@@ -13,6 +14,18 @@ One video per day, Monday to Sunday, posted at 18:00 Oslo. All 7 are made in one
 5. Add a row per video to `LOG.md` (date, slug, concept, style, status).
 
 A separate daily task at about 18:12 checks Buffer and tells the owner when that day's video went live (or failed).
+
+## What the numbers say (update every Sunday)
+**2026-12-09 (Dec 6-8, small sample, new accounts):**
+- Best by far: Dec 6 "messy server → fixed in 9 seconds" on YouTube: 1,247 views, 12 likes, 2 comments. Relatable before/after problem, real YouTube title. Older Nov Shorts: 54-420 views.
+- Most videos lose people in the first 2-3 seconds: average watch time 2.2-3.4 s on 16-17 s videos (TikTok, Instagram). The scam-link video got 152 TikTok views but 2.2 s average.
+- TikTok Dec 6 and Dec 7 show 0 views: check in the TikTok app that they are public before blaming the content.
+- Rules from this, until the numbers say otherwise:
+  1. **Hook in the first second, on screen at frame 0.** Start mid-action on the problem (the messy server, the raid already happening), with a big 3-7 word line. No empty background, nothing that pops in after 0.5 s.
+  2. **Shorter: 8-12 s.** End card max 1.5 s (now 2-3 s, about 15 % of each video). The CTA can sit in the caption.
+  3. **Before/after and "my server was a mess" problems first;** feature explainers second.
+  4. **Every YouTube post gets a real, specific title** (not "Untitled Video").
+  5. A loop helps: make the last frame lead back into the first.
 
 ## Buffer (organization "My organization", id 6b14d886f4c7640bdccb5a2d)
 | Platform | channelId | metadata |
