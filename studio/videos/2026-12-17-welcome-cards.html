@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+.wc { width: 900px; height: 400px; border-radius: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 30px 80px rgba(2,6,23,.6); }
+.wc .av { width: 150px; height: 150px; border-radius: 50%; border: 8px solid rgba(255,255,255,.9); background: linear-gradient(135deg,#f472b6,#8b5cf6); display: flex; align-items: center; justify-content: center; font-size: 76px; font-weight: 800; color: #fff; }
+.wc .sm { font-size: 26px; letter-spacing: 6px; font-weight: 800; color: rgba(255,255,255,.75); margin-top: 16px; }
+.wc .nm { font-size: 58px; font-weight: 800; color: #fff; }
+.wc .un { font-size: 28px; color: rgba(255,255,255,.8); }
+#card { left: 90px; top: 480px; }
+#pick { left: 90px; top: 920px; width: 900px; padding: 22px 26px; }
+#pick .ct { font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+#pick .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+#pick .chip { font-size: 28px; font-weight: 800; color: #e2e8f0; background: #15213b; border: 2px solid rgba(148,163,184,.3); border-radius: 999px; padding: 8px 20px; }
+#pick .chip.on { background: rgba(99,102,241,.4); border-color: #818cf8; color: #fff; }
+#msg { left: 70px; top: 480px; width: 940px; }
+#msg .wc { width: 760px; height: 338px; margin-top: 12px; }
+#msg .wc .av { width: 120px; height: 120px; font-size: 60px; }
+#msg .wc .nm { font-size: 48px; }
+#pip { left: 770px; top: 1370px; }
+#caps { top: 1180px; }
+</style></head><body>
+<div id="h1" class="abs hook">New member?<br>Give them this ✨</div>
+<div id="h2" class="abs hook" style="opacity:0">Set it up once.<br>Done. 👋</div>
+<div id="card" class="abs"></div>
+<div id="pick" class="abs card"><div class="ct">🖼️ Welcome image · Design</div><div class="chips" id="chips"></div></div>
+<div id="msg" class="abs dc" style="opacity:0"></div>
+<div id="pip" class="abs" style="opacity:0"></div>
+<div id="caps" class="abs cap"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const DES = [['Plair', 'linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6)'], ['Ocean', 'linear-gradient(135deg,#0ea5e9,#14b8a6)'], ['Sunset', 'linear-gradient(135deg,#f97316,#ec4899)'],
+  ['Forest', 'linear-gradient(135deg,#16a34a,#065f46)'], ['Candy', 'linear-gradient(135deg,#f9a8d4,#c084fc)'], ['Midnight', 'linear-gradient(135deg,#1e1b4b,#0f172a)']];
+const wc = (bg) => `<div class="wc" style="background:${bg}"><div class="av">N</div><div class="sm">WELCOME</div><div class="nm">nova_42</div><div class="un">Member #1,204</div></div>`;
+$('#chips').innerHTML = DES.map(([n]) => `<span class="chip">${n}</span>`).join('');
+$('#msg').innerHTML = msgHTML({ name: 'Plair', color: '#6366f1', letter: 'P', bot: true, time: 'Today at 18:00', text: 'Hey <b style="color:#c9cdfb">@nova_42</b>, welcome to <b>Pixel Squad</b>! You\'re member #1,204 🎉' }) + wc(DES[5][1]);
+const setPip = makePip('#pip', 230), setEndPip = makePip('#endpip', 230);
+const CAPS = [[0.1, 2.3, 'Every new member gets their own welcome card.'], [2.4, 4.6, 'Six designs. Pick your favorite.'], [4.9, 6.9, 'Their avatar, their name, their member number.'], [7.0, 8.6, 'Set it up once in the dashboard.']];
+let last = -1;
+window.seek = function (t) {
+  hookAt($('#h1'), t, 6.8);
+  hookAt($('#h2'), t, 8.6, 7.0);
+  const i = Math.max(0, Math.min(5, Math.floor((t - 1.0) / 0.65)));
+  const di = t < 1.0 ? 0 : i;
+  if (di !== last) { $('#card').innerHTML = wc(DES[di][1]); last = di; }
+  $$('#chips .chip').forEach((c, k) => c.classList.toggle('on', k === di));
+  const bump = t >= 1.0 && t < 4.9 ? Math.max(0, 1 - ((t - 1.0) % 0.65) * 6) : 0;
+  const c = $('#card'), p = $('#pick');
+  c.style.opacity = p.style.opacity = 1 - prog(t, 4.7, 4.9);
+  c.style.transform = `scale(${1 + 0.04 * bump})`;
+  pop($('#msg'), t, 4.9, { out: 8.6, dy: 60, scale: false });
+  setPip(t < 4.9 ? 'hi' : 'yay');
+  pop($('#pip'), t, 0.4, { out: 8.6 });
+  const cp = CAPS.find(([a, b]) => t >= a && t < b);
+  $('#caps').innerHTML = cp ? `<span>${cp[2]}</span>` : '';
+  setEndPip('point');
+  endCard(t, 8.8);
+  pop($('#endpip'), t, 9.2, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>

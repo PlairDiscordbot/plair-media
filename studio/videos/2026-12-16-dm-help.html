@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+#dms { left: 90px; top: 470px; width: 900px; height: 800px; overflow: hidden; }
+.dm { display: flex; gap: 20px; align-items: center; background: #2b2d31; border-radius: 24px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 14px 40px rgba(2,6,23,.45); }
+.dm .av { width: 70px; height: 70px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; color: #fff; }
+.dm .n { font-size: 28px; font-weight: 800; color: #fff; }
+.dm .x { font-size: 32px; color: #dbdee1; }
+#badge { left: 900px; top: 440px; width: 110px; height: 110px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 52px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 6px solid #0b1124; z-index: 5; }
+#panel { left: 90px; top: 470px; width: 900px; }
+.menu { margin-top: 16px; background: #1e1f22; border-radius: 12px; padding: 10px 0; }
+.menu div { font-size: 28px; color: #dbdee1; padding: 10px 20px; }
+.menu div.on { background: rgba(88,101,242,.35); color: #fff; }
+.menu .ph { color: #949ba4; }
+#tk { left: 90px; top: 470px; width: 900px; }
+#tk .hd { font-size: 30px; font-weight: 800; color: #949ba4; margin-bottom: 10px; }
+#tk .msg .tx { font-size: 34px; }
+#faq { margin-top: 6px; }
+#faq .tag { display: inline-block; font-size: 22px; font-weight: 800; color: #fde68a; background: rgba(251,191,36,.16); border: 1px solid rgba(251,191,36,.5); border-radius: 999px; padding: 4px 14px; margin-bottom: 8px; }
+#pip { left: 760px; top: 1330px; }
+#cur { left: 0; top: 0; }
+</style></head><body>
+<div id="h1" class="abs hook">Stop answering<br>DMs 🙃</div>
+<div id="h2" class="abs hook" style="opacity:0">Plair answers.<br>You chill. 😎</div>
+<div id="dms" class="abs"></div>
+<div id="badge" class="abs">4</div>
+<div id="panel" class="abs dc" style="opacity:0"><div class="emb"><div class="au"><span id="lg1"></span>Pixel Squad</div>
+  <div class="et">🎫 Need help? We've got you.</div><div class="ed">Open a private ticket and only you and our staff can see it.</div></div>
+  <div class="menu" id="menu"><div class="ph">Choose a topic…</div><div id="m1">🛠️ Setup help</div><div>🐞 Bug report</div><div>🛡️ Moderation &amp; safety</div></div></div>
+<div id="tk" class="abs dc" style="opacity:0"><div class="hd"># ticket-0042</div><div id="q"></div><div id="a"></div></div>
+<div id="cur" class="cursor" style="opacity:0"></div>
+<div id="pip" class="abs" style="opacity:0"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+$('#lg1').innerHTML = LOGO; $('#lg1').firstChild.style.cssText = 'width:34px;height:34px';
+$('#cur').innerHTML = CURSOR_SVG;
+const D = [['M', 'mika', '#f59e0b', 'can u help me'], ['J', 'jayden', '#10b981', 'how do i get roles'], ['S', 'sora', '#ec4899', 'HELLO??'], ['K', 'kev', '#6366f1', 'where r the rules'],
+  ['L', 'lina', '#06b6d4', 'my role is gone 😭'], ['T', 'theo', '#8b5cf6', 'is this server dead'], ['A', 'ari', '#ef4444', 'help pls'], ['R', 'rex', '#22c55e', 'how do i get roles']];
+$('#dms').innerHTML = D.map(([l, n, c, x]) => `<div class="dm"><div class="av" style="background:${c}">${l}</div><div><div class="n">${n}</div><div class="x">${x}</div></div></div>`).join('');
+$('#q').innerHTML = msgHTML({ name: 'jayden', color: '#10b981', text: 'how do i get roles?', time: 'Today at 18:02' });
+$('#a').innerHTML = msgHTML({ name: 'Plair', color: '#6366f1', letter: 'P', bot: true, text: '', time: 'Today at 18:02',
+  embed: `<div class="embed" id="faq"><span class="tag">💡 From your FAQ</span><div>Pick your roles in <b style="color:#c9cdfb">#self-roles</b> 🎭<br>Still stuck? A staff member jumps in.</div></div>` });
+const setPip = makePip('#pip', 230), setEndPip = makePip('#endpip', 230);
+window.seek = function (t) {
+  hookAt($('#h1'), t, 6.3);
+  hookAt($('#h2'), t, 8.4, 6.5);
+  const box = $('#dms');
+  box.style.opacity = 1 - prog(t, 2.1, 2.3);
+  $$('#dms .dm').forEach((d, i) => { if (i < 4) { d.style.opacity = 1; d.style.transform = ''; } else pop(d, t, 0.3 + (i - 4) * 0.35, { d: 0.25, dy: -40, scale: false }); });
+  box.style.transform = `translateY(${-Math.max(0, Math.min(4, (t - 0.3) / 0.35)) * 0}px)`;
+  $('#badge').textContent = Math.min(27, Math.round(4 + Math.max(0, t) * 11));
+  $('#badge').style.opacity = 1 - prog(t, 2.1, 2.3);
+  $('#badge').style.transform = `scale(${1 + 0.15 * Math.max(0, Math.sin(t * 10))})`;
+  pop($('#panel'), t, 2.3, { out: 3.9, dy: 60, scale: false });
+  const r = $('#m1').getBoundingClientRect(); const cu = $('#cur');
+  cu.style.opacity = Math.min(prog(t, 2.6, 2.75), 1 - prog(t, 3.8, 3.95));
+  const k = eOut(prog(t, 2.7, 3.3)); cu.style.left = mix(880, r.left + 120, k) + 'px'; cu.style.top = mix(1350, r.top + 22, k) + 'px';
+  $('#m1').classList.toggle('on', t > 3.4);
+  pop($('#tk'), t, 4.0, { out: 8.4, dy: 60, scale: false });
+  pop($('#q'), t, 4.3, { dy: 30, scale: false });
+  pop($('#a'), t, 5.0, { dy: 30, scale: false });
+  setPip(t < 5.0 ? 'oops' : 'yay');
+  pop($('#pip'), t, 0.4, { out: 8.4 });
+  setEndPip('point');
+  endCard(t, 8.6);
+  pop($('#endpip'), t, 9.0, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>

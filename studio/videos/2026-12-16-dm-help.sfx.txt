@@ -1,0 +1,1 @@
+pop@0.0:5 pop@0.3:1 pop@0.65:2 pop@1.0:3 pop@1.35:4 tick@0.5 tick@1.0 tick@1.5 tick@2.0 swoosh@2.3 key@3.4 whoosh@3.9 pop@4.3:2 pop@5.0:4 chime@5.05:2 pop@6.5:4 riser@8.1:0.5 whoosh@8.45 sparkle@8.65 boing@9.0

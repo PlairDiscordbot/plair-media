@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+#grid { left: 50px; top: 460px; width: 980px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sc { background: #2b2d31; border-radius: 26px; padding: 18px 12px 20px; border: 4px solid transparent; position: relative; height: 330px; overflow: hidden; }
+.sc .lt { position: absolute; right: 16px; top: 12px; width: 62px; height: 62px; border-radius: 50%; background: #6366f1; color: #fff; font-size: 36px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.sc .nm2 { font-size: 26px; font-weight: 800; color: #a5b4fc; margin: 0 0 6px 10px; }
+.sc .cat2 { font-size: 24px; margin-top: 8px; }
+.sc .chan2 { font-size: 30px; padding: 5px 10px; }
+.sc.on { border-color: #fbbf24; box-shadow: 0 0 0 6px rgba(251,191,36,.25); }
+#all { left: 60px; top: 1200px; width: 960px; padding: 20px 24px; }
+#all .ct { font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+#all .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+#all .chip { font-size: 26px; font-weight: 800; color: #e2e8f0; background: #15213b; border: 2px solid rgba(148,163,184,.3); border-radius: 999px; padding: 7px 18px; }
+#all .chip.on { background: rgba(99,102,241,.4); border-color: #818cf8; color: #fff; }
+#pip { left: 800px; top: 1390px; }
+</style></head><body>
+<div id="h1" class="abs hook">Which style<br>is yours? 👇</div>
+<div id="h2" class="abs hook" style="opacity:0">Comment<br>A, B, C or D 👇</div>
+<div id="grid" class="abs">
+  <div class="sc"><div class="lt">A</div><div class="nm2">Pipes</div><div class="cat2">━━ INFO ━━</div><div class="chan2"><b>#</b>📜┃rules</div><div class="chan2"><b>#</b>📢┃announcements</div><div class="chan2"><b>#</b>👋┃welcome</div></div>
+  <div class="sc"><div class="lt">B</div><div class="nm2">Tree</div><div class="cat2">╭─ 📌 INFO</div><div class="chan2"><b>#</b>├📜・rules</div><div class="chan2"><b>#</b>├📢・announcements</div><div class="chan2"><b>#</b>└👋・welcome</div></div>
+  <div class="sc"><div class="lt">C</div><div class="nm2">Aesthetic</div><div class="cat2">⋆˚｡ INFO ｡˚⋆</div><div class="chan2"><b>#</b>︱🎀︱ʀᴜʟᴇꜱ</div><div class="chan2"><b>#</b>︱💌︱ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛꜱ</div><div class="chan2"><b>#</b>︱🌷︱ᴡᴇʟᴄᴏᴍᴇ</div></div>
+  <div class="sc"><div class="lt">D</div><div class="nm2">Gamer</div><div class="cat2">━━ 𝙸𝙽𝙵𝙾 ━━</div><div class="chan2"><b>#</b>【📜】𝚛𝚞𝚕𝚎𝚜</div><div class="chan2"><b>#</b>【📢】𝚊𝚗𝚗𝚘𝚞𝚗𝚌𝚎𝚖𝚎𝚗𝚝𝚜</div><div class="chan2"><b>#</b>【👋】𝚠𝚎𝚕𝚌𝚘𝚖𝚎</div></div>
+</div>
+<div id="all" class="abs card" style="opacity:0"><div class="ct">🧱 Build from template · 2. Pick a style</div><div class="chips" id="chips"></div></div>
+<div id="pip" class="abs" style="opacity:0"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const ST = ['Classic', 'Modern', 'Pipes', 'Aesthetic', 'Bold', 'Tree', 'Brackets', 'Gamer', 'Dark', 'Minimal'];
+$('#chips').innerHTML = ST.map((s) => `<span class="chip">${s}</span>`).join('');
+const setPip = makePip('#pip', 210), setEndPip = makePip('#endpip', 230);
+window.seek = function (t) {
+  hookAt($('#h1'), t, 6.8);
+  hookAt($('#h2'), t, 8.4, 7.0);
+  const k = t >= 0.8 && t < 5.6 ? Math.floor((t - 0.8) / 1.2) : -1;
+  $$('#grid .sc').forEach((c, i) => {
+    c.classList.toggle('on', i === k);
+    const bump = i === k ? Math.max(0, 1 - ((t - 0.8) % 1.2) * 5) : 0;
+    c.style.transform = `scale(${1 + 0.05 * bump})`;
+    c.style.opacity = k >= 0 && i !== k ? 0.55 : 1;
+  });
+  $('#grid').style.opacity = 1 - prog(t, 8.4, 8.6);
+  pop($('#all'), t, 5.6, { out: 8.4, dy: 40, scale: false });
+  const ci = t >= 5.9 ? Math.floor((t - 5.9) / 0.12) % 10 : -1;
+  $$('#chips .chip').forEach((c, i) => c.classList.toggle('on', t >= 5.9 && t < 7.1 ? i === ci : i === 2 && t >= 7.1));
+  setPip(t < 5.6 ? 'think' : 'yay');
+  pop($('#pip'), t, 0.3, { out: 8.4 });
+  setEndPip('point');
+  endCard(t, 8.6);
+  pop($('#endpip'), t, 9.0, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>

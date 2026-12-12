@@ -1,0 +1,2 @@
+thud@0.0 tick@0.0 tick@0.16 tick@0.32 tick@0.48 tick@0.64 tick@0.8 tick@0.96 tick@1.12 tick@1.28 tick@1.44 tick@1.6 tick@1.76 tick@1.92 swoosh@2.2 thud@3.3 glitch@3.35 chime@3.4:0 whoosh@4.5 key@4.8 key@4.85 key@4.9 key@4.95 key@5.0 key@5.05 pop@6.0:4 chime@6.05:2 riser@8.3:0.5 whoosh@8.65 sparkle@8.85 boing@9.2
+voice (tts.py am_michael 1.2): tA@0.1 'Forty-seven accounts. Nine seconds.' | tB@2.55 'Plair spots the raid and locks the server down.' | tC@5.3 'Every raid account gets kicked.' | tD@7.1 'And you slept right through it.'

@@ -16,6 +16,10 @@ One video per day, Monday to Sunday, posted at 18:00 Oslo. All 7 are made in one
 A separate daily task at about 18:12 checks Buffer and tells the owner when that day's video went live (or failed).
 
 ## What the numbers say (update every Sunday)
+**2026-12-12 (Dec 6-11):**
+- TikTok picked up from Dec 8: 118-224 views per video (Dec 6-7 now show a few views, not 0). YouTube: Dec 6 still best (1,267), the rest 23-148. Instagram: 4-30.
+- Average watch time is still 1.5-3 s everywhere: the first second is still the problem. Week of Dec 14 is the first batch in the short format (10 s, hook at frame 0, 1.5 s end card), so compare against it next Sunday.
+
 **2026-12-09 (Dec 6-8, small sample, new accounts):**
 - Best by far: Dec 6 "messy server → fixed in 9 seconds" on YouTube: 1,247 views, 12 likes, 2 comments. Relatable before/after problem. Older Nov Shorts: 54-420 views.
 - Most videos lose people in the first 2-3 seconds: average watch time 2.2-3.4 s on 16-17 s videos (TikTok, Instagram). The scam-link video got 152 TikTok views but 2.2 s average.

@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+body { background: radial-gradient(900px 700px at 85% 10%, rgba(220,38,38,.26), transparent 70%), radial-gradient(800px 800px at 10% 95%, rgba(22,163,74,.22), transparent 70%), linear-gradient(180deg,#0b1124 0%,#111a35 55%,#0d1530 100%); }
+#chat { left: 70px; top: 460px; width: 940px; height: 560px; overflow: hidden; }
+.xp { position: absolute; font-size: 44px; font-weight: 800; color: #fde047; text-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#bar { left: 70px; top: 1050px; width: 940px; padding: 20px 26px; }
+#bar .row { display: flex; justify-content: space-between; font-size: 32px; font-weight: 800; color: #fff; }
+#bar .tr { margin-top: 14px; height: 30px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+#bar .fl { height: 100%; background: linear-gradient(90deg,#fbbf24,#f87171); border-radius: 999px; }
+#lvl { left: 0; right: 0; top: 560px; text-align: center; }
+#lvl .big { display: inline-block; font-size: 120px; font-weight: 800; background: linear-gradient(90deg,#f87171,#fbbf24 50%,#4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#lvl .sub { font-size: 56px; font-weight: 800; color: #fff; margin-top: 6px; }
+#role { top: 860px; }
+#role .pill { background: rgba(22,163,74,.25); border: 3px solid #4ade80; color: #dcfce7; font-size: 46px; }
+#rank { left: 90px; top: 520px; width: 900px; height: 320px; border-radius: 28px; background: linear-gradient(135deg,#1e1b4b,#0f172a); border: 2px solid rgba(165,180,252,.35); padding: 34px; display: flex; gap: 30px; align-items: center; box-shadow: 0 30px 80px rgba(2,6,23,.6); }
+#rank .av { width: 170px; height: 170px; border-radius: 50%; background: linear-gradient(135deg,#f472b6,#8b5cf6); border: 7px solid #a5b4fc; display: flex; align-items: center; justify-content: center; font-size: 84px; font-weight: 800; color: #fff; flex: none; }
+#rank .nm { font-size: 52px; font-weight: 800; color: #fff; }
+#rank .st { font-size: 30px; color: #c7d2fe; margin-top: 6px; font-weight: 800; letter-spacing: 1px; }
+#rank .tr { margin-top: 18px; height: 26px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; width: 600px; }
+#rank .fl { height: 100%; width: 12%; background: linear-gradient(90deg,#38bdf8,#8b5cf6); }
+#rank .xpx { font-size: 24px; color: #a5b4fc; margin-top: 8px; }
+#cmd { left: 90px; top: 440px; font-size: 34px; color: #dbdee1; }
+#cmd b { background: rgba(88,101,242,.3); color: #c9cdfb; padding: 2px 10px; border-radius: 8px; }
+#pipw { left: 760px; top: 1300px; width: 240px; height: 240px; }
+#pip { position: absolute; left: 0; top: 0; }
+</style></head><body>
+<div id="h1" class="abs hook">Chatting is a<br>game now 🎄</div>
+<div id="h2" class="abs hook" style="opacity:0">Who's #1 in<br>your server? 👇</div>
+<div id="chat" class="abs dc"></div>
+<div id="bar" class="abs card"><div class="row"><span>⭐ Level 9</span><span id="xpn">3,600 / 4,675 XP</span></div><div class="tr"><div class="fl" id="fl"></div></div></div>
+<div id="lvl" class="abs" style="opacity:0"><div class="big">LEVEL UP!</div><div class="sub">nova_42 is now level 10 ⭐</div></div>
+<div id="role" class="abs center" style="opacity:0"><span class="pill">🎁 New role: 🎄 Elf</span></div>
+<div id="cmd" class="abs" style="opacity:0">nova_42 used <b>/rank</b></div>
+<div id="rank" class="abs" style="opacity:0"><div class="av">N</div><div><div class="nm">nova_42</div><div class="st">LEVEL 10 · RANK #3</div><div class="tr"><div class="fl"></div></div><div class="xpx">4,675 XP</div></div></div>
+<div id="pipw" class="abs" style="opacity:0"><div id="pip"></div><div id="hat"></div></div>
+<div id="xps"></div>
+<script>
+header();
+snowInit(60);
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+const M = [['nova_42', '#ec4899', 'merry xmas everyone 🎄'], ['kev', '#6366f1', "who's playing tonight?"], ['nova_42', '#ec4899', 'meee 🙋'], ['sora', '#10b981', 'gg last night'], ['nova_42', '#ec4899', "LET'S GOOO 🔥"]];
+$('#chat').innerHTML = M.map(([n, c, x]) => `<div class="m">${msgHTML({ name: n, color: c, text: x, time: 'Today at 18:00' })}</div>`).join('');
+$('#xps').innerHTML = [0, 2, 4].map((i) => `<div class="xp abs" id="xp${i}">+${[17, 21, 19][i / 2]} XP</div>`).join('');
+const setPip = makePip('#pip', 240), setEndPip = makePip('#endpip', 230);
+$('#hat').innerHTML = santaHat(240);
+const T = [0, 0.5, 1.0, 1.5, 2.0];
+window.seek = function (t) {
+  snow(t);
+  hookAt($('#h1'), t, 6.4);
+  hookAt($('#h2'), t, 8.4, 6.6);
+  const ch = $('#chat');
+  ch.style.opacity = 1 - prog(t, 2.6, 2.8);
+  $$('#chat .m').forEach((m, i) => { if (i < 2) { m.style.opacity = 1; m.style.transform = ''; } else pop(m, t, T[i] - 0.3, { d: 0.25, dy: 30, scale: false }); });
+  [0, 2, 4].forEach((i) => {
+    const x = $('#xp' + i), a = i === 0 ? 0.05 : T[i] - 0.25, p = prog(t, a, a + 0.9);
+    x.style.left = '820px'; x.style.top = (520 + [0, 2, 4].indexOf(i) * 150 - p * 90) + 'px';
+    x.style.opacity = t < a ? 0 : Math.min(1, p * 5) * (1 - prog(t, a + 0.6, a + 0.9));
+    if (t > 2.6) x.style.opacity = 0;
+  });
+  const f = Math.min(1, 0.77 + Math.max(0, t) * 0.09);
+  $('#fl').style.width = (t < 2.6 ? f : 1) * 100 + '%';
+  $('#xpn').textContent = t < 2.6 ? `${Math.round(3600 + (f - 0.77) / 0.23 * 1000).toLocaleString('en-US')} / 4,675 XP` : '4,675 / 4,675 XP';
+  $('#bar').style.opacity = 1 - prog(t, 2.8, 3.0);
+  const l = $('#lvl'), lp = prog(t, 2.6, 2.9);
+  l.style.opacity = Math.min(lp * 2, 1 - prog(t, 4.4, 4.6));
+  l.style.transform = `scale(${mix(2.2, 1, eOut(lp))})`;
+  pop($('#role'), t, 3.3, { out: 4.4 });
+  pop($('#cmd'), t, 4.6, { out: 8.4, dy: 20, scale: false });
+  pop($('#rank'), t, 4.8, { out: 8.4 });
+  $('#rank .fl').style.width = (2 + eOut(prog(t, 5.2, 6.2)) * 10) + '%';
+  setPip(t < 2.6 ? 'idle' : 'yay');
+  pop($('#pipw'), t, 0.3, { out: 8.4 });
+  if (t > 2.6 && t < 4.2) $('#pipw').style.transform += ` translateY(${-Math.abs(Math.sin((t - 2.6) * 7)) * 34}px)`;
+  setEndPip('yay');
+  endCard(t, 8.6);
+  pop($('#endpip'), t, 9.0, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>

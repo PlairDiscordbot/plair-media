@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+#ver { left: 90px; top: 470px; width: 900px; }
+#cap { margin-top: 16px; height: 150px; border-radius: 14px; background: repeating-linear-gradient(35deg,#e5e7eb 0 14px,#d1d5db 14px 28px); display: flex; align-items: center; justify-content: center; gap: 18px; position: relative; overflow: hidden; }
+#cap span { font-family: Georgia, serif; font-size: 84px; font-weight: 800; color: #1e293b; display: inline-block; }
+#cap i { position: absolute; left: -20px; right: -20px; top: 72px; height: 5px; background: #475569; transform: rotate(-6deg); }
+#who { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+#who .av { width: 66px; height: 66px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; background: #4b5563; flex: none; }
+#who .nmx { font-size: 28px; font-weight: 800; color: #fff; width: 130px; }
+#inp { flex: 1; height: 70px; border-radius: 12px; background: #1e1f22; border: 2px solid #3f4147; font-size: 40px; letter-spacing: 6px; color: #fff; display: flex; align-items: center; padding: 0 20px; font-weight: 800; }
+#res { margin-top: 16px; font-size: 36px; font-weight: 800; height: 46px; }
+#cnt { top: 1150px; }
+#cnt .pill { background: rgba(239,68,68,.16); border: 3px solid #f87171; color: #fecaca; font-size: 40px; }
+#open { left: 90px; top: 1150px; width: 900px; padding: 16px 18px; }
+#pip { left: 770px; top: 1350px; }
+</style></head><body>
+<div id="h1" class="abs hook">POV: you're<br>a bot 🤖</div>
+<div id="h2" class="abs hook" style="opacity:0">Humans in.<br>Bots out. 🔐</div>
+<div id="ver" class="abs dc"><div class="emb" style="border-left-color:#34d399"><div class="au"><span id="lgv"></span>Plair Verification</div>
+  <div class="et">Welcome to Pixel Squad</div><div class="ed">Type the code from the picture to get in.</div>
+  <div id="cap"><span style="transform:rotate(-12deg)">7</span><span style="transform:rotate(9deg) translateY(10px)">K</span><span style="transform:rotate(-5deg)">Q</span><span style="transform:rotate(14deg) translateY(-8px)">4</span><span style="transform:rotate(-9deg)">X</span><i></i></div></div>
+  <div id="who"><div class="av" id="wav">🤖</div><div class="nmx" id="wnm">bot_1</div><div id="inp"></div></div>
+  <div id="res"></div></div>
+<div id="cnt" class="abs center"><span class="pill">🤖 Bots that got in: <b>0</b></span></div>
+<div id="open" class="abs dc" style="opacity:0"><div class="cat2">💬 COMMUNITY</div><div class="chan2"><b>#</b>general</div><div class="chan2"><b>#</b>memes</div><div class="chan2"><b>🔊</b>Lobby</div></div>
+<div id="pip" class="abs" style="opacity:0"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+$("#lgv").innerHTML = LOGO; $("#lgv").firstChild.style.cssText = 'width:34px;height:34px';
+const setPip = makePip('#pip', 230), setEndPip = makePip('#endpip', 230);
+// attempts: [start, name, avatar, typed, ok]
+const A = [[0.5, 'bot_1', '🤖', '?????', 0], [1.7, 'bot_2', '🤖', '7K0AX', 0], [2.9, 'bot_3', '🤖', 'aaaaa', 0], [4.3, 'lena', 'L', '7KQ4X', 1]];
+window.seek = function (t) {
+  hookAt($('#h1'), t, 6.8);
+  hookAt($('#h2'), t, 8.4, 7.0);
+  let cur = A[0]; for (const a of A) if (t >= a[0] - 0.15) cur = a;
+  const [s, nm, av, typed, ok] = cur;
+  $('#wnm').textContent = nm; $('#wav').textContent = av;
+  $('#wav').style.background = ok ? '#ec4899' : '#4b5563'; $('#wav').style.fontWeight = '800'; $('#wav').style.color = '#fff';
+  const per = ok ? 0.18 : 0.1;
+  const n = Math.max(0, Math.min(5, Math.floor((t - s) / per) + 1));
+  $('#inp').textContent = t >= s ? typed.slice(0, n) : '';
+  const done = s + per * 5 + 0.15;
+  const r = $('#res'), inp = $('#inp');
+  if (t >= done) {
+    r.textContent = ok ? '✅ Verified! The server opens up 🎉' : '❌ Wrong code. Still locked out.';
+    r.style.color = ok ? '#34d399' : '#f87171';
+    inp.style.borderColor = ok ? '#34d399' : '#f87171';
+    if (!ok) inp.style.transform = `translateX(${Math.sin((t - done) * 60) * 10 * Math.max(0, 1 - (t - done) * 3)}px)`; else inp.style.transform = '';
+  } else { r.textContent = ''; inp.style.borderColor = '#3f4147'; inp.style.transform = ''; }
+  const v = $('#ver'); v.style.opacity = 1 - prog(t, 8.4, 8.6);
+  $('#cnt').style.opacity = 1 - prog(t, 4.2, 4.4);
+  $('#cnt').style.transform = `scale(${1 + 0.08 * Math.max(0, Math.sin(t * 8))})`;
+  pop($('#open'), t, 5.6, { out: 8.4, dy: 40, scale: false });
+  setPip(t < 4.3 ? 'think' : t < 5.4 ? 'idle' : 'yay');
+  pop($('#pip'), t, 0.3, { out: 8.4 });
+  setEndPip('point');
+  endCard(t, 8.6);
+  pop($('#endpip'), t, 9.0, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>

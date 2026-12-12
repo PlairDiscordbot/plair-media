@@ -1,0 +1,2 @@
+pop@0.0:5 swoosh@1.0 pop@1.0:0 pop@1.65:1 pop@2.3:2 pop@2.95:3 pop@3.6:4 pop@4.25:5 whoosh@4.8 pop@4.9:3 chime@5.0:2 pop@7.0:4 riser@8.3:0.5 whoosh@8.65 sparkle@8.85 boing@9.2
+voice (tts.py af_heart 1.2): hA@0.1 'Every new member gets their own welcome card.' | hB@2.4 'Six designs. Pick your favorite.' | hC@4.9 'Their avatar, their name, their member number.' | hD@7.0 'Set it up once in the dashboard.'

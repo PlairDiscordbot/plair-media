@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+#before, #after { left: 110px; top: 470px; width: 860px; height: 820px; padding: 22px 16px; overflow: hidden; }
+#before { background: #2b2d31; border-radius: 30px; }
+#after { background: #2b2d31; border-radius: 30px; }
+#before .chan2 { color: #949ba4; }
+#s1 { left: 560px; top: 560px; color: #f87171; border-color: #f87171; }
+#s2 { left: 600px; top: 560px; color: #34d399; border-color: #34d399; }
+#pip { left: 60px; top: 1330px; }
+#cur { left: 0; top: 0; }
+.tc { background: #0f172a; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px 14px; font-size: 20px; font-weight: 800; color: #e2e8f0; }
+.tc.on { border: 2px solid #818cf8; background: rgba(99,102,241,.2); }
+.tg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#okb { margin-left: 12px; font-size: 20px; font-weight: 800; color: #34d399; }
+</style></head><body>
+<div id="h1" class="abs hook">Rate my server<br>1-10 💀</div>
+<div id="h2" class="abs hook" style="opacity:0">Now rate it 👇</div>
+<div id="before" class="abs">
+  <div class="cat2">TEXT CHANNELS</div>
+  <div class="chan2"><b>#</b>general</div><div class="chan2"><b>#</b>general-2</div><div class="chan2"><b>#</b>new-channel</div>
+  <div class="chan2"><b>#</b>asdf</div><div class="chan2"><b>#</b>rules??</div><div class="chan2"><b>#</b>memes-old</div>
+  <div class="chan2"><b>#</b>bot-spam-3</div><div class="chan2"><b>#</b>test</div>
+  <div class="cat2">VOICE CHANNELS</div>
+  <div class="chan2"><b>🔊</b>Voice 1</div><div class="chan2"><b>🔊</b>Voice 1 (1)</div><div class="chan2"><b>🔊</b>voice-test</div>
+</div>
+<div id="after" class="abs" style="opacity:0">
+  <div class="cat2">━━ INFO ━━</div>
+  <div class="chan2"><b>#</b>📜┃rules</div><div class="chan2"><b>#</b>📢┃announcements</div><div class="chan2"><b>#</b>👋┃welcome</div>
+  <div class="cat2">━━ COMMUNITY ━━</div>
+  <div class="chan2"><b>#</b>💬┃general</div><div class="chan2"><b>#</b>🎮┃looking-for-group</div><div class="chan2"><b>#</b>🎬┃clips-and-highlights</div>
+  <div class="cat2">━━ VOICE ━━</div>
+  <div class="chan2"><b>🔊</b>🎮┃Lobby</div><div class="chan2"><b>🔊</b>🎧┃Squad 1</div><div class="chan2"><b>🔊</b>🎧┃Squad 2</div>
+</div>
+<div id="s1" class="abs stamp" style="opacity:0">2/10</div>
+<div id="s2" class="abs stamp" style="opacity:0">10/10</div>
+<div id="dwrap" class="abs" style="opacity:0;left:0;top:0"></div>
+<div id="cur" class="cursor" style="opacity:0"></div>
+<div id="pip" class="abs" style="opacity:0"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+$('#dwrap').innerHTML = dashHTML({ id: 'dwin', open: ['SERVER CREATION'], active: 'Build from template', server: 'Pixel Squad', icon: '🎮', members: '128 members',
+  body: `<div class="cd"><div class="ct">1. Pick a template</div><div class="tg"><div class="tc on">Gaming community</div><div class="tc">Streamer community</div><div class="tc">General community</div><div class="tc">Study group</div></div></div>
+  <div class="cd"><div class="ct">2. Pick a style</div><div class="chips"><span class="chip">Classic</span><span class="chip">Modern</span><span class="chip on">Pipes</span><span class="chip">Tree</span><span class="chip">Gamer</span></div></div>
+  <div class="cd"><span class="go" id="bs">Build server</span><span id="okb"></span></div>` });
+$('#dwin').style.cssText = 'left:60px;top:470px;width:960px;height:720px;';
+$('#cur').innerHTML = CURSOR_SVG;
+const setPip = makePip('#pip', 230), setEndPip = makePip('#endpip', 230);
+window.seek = function (t) {
+  hookAt($('#h1'), t, 3.7);
+  hookAt($('#h2'), t, 8.3, 5.9);
+  // before card shakes a little, visible at frame 0
+  const b = $('#before');
+  b.style.opacity = 1 - prog(t, 1.5, 1.75);
+  b.style.transform = `rotate(${Math.sin(t * 9) * 0.6}deg)`;
+  slam($('#s1'), t, 0.6, 1.5);
+  // dashboard
+  pop($('#dwrap'), t, 1.6, { out: 3.6, dy: 60, scale: false });
+  const r = $('#bs').getBoundingClientRect();
+  const cu = $('#cur'); cu.style.opacity = Math.min(prog(t, 2.0, 2.15), 1 - prog(t, 3.4, 3.55));
+  const k = eOut(prog(t, 2.1, 2.9));
+  cu.style.left = mix(900, r.left + r.width * 0.5, k) + 'px'; cu.style.top = mix(1250, r.top + r.height * 0.55, k) + 'px';
+  $('#bs').style.transform = t > 3.0 && t < 3.2 ? 'scale(0.92)' : '';
+  $('#okb').textContent = t < 3.1 ? '' : '✓ Server built';
+  // after
+  pop($('#after'), t, 3.75, { out: 8.3, dy: 40, scale: false });
+  $$('#after > div').forEach((c, i) => pop(c, t, 3.85 + i * 0.12, { d: 0.25, dy: 20, scale: false }));
+  slam($('#s2'), t, 5.4, 8.3);
+  setPip(t < 3.1 ? 'oops' : 'yay');
+  pop($('#pip'), t, 0.3, { out: 8.3 });
+  if (t > 5.4) $('#pip').style.transform += ` translateY(${-Math.abs(Math.sin((t - 5.4) * 7)) * 30 * (t < 6.8 ? 1 : 0)}px)`;
+  setEndPip('point');
+  endCard(t, 8.5);
+  pop($('#endpip'), t, 8.9, { dy: 80 });
+};
+window.seek(0);
+</script></body></html>
