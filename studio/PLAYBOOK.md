@@ -37,7 +37,7 @@ A separate daily task at about 18:12 checks Buffer and tells the owner when that
 | TikTok (plairbot) | 6b14d9565ead0a865d2bd08e | `tiktok: {isAiGenerated: true}` |
 | Instagram (plaircontact, business) | 6b14db685ead0a865d2bdd9b | `instagram: {type: "reel", shouldShareToFeed: true, isAiGenerated: true}` |
 
-`schedulingType: "automatic"`. Video asset URL: `https://raw.githubusercontent.com/PlairDiscordbot/plair-media/main/videos/<file>.mp4`.
+`schedulingType: "automatic"`. Attach the video as `assets: [{video: {url: <raw link>}}]` (a link pinned to the commit, e.g. `.../plair-media/<commit>/videos/<file>.mp4`). Buffer's newer `upload_asset` step currently fails ("connector requires additional permissions"); the url form still works. Video asset URL: `https://raw.githubusercontent.com/PlairDiscordbot/plair-media/main/videos/<file>.mp4`.
 Free plan: max 10 queued posts per channel (a week of 7 fits).
 
 Links: website https://plair.dev · Discord support server https://discord.gg/plair (the old discord.gg/JRB9eXanD7 link is retired).
