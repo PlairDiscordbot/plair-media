@@ -17,7 +17,7 @@
 | 2026-12-18 | 2026-12-18-captcha-bots | POV you're a bot: 3 bots fail the image captcha, a human passes · style: POV skit, text only, 10 s | Approved, scheduled 18:00 (YT, TikTok, IG) |
 | 2026-12-19 | 2026-12-19-xmas-levels | XP → LEVEL UP → role reward → /rank card · style: Christmas, snow + Santa Pip, text only, 10 s | Approved, scheduled 18:00 (YT, TikTok, IG) |
 | 2026-12-20 | 2026-12-20-pick-a-style | Which style is yours? Pipes/Tree/Aesthetic/Gamer, comment A-D · style: quiz, text only, 10 s | Approved, scheduled 18:00 (YT, TikTok, IG) |
-| 2026-12-21 | 2026-12-21-ep1-new-server | Max's Server Ep 1: empty server → Pip builds it → 128 members → Raidlord joins (cliffhanger) · story, narrated (bm_george), 17.6 s | Sent for review |
+| 2026-12-21 | 2026-12-21-ep1-new-server | Max's Server Ep 1: empty server → Pip builds it → 128 members → Raidlord joins (cliffhanger) · story, narrated (am_michael), 17.6 s | Sent for review |
 | 2026-12-22 | 2026-12-22-ep2-troll | Ep 2: Raidlord spams scam links → Automod Recommended → messages removed · story, text only, 17.7 s | Sent for review |
 | 2026-12-23 | 2026-12-23-ep3-3am-raid | Ep 3: 3 AM raid while Max sleeps → anti-raid lockdown, kicks → morning log · story, narrated, 18 s | Sent for review |
 | 2026-12-24 | 2026-12-24-ep4-xmas-eve | Ep 4: Christmas Eve giveaway, 212 entries, alt blocked by min. account age · story, snow, text only, 17.4 s | Sent for review |

@@ -1,2 +1,1 @@
 pop@0.4:1 key@0.6 key@0.88 key@1.16 key@1.44 key@1.72 pop@1.6:2 chime@2.2:2 swoosh@3.6 pop@4.6:1 swoosh@7.0 pop@7.6 pop@7.95 pop@8.3 pop@8.65 pop@9.0 pop@9.35 pop@8.6:5 thud@12.4 swoosh@12.4 pop@12.8:1 pop@13.8:4 riser@15.9:0.5 whoosh@16.3 sparkle@16.5 chime@16.6:4 boing@17.0
-narrator (tts.py bm_george 1.1): 0.2 'Final episode. Raidlord wants in. For real.' | 7.05 'One week. Three members, to five hundred and twelve.' | 10.4 'And the server runs itself.'

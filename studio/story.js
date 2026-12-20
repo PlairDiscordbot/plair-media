@@ -69,7 +69,8 @@ function personSVG({ hair = 'spiky', hairCol = '#2b1d14', hoodie = '#7c3aed', sk
   const hairBack = hair === 'long' ? `<path d="M58 150 Q52 60 150 48 Q248 60 242 150 L252 330 L206 330 L212 170 L88 170 L94 330 L48 330 Z" fill="${hairCol}"/>` : '';
   const hairTop = hair === 'long'
     ? `<path d="M62 160 Q58 58 150 52 Q244 58 238 160 Q214 98 150 104 Q96 104 62 160 Z" fill="${hairCol}"/>`
-    : `<path d="M60 150 L66 92 L90 104 L96 62 L124 86 L140 46 L162 82 L186 54 L198 92 L224 74 L232 110 L242 150 Q220 104 150 108 Q84 104 60 150 Z" fill="${hairCol}"/>`;
+    : `<path d="M60 176 C46 112 70 58 122 46 C132 30 156 26 168 38 C186 26 214 36 220 56 C246 70 256 118 242 176 C236 150 228 130 216 118 C200 128 172 124 154 112 C138 132 108 138 84 128 C74 140 66 156 60 176 Z" fill="${hairCol}"/>
+       <path d="M96 76 C118 58 150 52 176 58" stroke="rgba(255,255,255,.18)" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   const hatSvg = hat ? `<path d="M64 108 Q150 10 236 108 Z" fill="#dc2626"/><path d="M200 60 Q250 40 268 92" stroke="#dc2626" stroke-width="26" fill="none" stroke-linecap="round"/><circle cx="270" cy="98" r="20" fill="#fff"/><rect x="56" y="98" width="188" height="28" rx="14" fill="#fff"/>` : '';
   const ph = phones ? `<path d="M74 262 Q150 300 226 262" stroke="#0f172a" stroke-width="12" fill="none"/><rect x="58" y="248" width="34" height="44" rx="12" fill="#0f172a"/><rect x="208" y="248" width="34" height="44" rx="12" fill="#0f172a"/>` : '';
   return `<svg viewBox="0 0 300 340" width="100%" height="100%">

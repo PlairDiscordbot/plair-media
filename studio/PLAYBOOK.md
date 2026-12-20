@@ -21,6 +21,7 @@ A separate daily task at about 18:12 checks Buffer and tells the owner when that
 - TikTok is now steady at 250-880 per video. Short format alone did not fix watch time (still 1.5-4 s); characters and a POV did.
 - Dec 19 YouTube post failed: "The daily posting limit for this channel has been reached". Watch for it; YouTube may limit uploads on unverified channels.
 - Owner asked for story-driven videos: week of Dec 21 is "Max's Server" season 1 (7 episodes, 15-20 s, recurring characters, cliffhangers). Kit: studio/story.js. Compare next Sunday.
+- Narrator: use am_michael (American). The owner said the British voice mispronounced words: tts.py now matches the accent rules to the voice, but write numbers and times as words ("three in the morning", not "3 AM"), and spell acronyms with dots ("F.A.Q.").
 
 **2026-12-12 (Dec 6-11):**
 - TikTok picked up from Dec 8: 118-224 views per video (Dec 6-7 now show a few views, not 0). YouTube: Dec 6 still best (1,267), the rest 23-148. Instagram: 4-30.

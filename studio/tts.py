@@ -19,7 +19,8 @@ voice = sys.argv[3] if len(sys.argv) > 3 else "am_puck"
 speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.05
 pip = len(sys.argv) > 5 and sys.argv[5] == "pip"
 k = Kokoro(f"{C}/kokoro.onnx", f"{C}/voices.bin")
-s, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
+lang = "en-gb" if voice.startswith(("bf_", "bm_")) else "en-us"  # British voices need British pronunciation rules
+s, sr = k.create(text, voice=voice, speed=speed, lang=lang)
 tmp = out + ".raw.wav"; sf.write(tmp, s, sr)
 af = "loudnorm=I=-16:TP=-2"
 if pip:  # +3 semitones, same speed
