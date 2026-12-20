@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#piphat { left: 800px; top: 1250px; width: 230px; height: 230px; z-index: 4; }
+.dm { display: flex; gap: 18px; align-items: center; background: #2b2d31; border-radius: 20px; padding: 14px 18px; margin: 10px; }
+.dm .av { width: 64px; height: 64px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #fff; }
+.dm .n { font-size: 26px; font-weight: 800; color: #fff; } .dm .x { font-size: 30px; color: #dbdee1; }
+.tag2 { display: inline-block; font-size: 22px; font-weight: 800; color: #fde68a; background: rgba(251,191,36,.16); border: 1px solid rgba(251,191,36,.5); border-radius: 999px; padding: 3px 12px; margin-bottom: 6px; }
+.ping { color: #c9cdfb; background: rgba(88,101,242,.3); border-radius: 6px; padding: 0 6px; }
+.stars { font-size: 56px; letter-spacing: 6px; }
+#gift { left: 360px; top: 1300px; font-size: 140px; z-index: 5; }
+#badge { left: 940px; top: 420px; width: 96px; height: 96px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 6px solid #0b1124; z-index: 6; }
+</style></head><body>
+<div id="stage"></div>
+<script>
+const D = [['M', 'mika', '#f59e0b', 'how do i get roles'], ['J', 'jayden', '#10b981', 'where r the rules'], ['S', 'sora', '#ec4899', 'my role is gone 😭'], ['K', 'kev', '#6366f1', 'MAX HELP'], ['L', 'lina', '#06b6d4', 'how do i get roles??']];
+const S1 = `<div class="sc" id="s1"><div class="dchat" style="padding:8px"><div class="ch" style="margin:10px">📱 Direct Messages</div>${D.map(([l, n, c, x]) => `<div class="dm"><div class="av" style="background:${c}">${l}</div><div><div class="n">${n}</div><div class="x">${x}</div></div></div>`).join('')}</div></div>`;
+const S2 = `<div class="sc" id="s2"><div class="dchat"><div class="ch"><b>#</b> ticket-0101</div>
+  ${msgHTML({ name: 'mika', color: '#f59e0b', time: 'Today at 10:02', text: 'how do i get roles?' })}
+  <div id="a1">${msgHTML({ name: 'Plair', color: '#6366f1', letter: 'P', bot: true, time: 'Today at 10:02', text: '', embed: `<div class="embed"><span class="tag2">💡 From your FAQ</span><div>Pick your roles in <b style="color:#c9cdfb">#self-roles</b> 🎭</div></div>` })}</div></div></div>`;
+const S3 = `<div class="sc" id="s3"><div class="dchat"><div class="ch"><b>#</b> ticket-0102</div>
+  ${msgHTML({ name: 'sora', color: '#ec4899', time: 'Today at 10:05', text: 'my role is gone 😭 can someone check?' })}
+  <div id="a2">${msgHTML({ name: 'Plair', color: '#6366f1', letter: 'P', bot: true, time: 'Today at 10:05', text: 'This one needs a human. <span class="ping">@Support Team</span> will help you 👋' })}</div></div></div>`;
+const S4 = `<div class="sc" id="s4"><div class="dchat"><div class="ch">📱 Plair · Direct Message</div>
+  ${msgHTML({ name: 'Plair', color: '#6366f1', letter: 'P', bot: true, time: 'Today at 10:20', text: 'Your ticket was closed. How did we do?' })}
+  <div style="margin-left:108px" class="stars" id="st">⭐⭐⭐⭐⭐</div></div></div>`;
+$('#stage').innerHTML = sceneHTML({ ep: 5, hook: '', room: 'xmas', screensHTML: S1 + S2 + S3 + S4 });
+header(); snowInit(50); $('#room').after($('#snow'));
+document.body.insertAdjacentHTML('beforeend', '<div id="piphat" class="abs"></div><div id="gift" class="abs" style="opacity:0">🎁</div><div id="badge" class="abs">5</div>');
+$('#piphat').innerHTML = santaHat(230);
+const setMax = setter('#max', personSVG);
+const setPip = makePip('#pip', 230), setNP = makePip('#npip', 220);
+window.seek = function (t) {
+  snow(t);
+  hookSeq(t, [[0, 'Christmas Day 🎄<br>Max\'s phone: 47 DMs 📱'], [4.3, 'Pip: "I got this." 😎'], [11.6, 'Merry Christmas, Max ☕']], 15.0);
+  screens(t, [['#s1', -1, 4.4], ['#s2', 4.4, 8.4], ['#s3', 8.4, 11.6], ['#s4', 11.6, 99]]);
+  $('#badge').textContent = Math.min(47, Math.round(5 + Math.max(0, t) * 11)); $('#badge').style.opacity = 1 - prog(t, 4.2, 4.4);
+  $('#badge').style.transform = `scale(${1 + 0.15 * Math.max(0, Math.sin(t * 10))})`;
+  $$('#s1 .dm').forEach((d, i) => { d.style.opacity = i < 2 || t > 0.5 + (i - 2) * 0.6 ? 1 : 0; });
+  setMax({ mood: t < 4.3 ? 'stress' : 'happy', hat: true });
+  $('#max').style.transform = t < 4.3 ? `translateX(${Math.sin(t * 40) * 2}px)` : '';
+  pop($('#gift'), t, 6.0, { out: 11.4 });
+  if (t > 11.4) { $('#gift').textContent = '☕'; pop($('#gift'), t, 11.6, { dy: 30 }); }
+  else $('#gift').textContent = '🎁';
+  setPip(t < 3.2 ? 'oops' : t < 11.6 ? 'point' : 'yay'); $('#pip').style.opacity = 1;
+  talk('#bm', t, [[0.8, 3.0, "it's CHRISTMAS 😩"], [12.2, 14.6, 'best Christmas ever ☕']]);
+  say('#bp', t, 3.2, 5.6, 'Go open your presents.<br>I got this 🎄'.replace('<br>', ' '));
+  pop($('#a1'), t, 5.4, { dy: 30, scale: false });
+  pop($('#a2'), t, 9.4, { dy: 30, scale: false });
+  $('#st').style.clipPath = `inset(0 ${100 - prog(t, 12.0, 12.8) * 100}% 0 0)`;
+  caps(t, [[0.2, 3.1, 'Christmas morning. The pings will not stop.'], [5.6, 8.8, 'Plair answers common questions from the FAQ.'], [8.85, 11.45, "Anything it can't answer goes to the staff."], [11.7, 12.1, '']]);
+  setNP('yay');
+  nextCard(t, 15.1, 'EP 6', 'The new kid 👋<br>Tomorrow 18:00');
+};
+window.seek(0);
+</script></body></html>

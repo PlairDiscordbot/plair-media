@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#raid { left: 700px; top: 455px; width: 290px; height: 330px; z-index: 5; }
+#br { left: 380px; top: 460px; }
+.jl { font-size: 32px; color: #dbdee1; padding: 6px 0; white-space: nowrap; } .jl i { font-style: normal; color: #f87171; font-weight: 800; margin-right: 10px; }
+.jl.k { color: #6b7280; text-decoration: line-through; } .jl.k i { color: #6b7280; }
+#lock { position: absolute; left: 0; right: 0; top: 270px; text-align: center; opacity: 0; }
+#lock span { display: inline-block; background: #dc2626; color: #fff; font-weight: 800; font-size: 72px; padding: 18px 40px; border-radius: 24px; transform: rotate(-4deg); box-shadow: 0 20px 60px rgba(220,38,38,.45); }
+.lv { background: rgba(239,68,68,.12); border: 1px solid rgba(248,113,113,.5); border-radius: 14px; padding: 12px 14px; font-size: 19px; color: #fecaca; margin-bottom: 10px; }
+.opt { font-size: 19px; color: #cbd5e1; padding: 6px 10px; border-radius: 10px; margin-top: 4px; border: 1px solid rgba(148,163,184,.2); }
+.opt.on { border-color: #818cf8; background: rgba(99,102,241,.22); color: #fff; font-weight: 800; }
+#zz { left: 330px; top: 1010px; font-size: 64px; font-weight: 800; color: #c7d2fe; z-index: 5; }
+</style></head><body>
+<div id="stage"></div>
+<script>
+const names = ['raid_001', 'xX_raider', 'qwe_92k', 'raidbot_114', 'n1tr0gift', 'acc_55931', 'zzz_0021', 'raid_002', 'ggez_raid', 'bot_77', 'raid_003', 'freegift_4u', 'acc_55932', 'qwe_93k'];
+const S1 = `<div class="sc" id="s1"><div class="dchat"><div class="ch"><b>#</b> join-log <span style="float:right;color:#f87171">🚨 <span id="cn">0</span> joins</span></div><div style="height:620px;overflow:hidden"><div id="lines">${names.map((n) => `<div class="jl"><i>→</i>${n} joined the server</div>`).join('')}</div></div></div></div>`;
+const S2 = `<div class="sc" id="s2" style="background:#0f172a"><div id="dwrap2"></div><div id="lock"><span>🔒 Server locked</span></div></div>`;
+const S4 = `<div class="sc" id="s4"><div class="dchat"><div class="ch"><b>#</b> 📋┃plair-logs</div>
+  ${msgHTML({ name: 'Plair', color: '#6366f1', letter: 'P', bot: true, time: 'Today at 03:07', text: '', embed: `<div class="embed" style="border-left-color:#ef4444"><div class="et">🛡️ Join raid stopped</div>47 accounts joined in 9 seconds.<br>Server locked for 30 min · raid accounts kicked.</div>` })}
+  ${msgHTML({ name: 'kev', color: '#6366f1', time: 'Today at 08:55', text: 'did something happen last night? 😂' })}</div></div>`;
+$('#stage').innerHTML = sceneHTML({ ep: 3, hook: '', room: 'night', screensHTML: S1 + S2 + S4 });
+header();
+document.body.insertAdjacentHTML('beforeend', '<div id="zz" class="abs">z z Z</div>');
+$('#dwrap2').innerHTML = dashHTML({ id: 'dwin', open: ['SECURITY'], active: 'Anti-raid (joins)', server: "max's server", icon: '🎮', members: '176 members',
+  body: `<div class="cd"><div class="ct">🛡️ Watching joins</div><div class="lv"><b style="color:#fff">47 joins</b> in the current window. A raid is 10 joins within 15 seconds.</div>
+    <div class="chips"><span class="chip">10 min</span><span class="chip on">30 min</span><span class="chip">1 hour</span><span class="chip">3 hours</span></div></div>
+  <div class="cd"><div class="ct">🚨 During a raid</div><div class="opt on">Kick them (they get a DM saying why)</div><div class="opt">Time them out (they stay, but can't talk)</div><div class="opt">Only alert, don't touch them</div></div>` });
+$('#dwin').style.cssText = 'left:90px;top:0;width:960px;height:740px;border-radius:0;';
+const setMax = setter('#max', personSVG), setRaid = setter('#raid', raidSVG);
+const setPip = makePip('#pip', 230), setNP = makePip('#npip', 220);
+window.seek = function (t) {
+  $('#room').className = t < 11.4 ? 'night' : '';
+  hookSeq(t, [[0, '3 AM. Max is asleep.<br>Raidlord is not. 😈'], [5.4, 'But Pip never sleeps 👀'], [11.4, 'The next morning…']], 16.2);
+  const ck = $('#clock'); ck.style.opacity = 1; ck.textContent = t < 11.4 ? '🌙 3:07 AM' : '☀️ 9:12 AM';
+  screens(t, [['#s1', -1, 5.6], ['#s2', 5.6, 8.8], ['#s1', 8.8, 11.4], ['#s4', 11.4, 99]]);
+  // s1 is shown twice: first flooding, then struck through
+  const s1 = $('#s1'); s1.style.opacity = Math.max(Math.min(1, 1 - prog(t, 5.6, 5.8)), Math.min(prog(t, 8.8, 9.0), 1 - prog(t, 11.4, 11.6)));
+  const shown = Math.min(names.length, 4 + Math.floor(Math.max(0, t) * 3));
+  $$('#lines .jl').forEach((l, i) => { l.style.display = i < shown ? 'block' : 'none'; l.classList.toggle('k', t > 8.9 && i < (t - 8.9) * 12); });
+  $('#lines').style.transform = `translateY(${-Math.max(0, shown - 12) * 50}px)`;
+  $('#cn').textContent = Math.min(47, Math.round(4 + t * 9));
+  const l = $('#lock'), lp = prog(t, 7.0, 7.25); l.style.opacity = Math.min(lp * 2, 1); l.style.transform = `scale(${mix(2.2, 1, eOut(lp))})`;
+  setMax({ mood: t < 11.4 ? 'sleep' : t < 12.2 ? 'shock' : 'happy' });
+  $('#max').style.transform = t < 11.4 ? `rotate(-6deg) translateY(${18 + Math.sin(t * 2.5) * 6}px)` : '';
+  const zz = $('#zz'); zz.style.opacity = t < 11.4 ? 0.5 + 0.5 * Math.sin(t * 3) : 0; zz.style.transform = `translateY(${-((t * 30) % 40)}px)`;
+  setPip(t < 4.4 ? 'sleep' : t < 5.2 ? 'oops' : t < 11.4 ? 'point' : t < 14.9 ? 'idle' : 'yay');
+  $('#pip').style.opacity = 1;
+  say('#bp', t, 5.2, 7.0, 'Not on my watch. 😤');
+  talk('#bm', t, [[13.3, 14.8, 'did something happen? 🤔']]);
+  if (t > 14.8) say('#bp', t, 14.9, 16.2, 'nope 😇');
+  const ra = $('#raid'); ra.style.opacity = t < 5.6 || (t > 8.8 && t < 11.4) ? 1 : 0;
+  setRaid(t < 8.8 ? 'evil' : 'sad');
+  ra.style.transform = t > 8.8 ? 'scale(0.85)' : '';
+  talk('#br', t, [[0.6, 3.0, 'Now, my army! 😈'], [9.3, 11.2, '…how?! 😭']]);
+  caps(t, [[0.3, 3.2, '3 AM. Max is fast asleep.'], [3.3, 6.2, '47 raid accounts. 9 seconds.'], [6.25, 9.1, 'Plair locks the server down and kicks every one.'], [11.5, 13.2, 'Max slept right through it.']]);
+  setNP('point');
+  nextCard(t, 16.3, 'EP 4', 'Christmas Eve 🎄<br>Tomorrow 18:00');
+};
+window.seek(0);
+</script></body></html>

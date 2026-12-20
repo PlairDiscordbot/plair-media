@@ -1,0 +1,2 @@
+tick@0.0 tick@0.36 tick@0.72 tick@1.08 tick@1.44 tick@1.8 tick@2.16 tick@2.52 tick@2.88 tick@3.24 tick@3.6 pop@0.8:2 pop@3.2:4 swoosh@4.4 pop@5.4:3 chime@5.5:2 pop@6.0:6 swoosh@8.4 pop@9.4:3 swoosh@11.6 pop@11.6:5 sparkle@12.0 chime@12.4:4 pop@12.2:5 riser@14.6:0.5 whoosh@15.0 sparkle@15.2 boing@15.6
+narrator (tts.py bm_george 1.1): 0.2 'Christmas morning. The pings will not stop.' | 5.6 'Plair answers common questions from the F A Q.' | 8.85 'Anything it can't answer goes to the staff.'

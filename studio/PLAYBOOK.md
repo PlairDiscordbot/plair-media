@@ -16,6 +16,12 @@ One video per day, Monday to Sunday, posted at 18:00 Oslo. All 7 are made in one
 A separate daily task at about 18:12 checks Buffer and tells the owner when that day's video went live (or failed).
 
 ## What the numbers say (update every Sunday)
+**2026-12-20 (Dec 12-19, first short batch):**
+- Best ever: Dec 18 "POV: you're a bot" (character/POV skit): YouTube 1,112, TikTok 884, Instagram 152, best watch time (4.1-4.8 s). Dec 17 welcome cards: TikTok 728.
+- TikTok is now steady at 250-880 per video. Short format alone did not fix watch time (still 1.5-4 s); characters and a POV did.
+- Dec 19 YouTube post failed: "The daily posting limit for this channel has been reached". Watch for it; YouTube may limit uploads on unverified channels.
+- Owner asked for story-driven videos: week of Dec 21 is "Max's Server" season 1 (7 episodes, 15-20 s, recurring characters, cliffhangers). Kit: studio/story.js. Compare next Sunday.
+
 **2026-12-12 (Dec 6-11):**
 - TikTok picked up from Dec 8: 118-224 views per video (Dec 6-7 now show a few views, not 0). YouTube: Dec 6 still best (1,267), the rest 23-148. Instagram: 4-30.
 - Average watch time is still 1.5-3 s everywhere: the first second is still the problem. Week of Dec 14 is the first batch in the short format (10 s, hook at frame 0, 1.5 s end card), so compare against it next Sunday.

@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#raid { left: 690px; top: 455px; width: 300px; height: 340px; z-index: 5; }
+#br { left: 330px; top: 470px; }
+.jn { font-size: 30px; color: #b5bac1; padding: 6px 0; } .jn b { color: #23a55a; } .jn.red b { color: #ef4444; } .jn.red { color: #fecaca; }
+.tc { background: #0f172a; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 12px 14px; font-size: 20px; font-weight: 800; color: #e2e8f0; }
+.tc.on { border: 2px solid #818cf8; background: rgba(99,102,241,.2); }
+.tg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#okb { margin-left: 12px; font-size: 20px; font-weight: 800; color: #34d399; }
+#cur { left: 0; top: 0; z-index: 8; }
+</style></head><body>
+<div id="stage"></div>
+<div id="cur" class="cursor abs" style="opacity:0"></div>
+<script>
+const S1 = `<div class="sc" id="s1"><div class="side2"><div class="sn">max's server</div><div class="cat2">TEXT CHANNELS</div>
+  <div class="chan2"><b>#</b>general</div><div class="chan2"><b>#</b>general-2</div><div class="chan2"><b>#</b>new-channel</div><div class="chan2"><b>#</b>asdf</div><div class="chan2"><b>#</b>rules??</div>
+  <div class="cat2">VOICE CHANNELS</div><div class="chan2"><b>🔊</b>Voice 1</div><div class="chan2"><b>🔊</b>Voice 1 (1)</div></div>
+  <div class="dchat"><div class="ch"><b>#</b> general</div><div style="font-size:34px;color:#80848e;margin-top:200px;text-align:center">it's quiet here… 🦗</div></div>
+  <div class="mc">👥 3 members</div></div>`;
+const S3 = `<div class="sc" id="s3"><div class="side2"><div class="sn">max's server</div><div class="cat2">━━ INFO ━━</div>
+  <div class="chan2"><b>#</b>📜┃rules</div><div class="chan2"><b>#</b>📢┃announcements</div><div class="cat2">━━ COMMUNITY ━━</div>
+  <div class="chan2"><b>#</b>💬┃general</div><div class="chan2"><b>#</b>🎮┃looking-for-group</div><div class="chan2"><b>#</b>🎬┃clips</div><div class="cat2">━━ VOICE ━━</div><div class="chan2"><b>🔊</b>🎮┃Lobby</div></div>
+  <div class="dchat"><div class="ch"><b>#</b> 👋┃welcome</div><div style="height:600px;overflow:hidden"><div id="joins"></div></div></div>
+  <div class="mc">👥 <span id="mcn">3</span> members</div></div>`;
+const S2 = `<div class="sc" id="s2" style="background:#0f172a"><div id="dwrap2"></div></div>`;
+$('#stage').innerHTML = sceneHTML({ ep: 1, hook: '', screensHTML: S1 + S2 + S3 });
+header();
+$('#dwrap2').innerHTML = dashHTML({ id: 'dwin', open: ['SERVER CREATION'], active: 'Build from template', server: "max's server", icon: '🎮', members: '3 members',
+  body: `<div class="cd"><div class="ct">1. Pick a template</div><div class="tg"><div class="tc on">Gaming community</div><div class="tc">Streamer community</div><div class="tc">General community</div><div class="tc">Study group</div></div></div>
+  <div class="cd"><div class="ct">2. Pick a style</div><div class="chips"><span class="chip">Classic</span><span class="chip">Modern</span><span class="chip on">Pipes</span><span class="chip">Tree</span><span class="chip">Gamer</span></div></div>
+  <div class="cd"><span class="go" id="bs">Build server</span><span id="okb"></span></div>` });
+$('#dwin').style.cssText = 'left:90px;top:0;width:960px;height:740px;border-radius:0;';
+const J = ['kev', 'sora', 'lina', 'theo', 'ari', 'jayden', 'mika', 'rex'];
+$('#joins').innerHTML = J.map((n) => `<div class="jn"><b>→</b> <b style="color:#fff">${n}</b> joined the server</div>`).join('') + `<div class="jn red" id="rj"><b>→</b> <b>raidlord</b> joined the server</div>`;
+$('#cur').innerHTML = CURSOR_SVG;
+const setMax = setter('#max', personSVG), setRaid = setter('#raid', raidSVG);
+const setPip = makePip('#pip', 230), setNP = makePip('#npip', 220);
+window.seek = function (t) {
+  hookSeq(t, [[0, 'Max made a Discord server.<br>Nobody joined. 💀'], [7.9, 'One click later… 😳'], [13.4, 'Wait… who is that? 👀']], 15.8);
+  screens(t, [['#s1', -1, 4.8], ['#s2', 4.8, 7.8], ['#s3', 7.8, 99]]);
+  setMax({ mood: t < 7.8 ? 'stress' : t < 9.4 ? 'shock' : t < 13.5 ? 'happy' : 'shock' });
+  $('#max').style.transform = t < 4 ? `translateY(${Math.sin(t * 3) * 4}px)` : '';
+  // Pip jumps out of the monitor
+  const pp = prog(t, 3.7, 4.2), pip = $('#pip');
+  pip.style.opacity = t < 3.7 ? 0 : 1;
+  pip.style.transform = `translate(${mix(-260, 0, eOut(pp))}px, ${mix(-420, 0, eOut(pp)) - Math.sin(pp * Math.PI) * 120}px) scale(${mix(0.3, 1, eOut(pp))})`;
+  setPip(t < 4.2 ? 'hi' : t < 7.8 ? 'point' : t < 13.5 ? 'yay' : 'oops');
+  talk('#bm', t, [[1.0, 3.5, 'why is nobody joining 😭'], [8.0, 9.4, 'WAIT WHAT 😳'], [9.8, 12.8, 'I have 128 members?!']]);
+  say('#bp', t, 4.2, 6.2, 'Let me fix that 😎');
+  // build click
+  const r = $('#bs').getBoundingClientRect(), cu = $('#cur');
+  cu.style.opacity = Math.min(prog(t, 5.6, 5.75), 1 - prog(t, 7.2, 7.35));
+  const k = eOut(prog(t, 5.7, 6.6)); cu.style.left = mix(820, r.left + r.width / 2, k) + 'px'; cu.style.top = mix(980, r.top + r.height * 0.55, k) + 'px';
+  $('#bs').style.transform = t > 6.7 && t < 6.9 ? 'scale(0.92)' : '';
+  $('#okb').textContent = t < 6.8 ? '' : '✓ Server built';
+  // joins + member count
+  $$('#joins .jn').forEach((j, i) => { j.style.display = (i < J.length ? t > 8.4 + i * 0.5 : t > 13.4) ? 'block' : 'none'; });
+  $('#joins').style.transform = `translateY(${-Math.max(0, Math.min(J.length + 1, (t - 8.4) / 0.5 + 1) - 7) * 48}px)`;
+  $('#mcn').textContent = t < 8.4 ? 3 : t < 13.4 ? Math.min(128, Math.round(3 + (t - 8.4) * 32)) : 129;
+  const rj = $('#rj'); rj.style.transform = t > 13.4 && t < 13.8 ? `translateX(${Math.sin(t * 80) * 8}px)` : '';
+  // Raidlord glitches in
+  const ra = $('#raid'); ra.style.opacity = t < 13.8 ? 0 : (t < 14.1 ? (Math.floor(t * 30) % 2) : 1);
+  setRaid('evil');
+  if (t >= 14.0) { const br = $('#br'); br.style.left = '370px'; br.style.top = '470px'; }
+  say('#br', t, 14.2, 15.7, 'hehe. found you 😈');
+  caps(t, [[0.2, 3.6, 'This is Max. He just made his first Discord server.'], [13.4, 15.8, 'But someone else joined too…']]);
+  setNP('point');
+  nextCard(t, 15.9, 'EP 2', 'The troll strikes 😈<br>Tomorrow 18:00');
+};
+window.seek(0);
+</script></body></html>

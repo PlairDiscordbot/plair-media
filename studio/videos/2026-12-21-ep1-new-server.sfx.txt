@@ -1,0 +1,2 @@
+pop@1.0:2 boing@3.7 pop@4.2:4 swoosh@4.8 key@6.75 chime@6.85:2 swoosh@7.8 pop@8.0:5 tick@8.4 tick@8.9 tick@9.4 tick@9.9 tick@10.4 tick@10.9 tick@11.4 tick@11.9 pop@9.8:3 glitch@13.4 glitch@13.8 thud@13.85 pop@14.2:1 riser@15.4:0.5 whoosh@15.8 sparkle@16.0 boing@16.4
+narrator (tts.py bm_george 1.1): 0.2 'This is Max. He just made his first Discord server.' | 13.4 'But someone else joined too...'

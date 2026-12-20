@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#raid { left: 700px; top: 455px; width: 290px; height: 330px; z-index: 5; }
+#br { left: 360px; top: 460px; }
+.qs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.qc { background: #0f172a; border: 1px solid rgba(148,163,184,.25); border-radius: 14px; padding: 12px; font-size: 19px; font-weight: 800; color: #e2e8f0; text-align: center; }
+.qc small { display: block; font-size: 14px; color: #94a3b8; font-weight: 600; margin-top: 4px; }
+.qc.on { border: 2px solid #818cf8; background: rgba(99,102,241,.25); }
+#cur { left: 0; top: 0; z-index: 8; }
+</style></head><body>
+<div id="stage"></div>
+<div id="cur" class="cursor abs" style="opacity:0"></div>
+<script>
+const R = { name: 'raidlord', color: '#991b1b', letter: '😈', time: 'Today at 19:41' };
+const spam = (x) => msgHTML({ ...R, text: x });
+const S1 = `<div class="sc" id="s1"><div class="dchat"><div class="ch"><b>#</b> 💬┃general</div>
+  ${msgHTML({ name: 'kev', color: '#6366f1', text: 'gg last night', time: 'Today at 19:40' })}
+  ${spam('FREE NITRO 🎁 <a>dlscord-gift.ru/claim</a>')}${spam('join my server 👉 <a>discord.gg/r41d</a>')}${spam('FREE NITRO 🎁 <a>dlscord-gift.ru/claim</a>')}
+  ${msgHTML({ name: 'sora', color: '#10b981', text: 'wait is this real??', time: 'Today at 19:41' })}</div></div>`;
+const S2 = `<div class="sc" id="s2" style="background:#0f172a"><div id="dwrap2"></div></div>`;
+const S3 = `<div class="sc" id="s3"><div class="dchat"><div class="ch"><b>#</b> 💬┃general</div>
+  ${msgHTML({ name: 'kev', color: '#6366f1', text: 'gg last night', time: 'Today at 19:40' })}
+  <div id="m1">${spam('FREE NITRO 🎁 <a>dlscord-gift.ru/claim</a>')}<div class="note">🛡️ your message was removed: scam link</div></div>
+  <div id="m2">${spam('JOIN 👉 <a>discord.gg/r41d</a>')}<div class="note">🛡️ your message was removed: invite link</div></div>
+  <div id="m3">${spam('AAAAAAAAAAAAAAAAAAA')}<div class="note">🛡️ your message was removed: spam</div></div>
+  <div id="m4">${msgHTML({ name: 'lina', color: '#ec4899', text: 'chat is so clean now lol', time: 'Today at 19:44' })}</div></div></div>`;
+$('#stage').innerHTML = sceneHTML({ ep: 2, hook: '', screensHTML: S1 + S2 + S3 });
+header();
+$('#dwrap2').innerHTML = dashHTML({ id: 'dwin', open: ['SECURITY'], active: 'Automod', server: "max's server", icon: '🎮', members: '129 members',
+  body: `<div class="tb">🛡️ Automod</div><div class="cd"><div class="ct">Quick start</div><div class="qs">
+  <div class="qc">🌿 Relaxed<small>Only the obvious stuff</small></div><div class="qc" id="rec">⭐ Recommended<small>Good for most servers</small></div><div class="qc">🔒 Strict<small>Big or public servers</small></div></div></div>
+  <div class="cd"><div class="ct">📏 Rules</div><div class="note" style="margin:0;color:#cbd5e1;font-size:19px">🎣 Scam links · ✉️ Invite links · 💨 Spam · 📢 Mass pings</div></div>
+  <span class="go" id="save">Save settings</span>` });
+$('#dwin').style.cssText = 'left:90px;top:0;width:960px;height:740px;border-radius:0;';
+$('#cur').innerHTML = CURSOR_SVG;
+const setMax = setter('#max', personSVG), setRaid = setter('#raid', raidSVG);
+const setPip = makePip('#pip', 230), setNP = makePip('#npip', 220);
+window.seek = function (t) {
+  hookSeq(t, [[0, 'A troll is spamming<br>MY server. 😡'], [6.9, 'Plair: deleted. 🧹'], [14.2, "Tonight he's coming back…<br>with 47 friends 😈"]], 15.9);
+  screens(t, [['#s1', -1, 4.3], ['#s2', 4.3, 6.8], ['#s3', 6.8, 99]]);
+  setMax({ mood: t < 3.4 ? 'shock' : t < 6.8 ? 'stress' : t < 12.5 ? 'smug' : t < 14.2 ? 'happy' : 'shock' });
+  $('#max').style.transform = t < 3.4 ? `translateX(${Math.sin(t * 40) * 3}px)` : '';
+  const pip = $('#pip'); pip.style.opacity = 1;
+  setPip(t < 3.4 ? 'oops' : t < 6.8 ? 'point' : t < 14.2 ? 'yay' : 'oops');
+  talk('#bm', t, [[1.2, 3.3, 'NOOO my members 😱'], [12.4, 14.0, 'bye bye troll 👋']]);
+  say('#bp', t, 3.5, 5.6, 'Automod. Recommended. Done. 😎');
+  // cursor: Recommended, then Save
+  const a = $('#rec').getBoundingClientRect(), b = $('#save').getBoundingClientRect(), cu = $('#cur');
+  cu.style.opacity = Math.min(prog(t, 4.6, 4.75), 1 - prog(t, 6.5, 6.65));
+  const k1 = eOut(prog(t, 4.7, 5.4)), k2 = eOut(prog(t, 5.7, 6.1));
+  cu.style.left = mix(mix(820, a.left + a.width / 2, k1), b.left + b.width / 2, k2) + 'px';
+  cu.style.top = mix(mix(1000, a.top + a.height / 2, k1), b.top + b.height / 2, k2) + 'px';
+  $('#rec').classList.toggle('on', t > 5.5);
+  $('#save').style.transform = t > 6.15 && t < 6.35 ? 'scale(0.92)' : '';
+  // messages appear, then get removed
+  [['#m1', 7.3], ['#m2', 8.5], ['#m3', 9.6], ['#m4', 11.0]].forEach(([id, at], i) => {
+    const m = $(id); m.style.display = t >= at ? 'block' : 'none';
+    if (i < 3) { m.querySelector('.msg').classList.toggle('rm', t >= at + 0.45); m.querySelector('.note').style.display = t >= at + 0.45 ? 'block' : 'none'; }
+  });
+  // Raidlord in the corner
+  const ra = $('#raid'); ra.style.opacity = Math.min(1 - prog(t, 4.2, 4.4) + prog(t, 6.8, 7.0), 1);
+  setRaid({ m: t < 7.8 || t >= 14.2 ? 'evil' : 'mad' }.m);
+  ra.style.transform = t >= 7.8 && t < 12.2 ? `translate(${Math.sin(t * 50) * 5}px, 0)` : '';
+  talk('#br', t, [[0.4, 2.6, 'free nitro for everyone 😈'], [10.3, 12.2, 'THIS ISNT OVER 😡'], [14.4, 15.8, 'see you at 3am 😈']]);
+  setNP('point');
+  nextCard(t, 16.0, 'EP 3', 'The 3 AM raid 🌙<br>Tomorrow 18:00');
+};
+window.seek(0);
+</script></body></html>

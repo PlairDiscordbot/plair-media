@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#raid { left: 700px; top: 455px; width: 290px; height: 330px; z-index: 5; }
+#br { left: 360px; top: 460px; }
+.vp { margin: 18px; border-left: 8px solid #34d399; background: #2b2d31; border-radius: 12px; padding: 18px 24px; }
+.vp .au { font-size: 26px; font-weight: 800; color: #fff; } .vp .d { font-size: 28px; color: #dbdee1; margin-top: 6px; }
+.cap2 { margin-top: 12px; height: 130px; border-radius: 12px; background: repeating-linear-gradient(35deg,#e5e7eb 0 14px,#d1d5db 14px 28px); display: flex; align-items: center; justify-content: center; gap: 16px; }
+.cap2 span { font-family: Georgia, serif; font-size: 76px; font-weight: 800; color: #1e293b; display: inline-block; }
+#inp { margin: 0 18px; height: 70px; border-radius: 12px; background: #1e1f22; border: 2px solid #3f4147; font-size: 42px; letter-spacing: 6px; color: #fff; display: flex; align-items: center; padding: 0 20px; font-weight: 800; }
+#ok { margin: 14px 18px; font-size: 34px; font-weight: 800; color: #34d399; display: none; }
+.wc { width: 700px; height: 300px; border-radius: 22px; margin: 10px 0 0 108px; background: linear-gradient(135deg,#1e1b4b,#7f1d1d); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.wc .av { width: 110px; height: 110px; border-radius: 50%; border: 6px solid #fff; background: #991b1b; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+.wc .sm { font-size: 22px; letter-spacing: 5px; font-weight: 800; color: rgba(255,255,255,.8); margin-top: 10px; } .wc .nm { font-size: 46px; font-weight: 800; color: #fff; } .wc .un { font-size: 24px; color: rgba(255,255,255,.85); }
+.rc { position: absolute; inset: 0; background: #0f172a; padding: 30px; }
+.rc .big { text-align: center; font-size: 120px; font-weight: 800; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rc .sub { text-align: center; font-size: 34px; color: #cbd5e1; font-weight: 800; margin-bottom: 20px; }
+.rc .gr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rc .it { background: #15213b; border: 2px solid rgba(129,140,248,.4); border-radius: 16px; padding: 16px 18px; font-size: 32px; font-weight: 800; color: #fff; }
+#end2 { inset: 0; opacity: 0; z-index: 20; background: radial-gradient(700px 700px at 50% 42%, rgba(99,102,241,.4), transparent 70%), #0b1124; }
+#end2 .a { top: 520px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 800; letter-spacing: 6px; color: #c7d2fe; }
+#end2 .b { top: 600px; left: 0; right: 0; text-align: center; font-size: 150px; font-weight: 800; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#end2 .c { top: 820px; left: 60px; right: 60px; text-align: center; font-size: 66px; font-weight: 800; color: #fff; }
+#end2 .d { top: 1020px; left: 0; right: 0; text-align: center; } #end2 .d span { display: inline-block; font-size: 46px; font-weight: 800; color: #fff; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6); border-radius: 999px; padding: 18px 44px; }
+#end2 .e { top: 1180px; left: 0; right: 0; text-align: center; font-size: 56px; font-weight: 800; color: #c7d2fe; }
+#end2 .f { left: 430px; top: 1290px; }
+</style></head><body>
+<div id="stage"></div>
+<script>
+const S1 = `<div class="sc" id="s1"><div class="dchat"><div class="ch"><b>#</b> ✅┃verify</div>
+  <div class="vp"><div class="au">Plair Verification</div><div class="d">Type the code from the picture to get in.</div>
+  <div class="cap2"><span style="transform:rotate(-12deg)">X</span><span style="transform:rotate(9deg) translateY(10px)">M</span><span style="transform:rotate(-5deg)">4</span><span style="transform:rotate(14deg) translateY(-8px)">S</span><span style="transform:rotate(-9deg)">2</span></div></div>
+  <div id="inp"></div><div id="ok">✅ Verified. The server opens up.</div></div></div>`;
+const S2 = `<div class="sc" id="s2"><div class="dchat"><div class="ch"><b>#</b> 👋┃welcome</div>
+  ${msgHTML({ name: 'Plair', color: '#6366f1', letter: 'P', bot: true, time: 'Today at 17:58', text: 'Hey <b style="color:#c9cdfb">@raidlord</b>, welcome to <b>max\'s server</b>! 🎉' })}
+  <div class="wc"><div class="av">😈</div><div class="sm">WELCOME</div><div class="nm">raidlord</div><div class="un">Member #512</div></div></div></div>`;
+const S3 = `<div class="sc" id="s3"><div class="rc"><div class="big"><span id="mc">3</span></div><div class="sub">members · 1 week</div><div class="gr">
+  <div class="it">🧱 Built in 1 click</div><div class="it">🛡️ Spam deleted</div><div class="it">🔒 Raid stopped</div><div class="it">🎁 Giveaway, no alts</div><div class="it">🎫 Tickets answered</div><div class="it">👋 Welcome cards</div></div></div></div>`;
+const S4 = `<div class="sc" id="s4"><div class="dchat"><div class="ch"><b>#</b> 💬┃general</div>
+  ${msgHTML({ name: 'nova', color: '#db2777', time: 'Today at 18:02', text: 'raidlord is actually nice now??' })}
+  <div id="q">${msgHTML({ name: 'raidlord', color: '#991b1b', letter: '😈', time: 'Today at 18:02', text: 'so… can I be a mod? 👉👈' })}</div></div></div>`;
+$('#stage').innerHTML = sceneHTML({ ep: 7, title: "MAX'S SERVER · FINALE", hook: '', screensHTML: S1 + S2 + S3 + S4 });
+header();
+document.body.insertAdjacentHTML('beforeend', `<div id="end2" class="abs"><div class="abs a">SEASON 1</div><div class="abs b">THE END</div><div class="abs c">Season 2? Comment 👇</div><div class="abs d"><span>Add Plair · Free</span></div><div class="abs e">plair.dev</div><div class="abs f" id="epip"></div></div>`);
+const setMax = setter('#max', personSVG), setRaid = setter('#raid', raidSVG);
+const setPip = makePip('#pip', 230), setEP = makePip('#epip', 220);
+window.seek = function (t) {
+  hookSeq(t, [[0, 'Raidlord is doing<br>the captcha. 😳'], [3.6, 'For real this time?! 🥺'], [7.0, '1 week ago: 3 members.'], [12.4, 'Plot twist 👀']], 16.3);
+  screens(t, [['#s1', -1, 3.6], ['#s2', 3.6, 7.0], ['#s3', 7.0, 12.4], ['#s4', 12.4, 99]]);
+  const code = 'XM4S2', n = Math.max(0, Math.min(5, Math.floor((t - 0.6) / 0.28) + 1));
+  $('#inp').textContent = t >= 0.6 ? code.slice(0, n) : ''; $('#ok').style.display = t >= 2.2 ? 'block' : 'none';
+  $('#inp').style.borderColor = t >= 2.2 ? '#34d399' : '#3f4147';
+  setMax({ mood: t < 3.6 ? 'shock' : t < 7.0 ? 'nervous' : t < 12.4 ? 'happy' : t < 13.7 ? 'shock' : 'happy' });
+  setPip(t < 3.6 ? 'think' : t < 12.4 ? 'yay' : t < 13.7 ? 'oops' : 'yay'); $('#pip').style.opacity = 1;
+  const ra = $('#raid'); ra.style.opacity = t < 7.0 || t >= 12.4 ? 1 : 0; setRaid(t < 2.2 ? 'evil' : 'shy');
+  talk('#br', t, [[0.4, 2.0, 'X… M… 4… 🤓'], [4.6, 6.8, 'i just wanted friends 🥺']]);
+  talk('#bm', t, [[1.6, 3.4, 'is he… doing the captcha? 😳'], [13.8, 16.0, 'LOL no 😂']]);
+  say('#bp', t, 8.6, 10.6, 'best week ever 😌');
+  $('#mc').textContent = t < 7.4 ? 3 : Math.min(512, Math.round(3 + (t - 7.4) * 300));
+  $$('#s3 .it').forEach((it, i) => pop(it, t, 7.6 + i * 0.35, { d: 0.3, dy: 20 }));
+  pop($('#q'), t, 12.8, { dy: 30, scale: false });
+  caps(t, [[0.2, 3.55, "Final episode. Raidlord wants in. For real."], [7.05, 10.3, '1 week. 3 members → 512.'], [10.4, 12.3, 'And the server runs itself.']]);
+  const e = $('#end2'); e.style.opacity = prog(t, 16.4, 16.7);
+  pop($('#end2 .a'), t, 16.45); pop($('#end2 .b'), t, 16.55, { dy: 0 }); pop($('#end2 .c'), t, 16.75); pop($('#end2 .d'), t, 16.9); pop($('#end2 .e'), t, 17.05); pop($('#epip'), t, 17.0, { dy: 80 });
+  setEP('yay');
+};
+window.seek(0);
+</script></body></html>
