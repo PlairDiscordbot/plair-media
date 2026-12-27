@@ -24,3 +24,10 @@
 | 2026-12-25 | 2026-12-25-ep5-xmas-day | Ep 5: Christmas Day DMs → tickets answer from FAQ, staff pinged, ratings · story, narrated, 16.8 s | Approved, scheduled 18:00 (YT, TikTok, IG) |
 | 2026-12-26 | 2026-12-26-ep6-new-kid | Ep 6: Nova verifies, welcome card, level 10, welcomes others; Raidlord wants in · story, text only, 17.7 s | Approved, scheduled 18:00 (YT, TikTok, IG) |
 | 2026-12-27 | 2026-12-27-ep7-finale | Ep 7 finale: Raidlord passes captcha, recap 3 → 512 members, "can I be a mod?" · story, narrated, 18.2 s | Approved, scheduled 18:00 (YT, TikTok, IG) |
+| 2026-12-28 | 2026-12-28-backup-rewind | Backup saves the day: Max deletes the wrong category at 2 AM → Dashboard Backups → Restore → channels fly back · style: VHS rewind effect, Max/Pip, narrated (am_michael), 18 s | Sent for review |
+| 2026-12-29 | 2026-12-29-rogue-mod-antinuke | Anti-nuke vs rogue mod: 5 mass bans → stopped → all undone, case #214 · style: split-screen VS (ban counter, members health bar), text only, 16.5 s | Sent for review |
+| 2026-12-30 | 2026-12-30-server-recap-2026 | Year-end server recap: members 3 → 512, messages, busiest hour, mod actions, top chatter → Insights dashboard · style: story slides with progress bars, narrated (af_heart), 19 s | Sent for review |
+| 2026-12-31 | 2026-12-31-nye-countdown | Scheduled New Year announcement posts itself at midnight while Max is at a party · style: countdown clock + fireworks, dashboard flashback, party-hat Pip, text only, 17 s | Sent for review |
+| 2027-01-01 | 2027-01-01-server-resolutions | 5 server resolutions: Getting started checklist 6/11 → 11/11 · style: handwritten notebook checklist + dashboard inset, narrated (am_puck), 18.3 s | Sent for review |
+| 2027-01-02 | 2027-01-02-suggestion-vote | Let your members decide: suggestions with 👍/👎 voting, Max approves/denies · style: election-night results board (LIVE ticker, vote race, stamps), text only, 17.5 s | Sent for review |
+| 2027-01-03 | 2027-01-03-feature-tier-list | Ranking server must-haves: 9 Plair features on an S/A/B/C board, Raidlord drags Anti-raid down · style: tier-list meme, text only, 17.4 s | Sent for review |
