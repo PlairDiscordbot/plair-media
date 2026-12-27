@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#hook { top: 170px; font-size: 76px; }
+#board { left: 50px; top: 430px; width: 980px; height: 720px; border-radius: 26px; background: #0b0f1e; box-shadow: 0 30px 90px rgba(2,6,23,.7), 0 0 0 3px #1e2440; }
+.row { position: absolute; left: 0; right: 0; height: 176px; background: #161b33; border-bottom: 4px solid #0b0f1e; }
+.row:nth-child(even) { background: #1a2040; }
+.lbl { position: absolute; left: 0; top: 0; bottom: 0; width: 150px; display: flex; align-items: center; justify-content: center; font-size: 96px; font-weight: 800; color: #1a1a2e; }
+.tile { position: absolute; width: 236px; height: 150px; border-radius: 18px; background: linear-gradient(160deg,#24305a,#1b2448); border: 3px solid rgba(129,140,248,.55); box-shadow: 0 10px 26px rgba(2,6,23,.55); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 4; opacity: 0; }
+.tile .e { font-size: 56px; line-height: 1; }
+.tile .n { font-size: 27px; font-weight: 800; color: #fff; margin-top: 8px; line-height: 1.05; }
+.tile.grab { border-color: #ef4444; box-shadow: 0 0 0 6px rgba(239,68,68,.35), 0 20px 40px rgba(2,6,23,.7); }
+#pool { left: 50px; top: 1180px; width: 980px; text-align: center; font-size: 28px; font-weight: 800; letter-spacing: 3px; color: #64748b; }
+#pip { left: 830px; top: 1290px; }
+#raid { left: 30px; top: 1235px; width: 250px; height: 290px; z-index: 5; }
+#bp { right: 270px; top: 1300px; left: auto; }
+#br { left: 290px; top: 1250px; }
+#stamp { left: 0; right: 0; top: 700px; text-align: center; z-index: 9; opacity: 0; }
+#stamp .stamp { display: inline-block; color: #34d399; border-color: #34d399; font-size: 92px; line-height: 1.05; background: rgba(11,17,36,.85); }
+#dwrap { left: 74px; top: 420px; width: 642px; height: 780px; transform: scale(1.46); transform-origin: 0 0; opacity: 0; z-index: 10; }
+#dwrap .dw { left: 0; top: 0; width: 642px; height: 780px; }
+.dw .it .dt { transition: none; }
+#dwrap .srv .mc { position: static; background: none; padding: 0; font-size: 19px; color: #94a3b8; font-weight: 600; }
+.okl { font-size: 21px; color: #e2e8f0; padding: 7px 0; font-weight: 800; }
+#end3 { inset: 0; opacity: 0; z-index: 20; background: radial-gradient(700px 700px at 50% 42%, rgba(99,102,241,.4), transparent 70%), #0b1124; }
+#end3 .b { top: 470px; left: 60px; right: 60px; text-align: center; font-size: 118px; font-weight: 800; line-height: 1.05; color: #fff; }
+#end3 .b span { background: linear-gradient(135deg,#ef4444,#f97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#end3 .c { top: 830px; left: 60px; right: 60px; text-align: center; font-size: 56px; font-weight: 800; color: #c7d2fe; }
+#end3 .d { top: 1000px; left: 0; right: 0; text-align: center; } #end3 .d span { display: inline-block; font-size: 46px; font-weight: 800; color: #fff; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6); border-radius: 999px; padding: 18px 44px; }
+#end3 .e { top: 1160px; left: 0; right: 0; text-align: center; font-size: 60px; font-weight: 800; color: #fff; }
+#end3 .f { left: 430px; top: 1270px; }
+</style></head><body>
+<div id="hook" class="abs"></div>
+<div id="board" class="abs"></div>
+<div id="pool" class="abs">▲ NEXT TILE ▲</div>
+<div id="pip" class="abs"></div>
+<div id="raid" class="abs" style="opacity:0"></div>
+<div class="bub r pipb" id="bp" style="opacity:0"></div>
+<div class="bub raidb" id="br" style="opacity:0"></div>
+<div id="stamp" class="abs"><span class="stamp">ALL 9 = ONE BOT<br>PLAIR</span></div>
+<div id="dwrap" class="abs"></div>
+<div id="end3" class="abs"><div class="abs b">What's YOUR<br><span>S tier?</span> 👇</div><div class="abs c">Comment it below</div><div class="abs d"><span>Add Plair · Free</span></div><div class="abs e">plair.dev</div><div class="abs f" id="epip"></div></div>
+<script>
+header();
+const ROWS = [['S', '#f87171'], ['A', '#fb923c'], ['B', '#facc15'], ['C', '#4ade80']];
+$('#board').innerHTML = ROWS.map(([l, c], i) => `<div class="row" style="top:${i * 180}px"><div class="lbl" style="background:${c}">${l}</div></div>`).join('');
+// [emoji, name, row, slot, time]
+const T = [['🎫', 'Tickets', 1, 0, 0.6], ['🛡️', 'Anti-raid', 0, 0, 1.4], ['🔊', 'Voice rooms', 2, 0, 2.2], ['🎣', 'Scam-link filter', 0, 1, 3.0],
+  ['⭐', 'Levels &amp; XP', 1, 1, 3.8], ['🎉', 'Giveaways', 2, 1, 4.6], ['👋', 'Welcome cards', 1, 2, 5.4], ['💾', 'Backups', 0, 2, 6.2], ['📌', 'Sticky messages', 3, 0, 7.0]];
+T.forEach((x, i) => $('#board').insertAdjacentHTML('beforeend', `<div class="tile" id="t${i}"><div class="e">${x[0]}</div><div class="n">${x[1]}</div></div>`));
+const slot = (r, s) => [168 + s * 262, 13 + r * 180];
+const POOL = [372, 790]; // board coords of the pool spot (below board)
+$('#dwrap').innerHTML = dashHTML({ id: 'dwin', open: ['TICKETS', 'MEMBERS', 'COMMUNITY', 'SECURITY'], active: 'Getting started · 10/11', server: 'Pixel Squad', icon: '🎮', members: '128 members',
+  dots: { 'Setup': 'off', 'Panel': 'off', 'Verification': 'off', 'Welcome & auto-roles': 'off', 'Self-roles': 'off', 'Levels & XP': 'off', 'Voice rooms': 'off', 'Automod': 'off', 'Anti-raid (joins)': 'off', 'Backups': 'off' },
+  body: `<div class="tb">🚀 Getting started</div><div class="cd"><div class="ct">✨ Everything on the tier list</div>
+  <div class="okl">✅ Anti-raid</div><div class="okl">✅ Scam links (Automod)</div><div class="okl">✅ Backups</div><div class="okl">✅ Tickets</div><div class="okl">✅ Levels &amp; XP</div><div class="okl">✅ Welcome cards</div><div class="okl">✅ Voice rooms</div><div class="okl">✅ Giveaways</div><div class="okl">✅ Sticky messages</div></div>` });
+const DOTS = $$('#dwrap .dt');
+const setPip = makePip('#pip', 210), setEP = makePip('#epip', 220), setRaid = setter('#raid', raidSVG);
+window.seek = function (t) {
+  hookSeq(t, [[0, 'Ranking Discord server<br>must-haves 👇'], [8.4, 'Wait… who let him in? 😳'], [12.3, 'Plot twist: one bot<br>does all nine 🤯']], 15.0);
+  T.forEach(([e, n, r, s, a], i) => {
+    const el = $('#t' + i);
+    if (t < a) { el.style.opacity = 0; return; }
+    const p0 = prog(t, a, a + 0.18), p1 = eOut(prog(t, a + 0.18, a + 0.55));
+    let [x, y] = slot(r, s);
+    let X = mix(POOL[0], x, p1), Y = mix(POOL[1] + (1 - p0) * 120, y, p1), sc = mix(1.25, 1, p1);
+    if (i === 1) { // anti-raid: Raidlord drags it to C, Pip pushes it back
+      const c = slot(3, 1), d = eOut(prog(t, 9.2, 9.9)), b = eBack(prog(t, 10.6, 11.1));
+      const k = d * (1 - b); X = mix(X, c[0], k); Y = mix(Y, c[1], k); sc *= 1 + 0.08 * Math.sin(Math.PI * prog(t, 9.2, 9.9));
+      el.classList.toggle('grab', t > 9.1 && t < 10.7);
+    }
+    el.style.opacity = Math.min(1, p0 * 2);
+    el.style.transform = `translate(${X}px,${Y}px) scale(${sc})`;
+    el.style.left = 0; el.style.top = 0;
+  });
+  setPip(t < 1.9 ? 'idle' : t < 3.0 ? 'yay' : t < 7.3 ? 'point' : t < 8.6 ? 'oops' : t < 10.4 ? 'oops' : t < 12.3 ? 'yay' : 'yay');
+  $('#pip').style.opacity = t < 13.5 ? 1 : 0;
+  talk('#bp', t, [[1.9, 3.0, 'obviously 😎'], [7.3, 8.4, 'C tier?! 😤'], [10.4, 11.9, 'nope. S. 😤']]);
+  const ra = $('#raid'), ri = eOut(prog(t, 8.4, 8.8)), ro = prog(t, 11.4, 11.9);
+  ra.style.opacity = t < 8.4 || t > 12 ? 0 : 1; ra.style.transform = `translateX(${(1 - ri) * -300 - ro * 320}px)`;
+  setRaid(t < 10.6 ? 'evil' : 'sad');
+  say('#br', t, 8.9, 10.3, 'C tier 😈');
+  $('#pool').style.opacity = t < 7.4 ? 1 : 0;
+  slam($('#stamp'), t, 12.4, 13.4); $('#stamp').style.transform = `rotate(-6deg) scale(${mix(2.4, 1, eOut(prog(t, 12.4, 12.65)))})`;
+  const dw = $('#dwrap'); dw.style.opacity = Math.min(prog(t, 13.5, 13.7), 1 - prog(t, 15.1, 15.3));
+  DOTS.forEach((d, i) => d.classList.toggle('off', t < 13.8 + i * 0.1));
+  const e = $('#end3'); e.style.opacity = prog(t, 15.2, 15.5);
+  pop($('#end3 .b'), t, 15.25, { dy: 0 }); pop($('#end3 .c'), t, 15.45); pop($('#end3 .d'), t, 15.6); pop($('#end3 .e'), t, 15.75); pop($('#epip'), t, 15.7, { dy: 80 });
+  setEP('point');
+};
+window.seek(0);
+</script></body></html>

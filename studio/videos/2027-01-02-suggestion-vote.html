@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#tick { left: 0; right: 0; top: 158px; height: 58px; background: rgba(11,17,36,.85); border-top: 2px solid rgba(248,113,113,.5); border-bottom: 2px solid rgba(248,113,113,.5); overflow: hidden; z-index: 4; }
+#tick .lv { position: absolute; left: 0; top: 0; bottom: 0; width: 170px; background: #dc2626; color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; z-index: 2; letter-spacing: 2px; }
+#tick .lv i { width: 16px; height: 16px; border-radius: 50%; background: #fff; display: inline-block; }
+#tick .tx { position: absolute; left: 190px; top: 9px; white-space: nowrap; font-size: 30px; font-weight: 800; color: #fecaca; }
+#hk { top: 248px; left: 40px; right: 40px; text-align: center; font-size: 76px; font-weight: 800; color: #fff; line-height: 1.08; letter-spacing: -1.5px; text-shadow: 0 8px 30px rgba(2,6,23,.7); }
+#board { left: 40px; right: 40px; top: 450px; }
+.row { position: relative; background: linear-gradient(#15213b,#111c33); border: 2px solid rgba(148,163,184,.2); border-radius: 26px; padding: 20px 26px; margin-bottom: 22px; height: 236px; }
+.row .who { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 800; color: #94a3b8; }
+.row .who .a { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #fff; overflow: hidden; }
+.row .tt { font-size: 46px; font-weight: 800; color: #fff; margin: 8px 0 12px; white-space: nowrap; }
+.row .bar { height: 30px; border-radius: 999px; background: rgba(248,113,113,.35); overflow: hidden; width: 700px; }
+.row .bar b { display: block; height: 100%; background: linear-gradient(90deg,#34d399,#10b981); border-radius: 999px; }
+.row .ct { font-size: 28px; font-weight: 800; color: #cbd5e1; margin-top: 10px; }
+.row .pc { position: absolute; right: 26px; top: 70px; font-size: 96px; font-weight: 800; color: #fff; letter-spacing: -3px; }
+.row .bt { position: absolute; right: 26px; top: 22px; display: flex; gap: 10px; }
+.row .bt span { font-size: 22px; font-weight: 800; color: #fff; background: #1b2a48; border: 1px solid rgba(148,163,184,.35); border-radius: 999px; padding: 4px 14px; }
+.row .st { position: absolute; left: 330px; top: 60px; z-index: 3; opacity: 0; font-size: 84px; }
+.row.lead { border-color: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.25); }
+#dw0 { left: 40px; top: 450px; width: 1000px; height: 760px; opacity: 0; }
+.tg { width: 58px; height: 32px; border-radius: 999px; background: #475569; position: relative; flex: none; }
+.tg::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: none; }
+.tg.on { background: #34d399; } .tg.on::after { left: 30px; }
+.trow { display: flex; align-items: center; justify-content: space-between; font-size: 21px; font-weight: 800; color: #e2e8f0; padding: 10px 0; border-top: 1px solid rgba(148,163,184,.1); }
+#cur { z-index: 30; opacity: 0; }
+#max { left: 20px; top: 1250px; width: 270px; height: 310px; }
+#pip { left: 820px; top: 1300px; }
+#bm { left: 300px; top: 1290px; }
+#bp { right: 270px; top: 1330px; }
+#br { left: 120px; top: 1250px; }
+#endq { left: 50px; right: 50px; top: 230px; text-align: center; font-size: 66px; font-weight: 800; color: #fff; line-height: 1.12; z-index: 21; opacity: 0; }
+</style></head><body>
+<div id="room"></div>
+<div id="tick" class="abs"><div class="lv"><i></i>LIVE</div><div class="tx" id="ttx"></div></div>
+<div id="hk" class="abs"></div>
+<div id="board" class="abs">
+  <div class="row" id="r0"><div class="who"><div class="a" style="background:#db2777">N</div>nova suggested</div><div class="tt">🎮 Add a game night</div>
+    <div class="bar"><b></b></div><div class="ct"></div><div class="pc"></div><div class="bt"><span>✅ Approve</span><span>❌ Deny</span></div><div class="st" id="st0"><span class="stamp" style="color:#34d399;border-color:#34d399;font-size:72px">✅ APPROVED</span></div></div>
+  <div class="row" id="r1"><div class="who"><div class="a" style="background:#0ea5e9">K</div>kev suggested</div><div class="tt">😂 Make a memes channel</div>
+    <div class="bar"><b></b></div><div class="ct"></div><div class="pc"></div><div class="bt"><span>✅ Approve</span><span>❌ Deny</span></div><div class="st" id="st1"><span class="stamp" style="color:#34d399;border-color:#34d399;font-size:72px">✅ APPROVED</span></div></div>
+  <div class="row" id="r2"><div class="who"><div class="a" id="ra" style="background:#2e1a45"></div>raidlord suggested</div><div class="tt">💀 Delete the general chat</div>
+    <div class="bar"><b></b></div><div class="ct"></div><div class="pc"></div><div class="bt"><span>✅ Approve</span><span>❌ Deny</span></div><div class="st" id="st2"><span class="stamp" style="color:#f87171;border-color:#f87171;font-size:72px">❌ DENIED</span></div></div>
+</div>
+<div id="dwrap"></div>
+<div id="max" class="abs"></div>
+<div id="pip" class="abs"></div>
+<div class="bub" id="bm" style="opacity:0"></div>
+<div class="bub r pipb" id="bp" style="opacity:0"></div>
+<div class="bub raidb" id="br" style="opacity:0"></div>
+<div id="cur" class="abs cursor"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML + '<div id="endq" class="abs">What should we add next?<br>Vote in the comments 👇</div>');
+// full COMMUNITY list from the Dashboard reference
+DASH_GROUPS[7][2].splice(0, 99, 'Levels & XP', 'Voice rooms', 'Suggestions', 'Auto-responders', 'Starboard', 'Polls');
+DASH_GROUPS[8][2].splice(0, 99, 'Automod');
+$('#dwrap').innerHTML = dashHTML({ id: 'dw0', open: ['COMMUNITY'], active: 'Suggestions', server: "max's server", icon: '🎮', members: '512 members',
+  dots: { 'Levels & XP': 'on', 'Voice rooms': 'on', 'Suggestions': 'off' },
+  body: `<div class="tb">💡 Suggestions</div>
+  <div class="cd"><div class="ct">⚙️ Settings</div>
+    <div class="trow"><span>Suggestions on</span><span class="tg" id="tg1"></span></div>
+    <div class="lb">Suggestions channel</div><div class="in" id="ch1">Pick a channel ▾</div>
+    <div class="trow" style="margin-top:10px"><span>Members vote with 👍 👎</span><span class="tg" id="tg2"></span></div>
+    <div class="trow"><span>Staff approve or deny</span><span class="tg on"></span></div>
+    <div class="note">New ideas get their own post with vote buttons.</div></div>
+  <span class="go" id="save">Save settings</span>` });
+$('#cur').innerHTML = CURSOR_SVG;
+$('#ttx').textContent = "BREAKING: max's server is voting · 3 suggestions · 512 members · polls are open · every vote counts · ".repeat(3);
+const setMax = setter('#max', personSVG), setRaid = setter('#ra', raidSVG), setBigRaid = null;
+const setPip = makePip('#pip', 210);
+const setEP = makePip('#endpip', 200);
+const FIN = [[214, 12], [156, 41], [3, 231]]; const EXP = [[1.6, 0.6], [1.2, 0.8], [0.3, 1.8]];
+const START = [[0.18, 0.10], [0.12, 0.12], [0.02, 0.15]];
+function share(t) { // fraction of final votes shown: 0-2.8 rises to 30 %, paused during setup, 5.6-11 to 100 %
+  if (t < 2.8) return mix(0.05, 0.3, t / 2.8);
+  if (t < 5.6) return 0.3;
+  return mix(0.3, 1, eOut(prog(t, 5.6, 11)));
+}
+function hk(t, seq) {
+  let cur = seq[0]; for (const s of seq) if (t >= s[0]) cur = s;
+  const h = $('#hk'); if (h.dataset.k !== String(cur[0])) { h.innerHTML = cur[1]; h.dataset.k = cur[0]; }
+  const p = cur[0] === 0 ? 1 : prog(t, cur[0], cur[0] + 0.2);
+  h.style.opacity = p * (1 - prog(t, 14.6, 14.8));
+  h.style.transform = `scale(${mix(1.08, 1, eOut(cur[0] === 0 ? prog(t, 0, 0.3) : p))})`;
+}
+function cursorPath(t, pts) { // pts: [time, selector|[x,y]]
+  const pos = (s) => { if (Array.isArray(s)) return s; const r = $(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  let [x, y] = pos(pts[0][1]);
+  for (let i = 1; i < pts.length; i++) { if (t >= pts[i][0] - 0.4) { const a = pos(pts[i - 1][1]), b = pos(pts[i][1]), k = eOut(prog(t, pts[i][0] - 0.4, pts[i][0])); x = mix(a[0], b[0], k); y = mix(a[1], b[1], k); } }
+  const c = $('#cur'); c.style.left = x - 6 + 'px'; c.style.top = y - 4 + 'px';
+}
+window.seek = function (t) {
+  $('#tick').style.opacity = 1 - prog(t, 14.45, 14.65); $('#ttx').style.transform = `translateX(${-t * 160}px)`;
+  hk(t, [[0, 'My members voted.<br>The results… 😳'], [2.8, 'The setup: two clicks 👆'], [5.6, 'The vote race is ON 🗳️'], [11.6, 'Max makes the call ⚖️']]);
+  // board vs dashboard
+  const inSetup = t >= 2.8 && t < 5.6;
+  const b = $('#board'), d = $('#dw0');
+  const dOp = Math.min(prog(t, 2.8, 3.0), 1 - prog(t, 5.4, 5.6));
+  d.style.opacity = dOp; b.style.opacity = (1 - dOp) * (1 - prog(t, 14.45, 14.65));
+  d.style.transform = `scale(${mix(0.94, 1, eOut(prog(t, 2.8, 3.1)))})`;
+  $('#tg1').classList.toggle('on', t >= 3.45); $('#tg2').classList.toggle('on', t >= 4.25);
+  $('#ch1').textContent = t >= 3.85 ? '# 💡┃suggestions' : 'Pick a channel ▾'; $('#ch1').classList.toggle('focus', t >= 3.7 && t < 4.1);
+  $('.dw .it[data-it="Suggestions"] .dt').className = 'dt' + (t >= 5.0 ? '' : ' off');
+  $('#save').style.transform = t > 4.95 && t < 5.12 ? 'scale(0.92)' : '';
+  // cursor: setup, then approve/deny
+  const c = $('#cur');
+  if (t < 6) { c.style.opacity = Math.min(prog(t, 2.95, 3.1), 1 - prog(t, 5.3, 5.45)); cursorPath(t, [[2.9, [900, 1150]], [3.45, '#tg1'], [3.85, '#ch1'], [4.25, '#tg2'], [5.0, '#save']]); }
+  else { c.style.opacity = Math.min(prog(t, 11.7, 11.85), 1 - prog(t, 14.2, 14.4)); cursorPath(t, [[11.7, [900, 1200]], [12.3, '#r0 .bt span'], [13.0, '#r2 .bt span:last-child'], [13.7, '#r1 .bt span']]); }
+  // votes
+  const f = share(t);
+  FIN.forEach(([up, dn], i) => {
+    const r = $('#r' + i);
+    const u = Math.round(up * Math.pow(f, EXP[i][0])), n = Math.round(dn * Math.pow(f, EXP[i][1]));
+    const pct = u + n ? Math.round(u / (u + n) * 100) : 0;
+    r.querySelector('.bar b').style.width = pct + '%';
+    r.querySelector('.ct').textContent = `👍 ${u}   👎 ${n}`;
+    r.querySelector('.pc').textContent = pct + '%';
+    r.querySelector('.pc').style.color = pct >= 50 ? '#34d399' : '#f87171';
+    r.classList.toggle('lead', i === 0 && t >= 9.5);
+  });
+  // stamps
+  [[0, 12.35], [2, 13.05], [1, 13.75]].forEach(([i, a]) => slam($('#st' + i), t, a));
+  // characters
+  setMax({ mood: t < 2.8 ? 'shock' : t < 5.6 ? 'idle' : t < 11.6 ? 'happy' : t < 13.0 ? 'smug' : 'happy' });
+  setPip(t < 2.8 ? 'think' : t < 5.6 ? 'point' : t < 11.6 ? 'yay' : 'idle');
+  setRaid(t < 13.05 ? 'evil' : 'sad');
+  const chars = 1 - prog(t, 14.5, 14.7);
+  $('#max').style.opacity = chars; $('#pip').style.opacity = chars;
+  talk('#bm', t, [[0.4, 2.6, 'wait… people VOTED? 😳'], [13.3, 14.4, 'nice try 😂']]);
+  talk('#bp', t, [[7.0, 9.4, 'game night is winning 🎮'], [3.2, 5.2, 'Turn it on, done ✅']]);
+  say('#br', t, 9.8, 11.4, 'why is nobody voting for me 😡');
+  $('#br').style.top = '1180px'; $('#br').style.left = '330px';
+  // end card
+  endCard(t, 14.6); setEP('hi');
+  const eq = $('#endq'); eq.style.opacity = prog(t, 14.7, 15.0); eq.style.transform = `translateY(${(1 - eOut(prog(t, 14.7, 15.1))) * 40}px)`;
+};
+window.seek(0);
+</script></body></html>

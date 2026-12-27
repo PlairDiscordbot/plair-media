@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+#sky { inset: 0; background: radial-gradient(800px 600px at 50% 30%, rgba(139,92,246,.22), transparent 70%), linear-gradient(180deg,#05081a 0%,#0b1028 60%,#0b1124 100%); }
+#fw { inset: 0; pointer-events: none; }
+#fw i { position: absolute; width: 14px; height: 14px; border-radius: 50%; }
+#hook { top: 190px; left: 40px; right: 40px; text-align: center; font-size: 84px; font-weight: 800; color: #fff; line-height: 1.06; letter-spacing: -2px; text-shadow: 0 8px 30px rgba(2,6,23,.7); z-index: 6; }
+#clockW { left: 0; right: 0; top: 520px; text-align: center; z-index: 5; }
+#clk { display: inline-block; font-size: 200px; font-weight: 800; letter-spacing: -4px; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 60px rgba(99,102,241,.7); }
+#clk .s { display: inline-block; color: #fbbf24; }
+#date { margin-top: 10px; } #date span { display: inline-block; font-size: 38px; font-weight: 800; letter-spacing: 4px; color: #c7d2fe; background: rgba(99,102,241,.22); border: 2px solid rgba(129,140,248,.6); border-radius: 999px; padding: 6px 24px; }
+#big { left: 0; right: 0; top: 860px; text-align: center; font-size: 360px; font-weight: 800; color: rgba(251,191,36,.9); z-index: 4; text-shadow: 0 0 80px rgba(251,191,36,.5); }
+#cap { left: 50px; right: 50px; top: 1140px; text-align: center; font-size: 52px; font-weight: 800; color: #fff; line-height: 1.2; text-shadow: 0 4px 18px rgba(2,6,23,.8); z-index: 7; }
+#cap span { background: rgba(11,17,36,.82); padding: 8px 20px; border-radius: 16px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#fb { left: 0; right: 0; top: 175px; text-align: center; z-index: 9; }
+#fb span { display: inline-block; font-size: 40px; font-weight: 800; color: #0b1124; background: #fbbf24; border-radius: 999px; padding: 8px 28px; }
+#dwrap { left: 65px; top: 420px; width: 760px; height: 940px; transform: scale(1.25); transform-origin: 0 0; z-index: 8; }
+.sw { display: inline-block; width: 48px; height: 26px; border-radius: 999px; background: #475569; position: relative; vertical-align: middle; margin-right: 10px; }
+.sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: none; }
+.sw.on { background: #34d399; } .sw.on::after { left: 25px; }
+.tg { font-size: 19px; font-weight: 800; color: #e2e8f0; margin-top: 12px; }
+#toast { margin-top: 14px; background: rgba(52,211,153,.16); border: 1px solid #34d399; border-radius: 14px; padding: 12px 16px; font-size: 20px; font-weight: 800; color: #d1fae5; opacity: 0; }
+#chat { left: 50px; right: 50px; top: 780px; z-index: 6; opacity: 0; }
+#chat .ch { font-size: 32px; font-weight: 800; color: #f2f3f5; padding-bottom: 12px; border-bottom: 2px solid #26272b; margin-bottom: 8px; } #chat .ch b { color: #80848e; }
+.rx { margin: 4px 0 0 108px; display: flex; gap: 12px; }
+.rx span { font-size: 30px; font-weight: 800; color: #dbdee1; background: rgba(88,101,242,.25); border: 2px solid #5865f2; border-radius: 12px; padding: 4px 14px; }
+#hny { left: 0; right: 0; top: 430px; text-align: center; font-size: 170px; font-weight: 800; letter-spacing: -4px; opacity: 0; z-index: 6; background: linear-gradient(135deg,#fbbf24,#f472b6 45%,#8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#pipw { left: 790px; top: 1370px; width: 210px; height: 210px; z-index: 8; }
+#pipw > div { position: absolute; left: 0; top: 0; }
+#sign { left: 470px; top: 1420px; z-index: 8; background: #fff; color: #0b1124; font-weight: 800; font-size: 46px; padding: 16px 26px; border-radius: 18px; border: 5px solid #fbbf24; transform: rotate(-6deg); box-shadow: 0 16px 40px rgba(2,6,23,.5); }
+#ask { left: 40px; right: 40px; top: 250px; text-align: center; font-size: 68px; font-weight: 800; color: #fff; line-height: 1.1; }
+</style></head><body>
+<div id="sky" class="abs"></div><div id="fw" class="abs"></div>
+<div id="hook" class="abs"></div>
+<div id="fb" class="abs" style="opacity:0"><span>⏪ Earlier that day…</span></div>
+<div id="clockW" class="abs"><div id="clk"></div><div id="date"><span>31 DECEMBER</span></div></div>
+<div id="big" class="abs" style="opacity:0"></div>
+<div id="hny" class="abs">2027</div>
+<div id="dwrap" class="abs" style="opacity:0"></div>
+<div id="chat" class="abs dc"><div class="ch"><b>#</b> 📣┃announcements</div>
+  <div id="m1"></div><div class="rx" id="rx"><span>🎉 <b id="r1">0</b></span><span>🥳 <b id="r2">0</b></span><span>🎆 <b id="r3">0</b></span></div>
+  <div id="m2"></div></div>
+<div id="cap" class="abs"></div>
+<div id="sign" class="abs" style="opacity:0">Happy 2027! 🎉</div>
+<div id="pipw" class="abs"><div id="pip"></div><div id="hat"></div></div>
+<div id="cur" class="cursor abs" style="opacity:0"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+$('#end').insertAdjacentHTML('beforeend', '<div class="abs" id="ask">What\'s your server\'s<br>2027 goal? 👇</div>');
+$('#hat').innerHTML = `<svg viewBox="0 0 200 200" width="210" height="210" style="overflow:visible">
+  <path d="M68 52 L112 -34 L140 44 Z" fill="#8b5cf6" stroke="#1e1b4b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M88 13 L124 2 M79 32 L132 22" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="112" cy="-38" r="13" fill="#fbbf24" stroke="#1e1b4b" stroke-width="4"/></svg>`;
+$('#m1').innerHTML = msgHTML({ name: 'Plair', letter: 'P', bot: true, time: 'Today at 00:00', text: '<span style="color:#c9cdfb;background:rgba(88,101,242,.3);border-radius:6px;padding:0 6px">@everyone</span>',
+  embed: '<div class="embed"><div class="et">🎆 HAPPY NEW YEAR, everyone!</div>2027 starts NOW. Thanks for being here 💜</div>' });
+$('#m2').innerHTML = msgHTML({ name: 'nova', color: '#db2777', time: 'Today at 00:00', text: 'HAPPY NEW YEAR 🎉🎉' });
+$('#dwrap').innerHTML = dashHTML({ id: 'dwin', open: ['ANNOUNCEMENTS'], active: 'New announcement', server: "max's server", icon: '🎆', members: '512 members',
+  body: `<div class="tb">📣 New announcement</div>
+  <div class="cd"><div class="ct">✉️ Message</div><div class="lb">Post in</div><div class="in" id="f1"># 📣┃announcements</div>
+    <div class="lb">Message</div><div class="in ph" id="f2" style="height:64px">Write your announcement… 😀</div>
+    <div class="tg"><span class="sw" id="sw"></span>Ping @everyone</div></div>
+  <div class="cd"><div class="ct">⏰ When</div><div class="lb">Post at</div><div class="in ph" id="f3">Now</div>
+    <div class="note">Plair posts it for you, even when you're offline.</div></div>
+  <span class="go" id="go">Schedule announcement</span>` });
+$('#dwin').style.cssText = 'left:0;top:0;width:760px;height:940px;';
+$('#go').insertAdjacentHTML('afterend', '<div id="toast">✅ Scheduled · 1 Jan 2027, 00:00</div>');
+$('#cur').innerHTML = CURSOR_SVG;
+// fireworks
+const COLS = ['#38bdf8', '#8b5cf6', '#fbbf24', '#f472b6', '#34d399', '#818cf8'];
+const BURSTS = [[10.65, 260, 560, 0], [10.95, 820, 470, 2], [11.4, 540, 330, 3], [12.0, 200, 300, 1], [12.4, 880, 640, 4], [13.0, 560, 520, 5], [13.5, 300, 650, 2], [14.0, 800, 330, 0], [15.4, 540, 1200, 3], [15.7, 240, 1500, 1], [15.9, 860, 1450, 4]];
+const NP = 26;
+BURSTS.forEach(() => { for (let k = 0; k < NP; k++) $('#fw').insertAdjacentHTML('beforeend', '<i></i>'); });
+function fireworks(t) {
+  const ps = $$('#fw i');
+  BURSTS.forEach(([a, x, y, c], b) => {
+    for (let k = 0; k < NP; k++) {
+      const el = ps[b * NP + k], dt = t - a;
+      if (dt < 0 || dt > 1.6) { el.style.opacity = 0; continue; }
+      const ang = (k / NP) * Math.PI * 2 + b, sp = 230 + (k % 3) * 60, r = sp * eOut(Math.min(1, dt / 0.9));
+      el.style.background = COLS[(c + (k % 2)) % COLS.length];
+      el.style.boxShadow = `0 0 18px ${COLS[c]}`;
+      el.style.opacity = (1 - prog(dt, 0.6, 1.6)).toFixed(3);
+      el.style.transform = `translate(${x + Math.cos(ang) * r}px, ${y + Math.sin(ang) * r + dt * dt * 90}px) scale(${1 - dt * 0.4})`;
+    }
+  });
+}
+const setPip = makePip('#pip', 210), setEP = makePip('#endpip', 200);
+const clockAt = (t) => t < 2.6 ? 50 + Math.floor(t / 1.0) : t < 7.6 ? 52 : Math.min(60, 55 + Math.floor((t - 7.6) / 0.6));
+window.seek = function (t) {
+  fireworks(t);
+  // hook
+  const hs = t < 2.6 ? 'Midnight.<br>You\'re not at your PC. 🎆' : t < 7.6 ? '' : t < 10.6 ? 'Your server: ready. 😌' : '';
+  const h = $('#hook'); h.innerHTML = hs; h.style.opacity = hs ? (t < 2.6 ? 1 - prog(t, 2.4, 2.6) : env(t, 7.6, 10.6, 0.2)) : 0;
+  h.style.transform = `scale(${mix(1.08, 1, eOut(prog(t, 0, 0.3)))})`;
+  // countdown clock
+  const showClock = t < 2.6 || (t >= 7.6 && t < 10.6);
+  const s = clockAt(t);
+  $('#clk').innerHTML = s >= 60 ? '00:00:00' : `23:59:<span class="s">${s}</span>`;
+  $('#clockW').style.opacity = showClock ? Math.min(t < 2.6 ? 1 - prog(t, 2.4, 2.6) : prog(t, 7.6, 7.8), 1 - prog(t, 10.4, 10.6)) : 0;
+  const tickT = t < 2.6 ? t % 1.0 : (t - 7.6) % 0.6; const ss = $('#clk .s'); if (ss) ss.style.transform = `scale(${mix(1.25, 1, eOut(clamp(tickT / 0.2)))})`;
+  const bg = $('#big'); const left = 60 - s;
+  if (t >= 7.6 && t < 10.6) { bg.textContent = left; bg.style.opacity = 0.9 * (1 - clamp(tickT / 0.6)); bg.style.transform = `scale(${mix(0.6, 1.3, eOut(clamp(tickT / 0.6)))})`; } else bg.style.opacity = 0;
+  // flashback dashboard
+  $('#fb').style.opacity = env(t, 2.6, 7.6, 0.2);
+  $('#dwrap').style.opacity = env(t, 2.6, 7.6, 0.25);
+  const msg = '🎆 HAPPY NEW YEAR, everyone! 2027 starts NOW';
+  const f2 = $('#f2'), n = Math.floor((t - 3.4) * 30);
+  if (t < 3.4) { f2.textContent = 'Write your announcement… 😀'; f2.classList.add('ph'); } else { f2.textContent = [...msg].slice(0, n).join(''); f2.classList.remove('ph'); }
+  f2.classList.toggle('focus', t >= 3.3 && t < 4.9);
+  $('#sw').classList.toggle('on', t >= 5.1);
+  const f3 = $('#f3'); f3.textContent = t < 5.6 ? 'Now' : '1 Jan 2027 · 00:00'; f3.classList.toggle('ph', t < 5.6); f3.classList.toggle('focus', t >= 5.5 && t < 6.2);
+  $('#go').style.transform = t > 6.5 && t < 6.65 ? 'scale(0.92)' : '';
+  $('#toast').style.opacity = prog(t, 6.7, 6.9);
+  // cursor
+  const P = [[3.0, '#f2'], [4.8, '#sw'], [5.3, '#f3'], [6.2, '#go']];
+  let cx = 700, cy = 1100;
+  P.forEach(([a, sel], i) => { if (t >= a) { const r = $(sel).getBoundingClientRect(); const k = eOut(prog(t, a, a + 0.35)); const pr = i ? $(P[i - 1][1]).getBoundingClientRect() : null; const sx = pr ? pr.left + pr.width / 2 : 700, sy = pr ? pr.top + pr.height / 2 : 1100; cx = mix(sx, r.left + r.width / 2, k); cy = mix(sy, r.top + r.height / 2, k); } });
+  const cu = $('#cur'); cu.style.opacity = Math.min(prog(t, 2.9, 3.05), 1 - prog(t, 7.0, 7.2)); cu.style.left = cx + 'px'; cu.style.top = cy + 'px';
+  // midnight
+  const hn = $('#hny'); hn.style.opacity = env(t, 10.6, 15.3, 0.2); hn.style.transform = `scale(${mix(1.6, 1, eBack(prog(t, 10.6, 11.0)))})`;
+  const ch = $('#chat'); ch.style.opacity = env(t, 11.0, 15.3, 0.25); ch.style.transform = `translateY(${(1 - eOut(prog(t, 11.0, 11.4))) * 80}px)`;
+  pop($('#m2'), t, 12.6, { dy: 30, scale: false });
+  $('#m2').style.opacity = t < 12.6 ? 0 : $('#m2').style.opacity;
+  const R = (a, max) => t < a ? 0 : Math.min(max, Math.round((t - a) * 40));
+  $('#r1').textContent = R(11.8, 87); $('#r2').textContent = R(12.1, 54); $('#r3').textContent = R(12.4, 41);
+  $('#rx').style.opacity = t < 11.8 ? 0 : 1;
+  // captions
+  const caps = [[0.3, 2.5, 'Max is at a party 🥳 His PC is off.'], [2.8, 7.5, 'He scheduled it in the Plair dashboard.'], [13.2, 15.2, 'Posted itself at midnight. 🎆']];
+  const c = caps.find(([a, b]) => t >= a && t < b); $('#cap').innerHTML = c ? `<span>${c[2]}</span>` : '';
+  $('#cap').style.top = t >= 10.6 ? '250px' : t >= 2.6 && t < 7.6 ? '265px' : '1100px';
+  // pip + sign
+  setPip(t < 2.6 ? 'hi' : t < 7.6 ? 'point' : t < 10.6 ? 'think' : 'yay');
+  $('#pipw').style.opacity = t < 15.3 && !(t >= 2.7 && t < 7.5) ? 1 : 0;
+  $('#pipw').style.transform = t >= 10.6 ? `translateY(${-Math.abs(Math.sin((t - 10.6) * 6)) * 30}px)` : '';
+  pop($('#sign'), t, 11.3, { out: 15.1, od: 0.2 });
+  if (t < 11.3) $('#sign').style.opacity = 0;
+  // end
+  endCard(t, 15.3); pop($('#ask'), t, 15.45); setEP('yay');
+};
+window.seek(0);
+</script></body></html>

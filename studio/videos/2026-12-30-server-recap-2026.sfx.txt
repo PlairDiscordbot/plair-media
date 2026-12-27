@@ -1,0 +1,9 @@
+thud@0.0 pop@0.3:1 pop@0.5:4 swoosh@2.9 tick@3.2 tick@3.5 tick@3.8 tick@4.1 pop@3.4:4 chime@4.6:2 swoosh@5.4 tick@5.6 tick@5.9 tick@6.2 pop@6.1:2 chime@6.6:3 swoosh@7.1 pop@7.15:1 pop@7.3:0 pop@7.5:1 pop@7.7:2 chime@7.85:0 swoosh@8.9 pop@9.0:1 pop@9.4:4 pop@9.9:2 thud@9.9 pop@10.8:3 chime@11.8:2 swoosh@12.6 pop@12.65:2 riser@13.0:1.3 pop@13.6:4 sparkle@14.3 swoosh@15.25 enter@16.3 whoosh@17.45 sparkle@17.6 chime@17.8:4 boing@18.05
+
+narration (af_heart, speed 1.05-1.08, placed with adelay + amix, sfx under):
+0.15 "Max's server. Twenty twenty-six, in numbers."
+3.00 "Three members became five hundred and twelve."
+5.45 "Forty-eight thousand messages. Busiest at nine at night." (1.08)
+8.90 "Over twelve hundred spam messages deleted. One raid stopped." (1.08)
+12.70 "Top chatter? Nova. Level twenty-four."
+15.30 "See your server's year at plair dot dev."

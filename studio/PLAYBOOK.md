@@ -16,6 +16,13 @@ One video per day, Monday to Sunday, posted at 18:00 Oslo. All 7 are made in one
 A separate daily task at about 18:12 checks Buffer and tells the owner when that day's video went live (or failed).
 
 ## What the numbers say (update every Sunday)
+**2026-12-27 (Dec 20-26, "Max's Server" story week):**
+- Story episodes held attention best so far: TikTok 585-785 views on Ep 1-5 with average watch 4.0-4.1 s on four of them (Ep 4 Christmas Eve: 718 views but 2.5 s). Ep 6 (282) was under a day old.
+- YouTube: Ep 2 "troll spammed my server" 1,068; the other episodes 38-129. Dec 18 "POV: you're a bot" keeps growing (YT 1,732, TikTok 893).
+- Instagram stays near zero (0-12 views) apart from Dec 13 (136), Dec 18 (152) and Ep 1 (52, 5.6 s avg): looks like a reach problem on the account, not the content.
+- Dec 20 has two YouTube posts (134 and 0 views); keep an eye out for duplicates after a failed upload.
+- Week of Dec 28: 7 different styles, but keep the recurring characters (Max, Pip, Raidlord, Nova) and longer 16-19 s stories, since they held watch time.
+
 **2026-12-20 (Dec 12-19, first short batch):**
 - Best ever: Dec 18 "POV: you're a bot" (character/POV skit): YouTube 1,112, TikTok 884, Instagram 152, best watch time (4.1-4.8 s). Dec 17 welcome cards: TikTok 728.
 - TikTok is now steady at 250-880 per video. Short format alone did not fix watch time (still 1.5-4 s); characters and a POV did.
@@ -27,11 +34,7 @@ A separate daily task at about 18:12 checks Buffer and tells the owner when that
 - TikTok picked up from Dec 8: 118-224 views per video (Dec 6-7 now show a few views, not 0). YouTube: Dec 6 still best (1,267), the rest 23-148. Instagram: 4-30.
 - Average watch time is still 1.5-3 s everywhere: the first second is still the problem. Week of Dec 14 is the first batch in the short format (10 s, hook at frame 0, 1.5 s end card), so compare against it next Sunday.
 
-**2026-12-09 (Dec 6-8, small sample, new accounts):**
-- Best by far: Dec 6 "messy server → fixed in 9 seconds" on YouTube: 1,247 views, 12 likes, 2 comments. Relatable before/after problem. Older Nov Shorts: 54-420 views.
-- Most videos lose people in the first 2-3 seconds: average watch time 2.2-3.4 s on 16-17 s videos (TikTok, Instagram). The scam-link video got 152 TikTok views but 2.2 s average.
-- TikTok Dec 6 and Dec 7 show 0 views: check in the TikTok app that they are public before blaming the content.
-- Rules from this, until the numbers say otherwise:
+**Standing rules (from 2026-12-09):**
   1. **Hook in the first second, on screen at frame 0.** Start mid-action on the problem (the messy server, the raid already happening), with a big 3-7 word line. No empty background, nothing that pops in after 0.5 s.
   2. **Shorter: 8-12 s.** End card max 1.5 s (now 2-3 s, about 15 % of each video). The CTA can sit in the caption.
   3. **Before/after and "my server was a mess" problems first;** feature explainers second.
@@ -77,7 +80,7 @@ Tools: `render.py` (Playwright + Chrome → mp4, 1080x1920, 30 fps), `lib.js` (h
 Setup in a fresh session: `apt-get install -y fonts-noto-color-emoji` (emoji), Playwright + /usr/bin/google-chrome, numpy, scipy, ffmpeg; for voices `pip install --break-system-packages kokoro-onnx soundfile` (tts.py downloads the model from GitHub).
 
 1. Copy the newest page in `studio/videos/` as a starting point. A page defines `window.seek(t)` that draws the frame at time t.
-2. Check stills first: `python render.py videos/X.html /tmp/x.mp4 0 1.5 5 9 12 15` → `stills/` (look at them).
+2. Check stills first: `python render.py videos/X.html /tmp/x.mp4 1 0 1.5 5 9 12 15` → `stills/` (the first number is a dummy length; the still times follow it).
 3. Render: `python render.py videos/X.html X_video.mp4 <seconds>` (15-20 s).
 4. Sound: `python sfx.py X.wav <seconds> pop@0.0:5 swoosh@0.15 key@3.8 ... sparkle@13.35` — one cue per thing that moves.
    Cues: whoosh, swoosh, pop:n (n = pitch step 0-7), key, enter, tick, thud, ding, chime:n, boing, glitch, riser:len, sparkle.

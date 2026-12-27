@@ -1,0 +1,11 @@
+sfx: pop@0.0:2 swoosh@0.05 tick@1.3 key@2.1 pop@2.3:0 swoosh@2.4 tick@3.7 key@4.5 pop@4.7:1 swoosh@4.8 tick@6.1 key@6.9 pop@7.1:2 swoosh@7.2 tick@8.5 key@9.3 pop@9.5:3 swoosh@9.6 tick@10.9 key@11.7 pop@11.9:4 swoosh@12.0 chime@12.4:2 pop@13.0:4 whoosh@13.8 boing@14.1 pop@14.35:3 thud@14.15 thud@14.5 thud@14.9 thud@15.2 thud@15.5 thud@15.8 whoosh@16.2 sparkle@16.35 pop@16.55:1 pop@16.75:2 boing@16.85
+narration (am_puck, tts.py speed 1.1-1.15), start times:
+0.05 "Five server resolutions you'll actually keep." (1.15)
+2.4 "One. Stop scam links."
+4.6 "Two. Survive a raid."
+6.8 "Three. Answer D.M.s without dying." (1.15)
+9.1 "Four. Welcome new people."
+11.6 "Five. Make a backup."
+13.1 "All done. Happy new year!"
+16.4 "What's your server resolution?"
+mix: amix normalize=0 + alimiter 0.95, sfx track 18.3 s

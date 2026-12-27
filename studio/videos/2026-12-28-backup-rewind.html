@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+.dw .srv .mc { position: static; background: none; padding: 0; font-size: 19px; color: #94a3b8; font-weight: 600; }
+#cur { left: 0; top: 0; z-index: 8; }
+.srvL { position: absolute; left: 0; top: 0; bottom: 0; width: 520px; background: #2b2d31; padding: 18px 12px; }
+.srvL .sn { font-size: 34px; font-weight: 800; color: #fff; padding: 4px 14px 16px; border-bottom: 2px solid #1f2023; margin-bottom: 6px; }
+.srvL .cat2 { font-size: 24px; margin: 14px 0 2px 10px; } .srvL .chan2 { font-size: 32px; padding: 5px 14px; }
+.grp { will-change: transform; }
+.grp.sel { background: rgba(239,68,68,.12); border-radius: 12px; outline: 3px solid rgba(239,68,68,.55); }
+.rt { position: absolute; left: 520px; right: 0; top: 0; bottom: 0; background: #313338; padding: 26px; }
+.dlg { position: absolute; left: 560px; top: 150px; width: 540px; background: #313338; border-radius: 18px; padding: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.6); border: 2px solid #1f2023; z-index: 3; }
+.dlg .t { font-size: 34px; font-weight: 800; color: #fff; } .dlg .d { font-size: 26px; color: #b5bac1; margin: 12px 0 22px; line-height: 1.35; }
+.dlg .b { display: flex; justify-content: flex-end; gap: 16px; } .dlg .b span { font-size: 28px; font-weight: 800; color: #fff; padding: 12px 26px; border-radius: 10px; }
+.dlg .b .red { background: #da373c; }
+.void { position: absolute; left: 560px; top: 200px; width: 540px; text-align: center; font-size: 34px; font-weight: 800; color: #80848e; line-height: 1.4; }
+.roles { position: absolute; left: 560px; top: 420px; width: 540px; background: #2b2d31; border-radius: 16px; padding: 18px 22px; }
+.roles .h2 { font-size: 22px; letter-spacing: 1.5px; color: #949ba4; font-weight: 800; margin-bottom: 8px; }
+.roles .r { font-size: 30px; font-weight: 800; color: #dbdee1; padding: 4px 0; display: flex; align-items: center; gap: 12px; }
+.roles .r i { width: 20px; height: 20px; border-radius: 50%; display: inline-block; }
+.bk { display: flex; align-items: center; gap: 14px; background: #0f172a; border: 1px solid rgba(148,163,184,.16); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.bk .i { font-size: 30px; } .bk .tx { flex: 1; } .bk .a { font-size: 21px; font-weight: 800; color: #fff; } .bk .s { font-size: 16px; color: #94a3b8; margin-top: 2px; }
+.bk .rs { font-size: 19px; font-weight: 800; color: #fff; padding: 9px 20px; border-radius: 999px; background: #15213b; border: 1px solid rgba(148,163,184,.3); }
+.bk .rs.go2 { background: linear-gradient(135deg,#38bdf8 0%,#6366f1 55%,#8b5cf6 100%); border: 0; box-shadow: 0 8px 24px rgba(99,102,241,.34); }
+.bk.hl { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.2); }
+#vhs { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 3px, transparent 3px 7px); }
+#vhs .lbl { position: absolute; right: 30px; top: 22px; font-family: 'Courier New', monospace; font-size: 54px; font-weight: 800; color: #fff; text-shadow: 3px 0 #ef4444, -3px 0 #38bdf8; }
+#vhs .tc { position: absolute; right: 34px; top: 100px; font-family: 'Courier New', monospace; font-size: 38px; font-weight: 800; color: #fff; text-shadow: 2px 0 #ef4444, -2px 0 #38bdf8; }
+#vhs .bar { position: absolute; left: 0; right: 0; height: 60px; background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.22), rgba(255,255,255,0)); }
+#ok { position: absolute; left: 560px; top: 160px; width: 540px; background: rgba(22,163,74,.22); border: 3px solid #4ade80; border-radius: 16px; padding: 18px 22px; font-size: 32px; font-weight: 800; color: #fff; line-height: 1.35; opacity: 0; z-index: 3; }
+#flash { inset: 0; background: #fff; opacity: 0; z-index: 9; pointer-events: none; }
+#end2 { inset: 0; opacity: 0; z-index: 20; background: radial-gradient(700px 700px at 50% 42%, rgba(99,102,241,.4), transparent 70%), #0b1124; }
+#end2 .a { top: 500px; left: 0; right: 0; text-align: center; font-size: 120px; }
+#end2 .c { top: 680px; left: 60px; right: 60px; text-align: center; font-size: 72px; font-weight: 800; color: #fff; line-height: 1.12; }
+#end2 .d { top: 960px; left: 0; right: 0; text-align: center; } #end2 .d span { display: inline-block; font-size: 46px; font-weight: 800; color: #fff; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6); border-radius: 999px; padding: 18px 44px; }
+#end2 .e { top: 1120px; left: 0; right: 0; text-align: center; font-size: 56px; font-weight: 800; color: #c7d2fe; }
+#end2 .f { left: 430px; top: 1230px; }
+</style></head><body>
+<div id="stage"></div>
+<div id="cur" class="cursor abs" style="opacity:0"></div>
+<div id="flash" class="abs"></div>
+<script>
+const CH = (e, n) => `<div class="chan2"><b>#</b> ${e}┃${n}</div>`;
+const SRV = `<div class="srvL"><div class="sn">max's server ▾</div>
+  <div class="cat2">📌 INFO</div>${CH('📜', 'rules')}${CH('📣', 'announcements')}
+  <div class="grp" id="gC"><div class="cat2">💬 COMMUNITY</div><div class="cc">${CH('💬', 'general')}</div><div class="cc">${CH('😂', 'memes')}</div><div class="cc">${CH('🎬', 'clips')}</div><div class="cc">${CH('🎨', 'art')}</div><div class="cc">${CH('🤖', 'bot-spam')}</div></div>
+  <div class="cat2">🗑️ OLD STUFF</div>${CH('📦', 'old-chat')}
+  <div class="cat2">🔊 VOICE</div><div class="chan2">🔊 Lounge</div></div>`;
+const ROLES = `<div class="roles" id="roles"><div class="h2">ROLES</div>
+  <div class="r"><i style="background:#f87171"></i>Admin</div><div class="r" id="r2"><i style="background:#60a5fa"></i>Moderator</div><div class="r" id="r3"><i style="background:#34d399"></i>Member</div></div>`;
+const S1 = `<div class="sc" id="s1"><div class="rt"></div>${SRV}
+  <div class="dlg" id="dlg"><div class="t">Delete category?</div><div class="d">'💬 COMMUNITY' and its 5 channels will be gone. You can't undo this.</div><div class="b"><span>Cancel</span><span class="red" id="del">Delete</span></div></div>
+  <div class="void" id="void" style="opacity:0">👻 #general<br>no longer exists</div>${ROLES}</div>`;
+const S2 = `<div class="sc" id="s2" style="background:#0f172a"><div id="dwrap"></div></div>`;
+const S3 = `<div class="sc" id="s3"><div class="rt"></div>${SRV.replace('id="gC"', 'id="gC3"')}${ROLES.replace('id="roles"', 'id="roles3"')}
+  <div id="ok">✅ Backup restored<br><span style="font-size:26px;color:#bbf7d0">5 channels · roles · permissions</span></div>
+  <div id="vhs"><div class="lbl">◀◀ REWIND</div><div class="tc" id="tc">02:47:12</div><div class="bar" id="vbar"></div></div></div>`;
+$('#stage').innerHTML = sceneHTML({ ep: 1, hook: '', room: 'night', screensHTML: S1 + S2 + S3 });
+$('#tag span').textContent = 'BACKUPS · 2 AM';
+header();
+$('#dwrap').innerHTML = dashHTML({ id: 'dwin', open: ['SECURITY'], active: 'Backups', server: "max's server", icon: '🎮', members: '128 members',
+  body: `<div class="tb">💾 Backups</div>
+  <div class="cd"><div class="ct">🗂️ Your backups</div>
+    <div class="bk hl" id="b1"><span class="i">💾</span><div class="tx"><div class="a">Today, 00:10</div><div class="s">14 channels · 3 roles · permissions</div></div><span class="rs go2" id="rst">Restore</span></div>
+    <div class="bk"><span class="i">💾</span><div class="tx"><div class="a">Yesterday, 19:32</div><div class="s">Before "Build server"</div></div><span class="rs">Restore</span></div>
+    <div class="bk"><span class="i">💾</span><div class="tx"><div class="a">Dec 21, 18:05</div><div class="s">Before "Automod"</div></div><span class="rs">Restore</span></div>
+    <div class="note">Restores channels and roles in one click. Nothing else is touched.</div></div>
+  <span class="go">+ Make a backup</span>` });
+$('#dwin').style.cssText = 'left:90px;top:0;width:960px;height:740px;border-radius:0;';
+$('#cur').innerHTML = CURSOR_SVG;
+document.body.insertAdjacentHTML('beforeend', `<div id="end2" class="abs"><div class="abs a">💾</div><div class="abs c">Ever deleted the<br>wrong channel? 👇</div><div class="abs d"><span>Add Plair · Free</span></div><div class="abs e">plair.dev</div><div class="abs f" id="epip"></div></div>`);
+const setMax = setter('#max', personSVG);
+const setPip = makePip('#pip', 230), setEP = makePip('#epip', 220);
+function chanFall(sel, t, a) { // channels fall away one by one
+  $$(sel + ' .cc').forEach((c, i) => { const p = eIn(prog(t, a + i * 0.16, a + i * 0.16 + 0.4)); c.style.opacity = 1 - p; c.style.transform = `translate(${p * 60}px, ${p * 260}px) rotate(${p * 25}deg)`; });
+  const h = $(sel + ' .cat2'); const p = eIn(prog(t, a + 0.85, a + 1.2)); h.style.opacity = 1 - p; h.style.transform = `translateY(${p * 200}px)`;
+}
+window.seek = function (t) {
+  hookSeq(t, [[0, 'He deleted the<br>WRONG category 😱'], [4.4, 'Wait… backups? 💾'], [8.6, '◀◀ Rewind'], [11.8, 'Like it never happened ✨']], 15.6);
+  screens(t, [['#s1', -1, 4.4], ['#s2', 4.4, 8.6], ['#s3', 8.6, 99]]);
+  const ck = $('#clock'); ck.style.opacity = t < 15.6 ? 1 : 0; ck.textContent = t < 8.6 ? '🌙 02:47' : t < 11.8 ? '◀◀ 02:4' + (7 - Math.floor(prog(t, 8.6, 11.6) * 7)) : '🌙 02:49';
+  // s1: delete
+  $('#gC').classList.toggle('sel', t < 0.9);
+  $('#del').style.transform = t > 0.6 && t < 0.8 ? 'scale(0.9)' : '';
+  $('#dlg').style.opacity = 1 - prog(t, 0.8, 0.95);
+  chanFall('#gC', t, 1.0);
+  $('#void').style.opacity = prog(t, 2.3, 2.6);
+  [['#r2', 1.9], ['#r3', 2.1]].forEach(([s, a]) => { const e = $(s); e.style.opacity = 1 - 0.6 * prog(t, a, a + 0.2); e.style.textDecoration = t > a ? 'line-through' : 'none'; e.style.color = t > a ? '#f87171' : '#dbdee1'; });
+  // s3: rewind (reverse fall) then restored
+  const rw = prog(t, 8.8, 11.4); chanFall('#gC3', 2.2 - rw * 1.2, 1.0);
+  [['#roles3 #r2', 1.9], ['#roles3 #r3', 2.1]].forEach(([s, a]) => { const e = $(s); const tt = 2.2 - rw * 1.2 + 0.7; const d = tt > a; e.style.opacity = d ? 0.4 : 1; e.style.textDecoration = d ? 'line-through' : 'none'; e.style.color = d ? '#f87171' : '#dbdee1'; });
+  const v = $('#vhs'); v.style.opacity = t >= 8.6 && t < 11.7 ? 1 : 0;
+  $('#scrIn').style.transform = t >= 8.6 && t < 11.7 ? `scale(0.8) translateX(${Math.sin(t * 37) * 6}px) skewX(${Math.sin(t * 13) * 1.2}deg)` : 'scale(0.8)';
+  $('#scrIn').style.filter = t >= 8.6 && t < 11.7 ? 'saturate(1.6) contrast(1.15) hue-rotate(-8deg)' : '';
+  $('#vbar').style.top = (((t - 8.6) * 900) % 800 - 60) + 'px';
+  $('#tc').textContent = '02:4' + (7 - Math.floor(rw * 7)) + ':' + String(Math.floor((1 - rw) * 59)).padStart(2, '0');
+  $('#vhs .lbl').style.opacity = Math.floor(t * 3) % 2 ? 1 : 0.55;
+  const ok = $('#ok'); pop(ok, t, 11.9, { dy: 30 });
+  $('#flash').style.opacity = (1 - prog(t, 11.7, 12.1)) * (t >= 11.7 ? 0.5 : 0);
+  // dashboard cursor
+  const r = $('#rst').getBoundingClientRect(), k = eOut(prog(t, 6.6, 7.6));
+  const cu = $('#cur'); cu.style.opacity = Math.min(prog(t, 6.4, 6.6), 1 - prog(t, 8.3, 8.5));
+  cu.style.left = mix(560, r.left + r.width / 2, k) + 'px'; cu.style.top = mix(1000, r.top + r.height / 2, k) + 'px';
+  $('#rst').style.transform = t > 8.0 && t < 8.2 ? 'scale(0.9)' : '';
+  // characters
+  setMax({ mood: t < 0.9 ? 'idle' : t < 4.4 ? 'shock' : t < 11.8 ? 'stress' : 'happy' });
+  setPip(t < 1.0 ? 'idle' : t < 2.6 ? 'oops' : t < 6.4 ? 'think' : t < 11.8 ? 'point' : 'yay'); $('#pip').style.opacity = 1;
+  talk('#bm', t, [[0.2, 0.9, 'bye old stuff 🧹'], [1.6, 3.9, 'NOOO that was COMMUNITY 😱'], [12.6, 15.2, 'Pip you legend 🥹']]);
+  talk('#bp', t, [[3.0, 5.6, 'Relax. I have a backup 😌'], [9.0, 11.4, 'rewinding… ◀◀']]);
+  caps(t, [[0.3, 4.2, '2 AM. Max just deleted the wrong category.'], [4.5, 6.6, 'Good thing Plair keeps backups.'], [6.9, 8.6, 'One click on Restore.'], [12.0, 15.5, 'Everything is back. Channels, roles, all of it.']]);
+  const e = $('#end2'); e.style.opacity = prog(t, 15.7, 16.0);
+  pop($('#end2 .a'), t, 15.75, { dy: 0 }); pop($('#end2 .c'), t, 15.9); pop($('#end2 .d'), t, 16.1); pop($('#end2 .e'), t, 16.25); pop($('#epip'), t, 16.2, { dy: 80 });
+  setEP('yay');
+};
+window.seek(0);
+</script></body></html>

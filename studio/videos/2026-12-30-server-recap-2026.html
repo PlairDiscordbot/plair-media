@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../dash.js"></script><script src="../kit.js"></script>
+<style>
+#bars { left: 40px; right: 40px; top: 30px; display: flex; gap: 10px; z-index: 30; }
+#bars div { flex: 1; height: 10px; border-radius: 6px; background: rgba(255,255,255,.22); overflow: hidden; }
+#bars i { display: block; height: 100%; width: 0; background: #fff; }
+.logo { top: 64px; z-index: 31; }
+.sl { position: absolute; inset: 0; opacity: 0; }
+.sl .bg { position: absolute; inset: 0; }
+.sl .em { top: 330px; left: 0; right: 0; text-align: center; font-size: 170px; }
+.sl .lb { top: 540px; left: 0; right: 0; text-align: center; font-size: 56px; font-weight: 800; color: #c7d2fe; letter-spacing: 4px; }
+.sl .num { top: 620px; left: 0; right: 0; text-align: center; font-size: 230px; font-weight: 800; letter-spacing: -6px; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; }
+.sl .sm { top: 920px; left: 70px; right: 70px; text-align: center; font-size: 58px; font-weight: 800; color: #fff; line-height: 1.2; }
+#h0 { top: 380px; left: 50px; right: 50px; text-align: center; font-size: 110px; font-weight: 800; color: #fff; line-height: 1.05; letter-spacing: -3px; }
+#h0 .grad { display: inline-block; }
+#y0 { top: 800px; left: 0; right: 0; text-align: center; font-size: 300px; font-weight: 800; letter-spacing: -10px; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#chart { left: 150px; right: 150px; top: 960px; height: 300px; display: flex; align-items: flex-end; gap: 14px; }
+#chart div { flex: 1; border-radius: 10px 10px 0 0; background: rgba(129,140,248,.45); transform-origin: bottom; }
+#chart div.hi { background: linear-gradient(#38bdf8,#8b5cf6); box-shadow: 0 0 30px rgba(56,189,248,.5); }
+#chartl span { position: absolute; white-space: nowrap; }
+#chartl { left: 150px; width: 780px; top: 1275px; height: 40px; font-size: 28px; color: #94a3b8; font-weight: 800; }
+.row { left: 90px; right: 90px; height: 150px; border-radius: 30px; background: rgba(21,33,59,.92); border: 2px solid rgba(129,140,248,.4); display: flex; align-items: center; gap: 30px; padding: 0 40px; }
+.row .e { font-size: 80px; } .row .v { font-size: 84px; font-weight: 800; color: #fff; min-width: 270px; } .row .t { font-size: 40px; font-weight: 800; color: #cbd5e1; line-height: 1.15; }
+#rank { left: 190px; right: 190px; top: 560px; height: 600px; border-radius: 40px; background: linear-gradient(160deg,#4c1d95,#be185d); box-shadow: 0 30px 90px rgba(2,6,23,.6); }
+#rank .av { position: absolute; left: 230px; top: 60px; width: 240px; height: 240px; border-radius: 50%; background: #db2777; border: 10px solid #fff; font-size: 130px; font-weight: 800; color: #fff; display: flex; align-items: center; justify-content: center; }
+#rank .n { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 80px; font-weight: 800; color: #fff; }
+#rank .l { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font-size: 60px; font-weight: 800; color: #fde68a; }
+#rank .xb { position: absolute; left: 70px; right: 70px; top: 520px; height: 26px; border-radius: 13px; background: rgba(255,255,255,.25); overflow: hidden; }
+#rank .xb i { display: block; height: 100%; width: 0; background: #fde68a; }
+#dwrap { position: absolute; left: 40px; top: 400px; width: 1000px; height: 860px; }
+.tile { background: linear-gradient(#15213b,#111c33); border: 1px solid rgba(148,163,184,.14); border-radius: 18px; padding: 14px 16px; }
+.tile .k { font-size: 18px; color: #94a3b8; font-weight: 800; } .tile .vv { font-size: 40px; font-weight: 800; color: #fff; margin-top: 4px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.mini { height: 120px; display: flex; align-items: flex-end; gap: 6px; }
+.mini i { flex: 1; background: linear-gradient(#38bdf8,#6366f1); border-radius: 4px 4px 0 0; display: block; }
+#pip { left: 800px; top: 1300px; z-index: 25; }
+#bp { right: 60px; top: 1170px; z-index: 26; }
+#cap { left: 50px; right: 50px; top: 1560px; text-align: center; font-size: 50px; font-weight: 800; color: #fff; line-height: 1.2; z-index: 27; }
+#cap span { background: rgba(11,17,36,.82); padding: 8px 20px; border-radius: 16px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#end2 { inset: 0; opacity: 0; z-index: 40; background: radial-gradient(700px 700px at 50% 42%, rgba(99,102,241,.4), transparent 70%), #0b1124; }
+#end2 .a { top: 470px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 800; letter-spacing: 6px; color: #c7d2fe; }
+#end2 .b { top: 550px; left: 0; right: 0; text-align: center; font-size: 160px; font-weight: 800; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#end2 .c { top: 780px; left: 60px; right: 60px; text-align: center; font-size: 62px; font-weight: 800; color: #fff; line-height: 1.15; }
+#end2 .d { top: 1020px; left: 0; right: 0; text-align: center; } #end2 .d span { display: inline-block; font-size: 46px; font-weight: 800; color: #fff; background: linear-gradient(135deg,#38bdf8,#6366f1 55%,#8b5cf6); border-radius: 999px; padding: 18px 44px; }
+#end2 .e { top: 1180px; left: 0; right: 0; text-align: center; font-size: 56px; font-weight: 800; color: #c7d2fe; }
+#end2 .f { left: 430px; top: 1290px; }
+</style></head><body>
+<div id="bars" class="abs"></div>
+<div class="sl" id="s0"><div class="bg" style="background:radial-gradient(800px 700px at 50% 40%, rgba(99,102,241,.35), transparent 70%)"></div>
+  <div class="abs" id="h0">Max's server:<br><span class="grad">2026 in numbers</span> 📊</div><div class="abs" id="y0">2026</div></div>
+<div class="sl" id="s1"><div class="bg" style="background:radial-gradient(800px 700px at 50% 45%, rgba(56,189,248,.28), transparent 70%)"></div>
+  <div class="abs em">👥</div><div class="abs lb">MEMBERS</div><div class="abs num" id="n1">3</div><div class="abs sm" id="m1">started with 3 friends.<br>ended with 512.</div></div>
+<div class="sl" id="s2"><div class="bg" style="background:radial-gradient(800px 700px at 50% 45%, rgba(139,92,246,.32), transparent 70%)"></div>
+  <div class="abs em">💬</div><div class="abs lb">MESSAGES</div><div class="abs num" id="n2" style="font-size:200px">0</div><div class="abs sm" id="m2">That's a lot of "gg" 😅</div></div>
+<div class="sl" id="s3"><div class="bg" style="background:radial-gradient(800px 700px at 50% 45%, rgba(251,191,36,.18), transparent 70%)"></div>
+  <div class="abs em">⏰</div><div class="abs lb">BUSIEST HOUR</div><div class="abs num" id="n3">9 PM</div>
+  <div class="abs" id="chart"></div><div class="abs" id="chartl"><span style="left:0">1 PM</span><span style="left:260px">5 PM</span><span style="left:518px">9 PM</span><span style="left:700px">12 AM</span></div></div>
+<div class="sl" id="s4"><div class="bg" style="background:radial-gradient(800px 700px at 50% 45%, rgba(52,211,153,.2), transparent 70%)"></div>
+  <div class="abs em" style="top:300px">🛡️</div><div class="abs lb" style="top:500px">KEPT SAFE</div>
+  <div class="abs row" id="r1" style="top:620px"><span class="e">🧹</span><span class="v" id="n4">0</span><span class="t">spam messages<br>auto-deleted</span></div>
+  <div class="abs row" id="r2" style="top:800px"><span class="e">🔒</span><span class="v">1</span><span class="t">raid stopped<br>at 3 AM</span></div>
+  <div class="abs row" id="r3" style="top:980px"><span class="e">🎫</span><span class="v" id="n5">0</span><span class="t">tickets<br>answered</span></div></div>
+<div class="sl" id="s5"><div class="bg" style="background:radial-gradient(800px 700px at 50% 45%, rgba(236,72,153,.25), transparent 70%)"></div>
+  <div class="abs lb" style="top:440px">⭐ TOP CHATTER</div>
+  <div class="abs" id="rank"><div class="av">N</div><div class="n">nova</div><div class="l" id="lv">Level 1</div><div class="xb"><i id="xb"></i></div></div></div>
+<div class="sl" id="s6"><div class="bg" style="background:#0b1124"></div>
+  <div class="abs lb" style="top:300px;font-size:60px;letter-spacing:0;color:#fff">See yours at <span class="grad">plair.dev</span> 👀</div>
+  <div id="dwrap"></div><div class="cursor" id="cur" style="opacity:0"></div></div>
+<div class="abs" id="pip"></div>
+<div class="bubble" id="bp" style="opacity:0;font-size:42px"></div>
+<div class="abs" id="cap"></div>
+<div id="end2" class="abs"><div class="abs a">THANKS FOR 2026</div><div class="abs b">🎉 2027</div><div class="abs c">What was your server's<br>best moment this year? 👇</div><div class="abs d"><span>Add Plair · Free</span></div><div class="abs e">plair.dev</div><div class="abs f" id="epip"></div></div>
+<script>
+header();
+const SL = [0, 2.9, 5.4, 7.1, 8.9, 12.6, 15.2, 17.45];
+$('#bars').innerHTML = SL.slice(0, -1).map(() => '<div><i></i></div>').join('');
+const H = [20, 26, 30, 38, 46, 55, 66, 80, 100, 84, 62, 40];
+$('#chart').innerHTML = H.map((h, i) => `<div class="${h === 100 ? 'hi' : ''}" style="height:${h}%"></div>`).join('');
+$('#dwrap').innerHTML = dashHTML({ id: 'dwin', open: ['START'], active: 'Insights', server: "max's server", icon: '🎮', members: '512 members',
+  body: `<div class="tb">📊 Insights</div>
+  <div class="cd"><div class="chips"><span class="chip">7 days</span><span class="chip on" id="p30">30 days</span><span class="chip">90 days 💎</span></div></div>
+  <div class="tiles"><div class="tile"><div class="k">👥 Members</div><div class="vv">512</div></div><div class="tile"><div class="k">💬 Messages</div><div class="vv">6,904</div></div>
+  <div class="tile"><div class="k">🙋 Active members</div><div class="vv">188</div></div><div class="tile"><div class="k">🛡️ Mod actions</div><div class="vv">97</div></div></div>
+  <div class="cd"><div class="ct">Messages per day</div><div class="mini" id="mini">${Array.from({ length: 16 }, (_, i) => `<i style="height:${30 + ((i * 37) % 60) + i * 2}%"></i>`).join('')}</div></div>` });
+$('#dwin').style.cssText = 'left:0;top:0;width:1000px;height:860px;';
+$('#cur').innerHTML = CURSOR_SVG;
+const setPip = makePip('#pip', 230), setEP = makePip('#epip', 220);
+const fmt = (n) => n.toLocaleString('en-US');
+window.seek = function (t) {
+  // progress bars
+  $$('#bars i').forEach((b, i) => { b.style.width = (prog(t, SL[i], SL[i + 1]) * 100) + '%'; });
+  $('#bars').style.opacity = 1 - prog(t, 17.45, 17.6);
+  // slides (hard cut + quick zoom-in, like stories)
+  $$('.sl').forEach((s, i) => {
+    const on = t >= SL[i] && t < SL[i + 1];
+    s.style.opacity = on ? 1 : 0;
+    s.style.transform = `scale(${on ? mix(1.06, 1, eOut(prog(t, SL[i], SL[i] + 0.3))) : 1})`;
+  });
+  // s0
+  $('#y0').style.transform = `scale(${mix(1, 1.08, prog(t, 0, 2.9))})`;
+  // s1 members counter
+  const p1 = eOut(prog(t, 3.1, 4.6)); $('#n1').textContent = Math.round(3 + 509 * p1);
+  pop($('#m1'), t, 3.4, { dy: 30 });
+  // s2 messages
+  $('#n2').textContent = fmt(Math.round(48210 * eOut(prog(t, 5.5, 6.6))));
+  pop($('#m2'), t, 6.1, { dy: 30 });
+  // s3 chart
+  $$('#chart div').forEach((d, i) => { d.style.transform = `scaleY(${eOut(prog(t, 7.2 + i * 0.07, 7.6 + i * 0.07))})`; });
+  pop($('#n3'), t, 7.15, { dy: 0 });
+  // s4 rows
+  pop($('#r1'), t, 9.0, { dy: 40 }); pop($('#r2'), t, 9.9, { dy: 40 }); pop($('#r3'), t, 10.8, { dy: 40 });
+  $('#n4').textContent = fmt(Math.round(1204 * eOut(prog(t, 9.1, 10.1))));
+  $('#n5').textContent = Math.round(318 * eOut(prog(t, 10.9, 11.8)));
+  // s5 rank
+  pop($('#rank'), t, 12.65, { dy: 60 });
+  const lv = Math.max(1, Math.round(24 * eOut(prog(t, 13.0, 14.3)))); $('#lv').textContent = 'Level ' + lv;
+  $('#xb').style.width = (eOut(prog(t, 13.0, 14.3)) * 82) + '%';
+  // s6 dashboard + cursor clicking 30 days
+  pop($('#dwrap'), t, 15.25, { dy: 60, scale: false });
+  const c = $('#cur'); c.style.opacity = t > 15.6 && t < 17.45 ? 1 : 0;
+  const cp = eOut(prog(t, 15.6, 16.3)); c.style.left = mix(900, 645, cp) + 'px'; c.style.top = mix(1350, 735, cp) + 'px'; $('#p30').style.boxShadow = t > 16.3 ? '0 0 0 4px rgba(56,189,248,.6)' : 'none';
+  $$('#mini i').forEach((m, i) => { m.style.transform = `scaleY(${eOut(prog(t, 15.4 + i * 0.04, 15.8 + i * 0.04))})`; m.style.transformOrigin = 'bottom'; });
+  // pip
+  setPip(t < 2.9 ? 'hi' : t < 8.9 ? 'yay' : t < 12.6 ? 'point' : 'yay');
+  $('#pip').style.opacity = t < 17.45 ? 1 : 0;
+  const bounce = t >= 2.9 && t < 4.6 ? Math.abs(Math.sin(t * 7)) * -30 : 0; $('#pip').style.transform = `translateY(${bounce}px)`;
+  const B = [[0.5, 2.6, 'what a year 🥹'], [3.4, 5.2, 'we grew SO much'], [9.4, 12.3, 'i never slept 😤'], [13.6, 15.0, 'go nova!! 🎉']];
+  const cur = B.find(([a, b]) => t >= a - 0.05 && t <= b + 0.25);
+  if (cur) say('#bp', t, cur[0], cur[1], cur[2]); else $('#bp').style.opacity = 0;
+  // captions (narration text, for muted viewers)
+  caps(t, [[0.15, 2.9, "Max's server. 2026, in numbers."], [3.0, 5.4, '3 members became 512.'], [5.45, 8.85, '48,210 messages. Busiest at 9 PM.'],
+    [8.9, 12.6, '1,204 spam messages deleted. 1 raid stopped.'], [12.7, 15.2, 'Top chatter? Nova. Level 24.'], [15.3, 17.45, "See your server's year at plair.dev"]]);
+  // end card
+  $('#end2').style.opacity = prog(t, 17.45, 17.75);
+  pop($('#end2 .a'), t, 17.5); pop($('#end2 .b'), t, 17.6, { dy: 0 }); pop($('#end2 .c'), t, 17.8); pop($('#end2 .d'), t, 17.95); pop($('#end2 .e'), t, 18.1); pop($('#epip'), t, 18.05, { dy: 80 });
+  setEP('yay');
+};
+function caps(t, list) { const c = list.find(([a, b]) => t >= a && t < b); $('#cap').innerHTML = c ? `<span>${c[2]}</span>` : ''; }
+function say(sel, t, a, b, text) {
+  const el = $(sel); const p = prog(t, a, a + 0.2), q = prog(t, b, b + 0.2);
+  el.style.opacity = Math.min(1, p * 2) * (1 - q); el.style.transform = `scale(${mix(0.6, 1, eBack(p))})`;
+  el.textContent = [...text].slice(0, Math.max(1, Math.floor((t - a) * 40))).join('');
+}
+window.seek(0);
+</script></body></html>

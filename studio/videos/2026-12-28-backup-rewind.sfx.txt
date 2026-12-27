@@ -1,0 +1,6 @@
+sfx: pop@0.2:1 tick@0.4 enter@0.7 swoosh@0.85 tick@1.0 tick@1.16 tick@1.32 tick@1.48 tick@1.64 boing@1.05 pop@1.6:4 thud@1.9 glitch@1.95 glitch@2.15 pop@2.35:0 pop@3.0:5 swoosh@4.4 whoosh@6.6 enter@8.0 riser@8.1:0.5 glitch@8.6 whoosh@8.8 pop@9.0:3 swoosh@9.17 pop@9.58:1 pop@9.93:2 pop@10.27:3 pop@10.53:0 pop@10.62:4 pop@10.97:5 chime@11.75:2 pop@11.9:4 pop@12.6:2 riser@15.3:0.4 whoosh@15.7 sparkle@15.85 chime@15.95:4 boing@16.2
+narration (am_michael, speed 1.0, mixed with adelay+amix):
+@0.3 Two in the morning. Max just deleted the wrong category.
+@4.5 Good thing Plair keeps backups.
+@7.0 One click on restore.
+@12.0 And everything is back. Channels, roles, all of it.

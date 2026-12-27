@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<script src="../pip_core.js"></script><script src="../lib.js"></script><script src="../extra.js"></script><script src="../kit.js"></script><script src="../story.js"></script>
+<style>
+#hk { top: 170px; left: 30px; right: 30px; text-align: center; font-size: 80px; font-weight: 800; color: #fff; line-height: 1.06; letter-spacing: -2px; text-shadow: 0 8px 30px rgba(2,6,23,.7); z-index: 8; }
+.pan { left: 40px; right: 40px; border-radius: 36px; overflow: hidden; }
+#top { top: 390px; height: 540px; background: linear-gradient(160deg, rgba(153,27,27,.55), rgba(69,10,10,.75)); border: 4px solid #ef4444; box-shadow: 0 0 60px rgba(239,68,68,.25); }
+#bot { top: 975px; height: 545px; background: linear-gradient(160deg, rgba(79,70,229,.45), rgba(30,27,75,.85)); border: 4px solid #818cf8; box-shadow: 0 0 60px rgba(99,102,241,.3); }
+.lab { position: absolute; left: 28px; top: 22px; font-size: 28px; font-weight: 800; letter-spacing: 3px; padding: 6px 20px; border-radius: 999px; }
+#top .lab { color: #fecaca; background: rgba(239,68,68,.25); border: 2px solid #f87171; }
+#bot .lab { color: #e0e7ff; background: rgba(99,102,241,.3); border: 2px solid #a5b4fc; }
+#mav { position: absolute; left: 26px; top: 76px; width: 170px; height: 193px; }
+#mnm { position: absolute; left: 210px; top: 100px; font-size: 40px; font-weight: 800; color: #fff; }
+#mnm small { display: inline-block; font-size: 24px; background: #b45309; color: #fff; border-radius: 8px; padding: 3px 10px; margin-left: 10px; vertical-align: 6px; }
+#mst { position: absolute; left: 210px; top: 160px; font-size: 30px; color: #fecaca; font-weight: 800; }
+#cnt { position: absolute; right: 30px; top: 70px; text-align: center; }
+#cnt .l { font-size: 30px; letter-spacing: 4px; font-weight: 800; color: #fca5a5; }
+#cnt .n { font-size: 170px; font-weight: 800; color: #ef4444; line-height: 1; text-shadow: 0 0 40px rgba(239,68,68,.6); }
+#log { position: absolute; left: 26px; right: 26px; top: 278px; }
+.ll { font-size: 28px; font-weight: 800; color: #fee2e2; background: rgba(2,6,23,.45); border-radius: 12px; padding: 3px 16px; margin-bottom: 6px; white-space: nowrap; opacity: 0; display: flex; justify-content: space-between; }
+.ll .u { color: #86efac; display: none; }
+.ll.undo .w { text-decoration: line-through; opacity: .6; }
+.ll.undo .u { display: inline; }
+#stopped { left: 0; right: 0; top: 540px; text-align: center; z-index: 9; opacity: 0; }
+#stopped span { display: inline-block; color: #34d399; border-color: #34d399; }
+#vs { left: 460px; top: 893px; width: 160px; height: 120px; z-index: 6; display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 800; color: #fff; font-style: italic;
+  background: linear-gradient(135deg, #ef4444, #6366f1); border-radius: 30px; border: 5px solid #fff; box-shadow: 0 10px 40px rgba(2,6,23,.6); }
+#bar { position: absolute; left: 28px; right: 28px; top: 86px; }
+#bar .t { display: flex; justify-content: space-between; font-size: 30px; font-weight: 800; color: #e0e7ff; margin-bottom: 10px; }
+#bar .tr { height: 40px; border-radius: 999px; background: rgba(2,6,23,.6); border: 3px solid rgba(165,180,252,.6); overflow: hidden; }
+#bar .f { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #34d399, #38bdf8); }
+#pp { position: absolute; right: 30px; top: 315px; }
+#card { position: absolute; left: 28px; top: 290px; width: 600px; }
+.ac { position: absolute; left: 0; top: 0; width: 600px; border-radius: 22px; padding: 22px 26px; opacity: 0; }
+#al { background: rgba(127,29,29,.6); border: 3px solid #f87171; }
+#un { background: rgba(6,78,59,.6); border: 3px solid #34d399; }
+#cs { background: #2b2d31; border-left: 10px solid #6366f1; }
+.ac .h1 { font-size: 37px; font-weight: 800; color: #fff; }
+.ac .d1 { font-size: 30px; color: #e2e8f0; margin-top: 10px; line-height: 1.35; font-weight: 800; }
+#bp2 { right: 50px; top: 1172px; }
+#cap { top: 1545px; }
+#flash { inset: 0; background: #ef4444; opacity: 0; z-index: 4; pointer-events: none; }
+</style></head><body>
+<div id="flash" class="abs"></div>
+<div id="hk" class="abs"></div>
+<div id="top" class="abs pan"><div class="lab">🔨 ROGUE MOD</div>
+  <div id="mav"></div><div id="mnm">totally_legit_mod<small>MOD</small></div><div id="mst">"trust me bro" 😇</div>
+  <div id="cnt"><div class="l">BANS</div><div class="n">0</div></div>
+  <div id="log"></div>
+</div>
+<div id="stopped" class="abs"><span class="stamp">STOPPED</span></div>
+<div id="vs" class="abs">VS</div>
+<div id="bot" class="abs pan"><div class="lab">🛡️ PLAIR ANTI-NUKE</div>
+  <div id="bar"><div class="t"><span>👥 Server members</span><span id="mcount">128 / 128</span></div><div class="tr"><div class="f"></div></div></div>
+  <div id="card">
+    <div class="ac" id="al"><div class="h1">🚨 Mass bans detected</div><div class="d1">5 bans in 10 seconds<br>by one account</div></div>
+    <div class="ac" id="un"><div class="h1">↩️ Undoing bans…</div><div class="d1">Every banned member<br>gets unbanned</div></div>
+    <div class="ac" id="cs"><div class="h1">📁 Case #214 · Anti-nuke</div><div class="d1">totally_legit_mod<br>5 bans → undone ✅<br>Logged in #mod-logs</div></div>
+  </div>
+  <div id="pp"></div>
+</div>
+<div class="bub r pipb abs" id="bp2" style="opacity:0"></div>
+<div id="cap" class="abs"></div>
+<script>
+header();
+document.body.insertAdjacentHTML('beforeend', END_HTML);
+$('#end').style.zIndex = 30; $('#end .tag').innerHTML = 'Would your server survive this? 👇'; $('#end .tag').style.color = '#fff'; $('#end .tag').style.fontWeight = 800;
+const names = ['alex_gg', 'nova', 'pixelpete', 'mia.exe', 'sam_plays'];
+$('#log').innerHTML = names.map((n) => `<div class="ll"><span class="w">🔨 banned ${n}</span><span class="u">✅ unbanned</span></div>`).join('');
+const setM = setter('#mav', personSVG); const setPip = makePip('#pp', 200); const setEP = makePip('#endpip', 200);
+const BAN = [0.7, 1.35, 2.0, 2.6, 3.15];
+const UN = [7.0, 7.45, 7.9, 8.35, 8.8];
+window.seek = function (t) {
+  hookSeq2(t);
+  // bans
+  let bans = BAN.filter((b) => t >= b).length;
+  const undone = UN.filter((u) => t >= u).length;
+  const shown = Math.max(0, bans - undone);
+  $('#cnt .n').textContent = shown;
+  $('#cnt .n').style.color = t >= 8.8 ? '#34d399' : '#ef4444';
+  const lastB = BAN.filter((b) => t >= b).pop() ?? -9, lastU = UN.filter((u) => t >= u).pop() ?? -9;
+  const kick = Math.max(1 - prog(t, lastB, lastB + 0.25), 1 - prog(t, lastU, lastU + 0.25));
+  $('#cnt .n').style.transform = `scale(${1 + 0.25 * kick})`;
+  $$('.ll').forEach((el, i) => { pop(el, t, BAN[i], { d: 0.3, dy: -30, scale: false }); el.classList.toggle('undo', t >= UN[i]); });
+  $('#flash').style.opacity = BAN.reduce((m, b) => Math.max(m, 0.18 * (1 - prog(t, b, b + 0.2)) * (t >= b ? 1 : 0)), 0);
+  // members bar
+  const m = 128 - shown; $('#mcount').textContent = `${m} / 128`;
+  $('#bar .f').style.width = `${(m / 128) * 100 - (shown ? 12 * shown / 5 : 0)}%`;
+  $('#bar .f').style.background = shown >= 3 ? 'linear-gradient(90deg,#f87171,#fbbf24)' : 'linear-gradient(90deg,#34d399,#38bdf8)';
+  // mod
+  setM({ hoodie: '#b91c1c', hairCol: '#111827', mood: t < 3.7 ? 'smug' : t < 9.2 ? 'shock' : 'stress', phones: false });
+  $('#mst').textContent = t < 3.7 ? '"trust me bro" 😇' : t < 9.2 ? 'wait… what?! 😳' : 'busted. 💀';
+  // stamp
+  slam($('#stopped span'), t, 4.6, 6.6); $('#stopped').style.opacity = 1;
+  // cards
+  const show = (id, a, b) => { const e = $(id); const p = prog(t, a, a + 0.25), q = prog(t, b, b + 0.2); e.style.opacity = Math.min(p, 1 - q); e.style.transform = `translateX(${(1 - eOut(p)) * -60}px)`; };
+  show('#al', 3.6, 6.7); show('#un', 6.8, 9.6); show('#cs', 9.7, 99);
+  // pip
+  setPip(t < 3.6 ? 'sleep' : t < 4.4 ? 'oops' : t < 9.6 ? 'point' : 'yay');
+  const sh = t > 3.6 && t < 4.4 ? Math.sin(t * 60) * 8 : 0; $('#pp').style.transform = `translateX(${sh}px)`;
+  talk('#bp2', t, [[4.3, 6.6, 'not on my watch 😤'], [11.0, 14.0, 'everyone\'s back. 😌']]);
+  caps(t, [[0.1, 3.5, 'A trusted mod goes rogue…'], [3.6, 6.7, 'Anti-nuke counts the mass bans and stops it.'], [6.8, 9.6, 'Then it undoes every single one.'], [9.7, 14.3, 'Case logged. 128 / 128 members. 💪']]);
+  endCard(t, 14.4); setEP('point');
+};
+function hookSeq2(t) {
+  const seq = [[0, 'Your own mod is<br>banning everyone 😨'], [6.8, 'Plot twist: they all come back ↩️'], [9.7, '5 bans. 0 panic. 😌']];
+  let cur = seq[0]; for (const s of seq) if (t >= s[0]) cur = s;
+  const h = $('#hk'); if (h.dataset.k !== String(cur[0])) { h.innerHTML = cur[1]; h.dataset.k = cur[0]; }
+  const p = cur[0] === 0 ? 1 : prog(t, cur[0], cur[0] + 0.2);
+  h.style.opacity = p * (1 - prog(t, 14.2, 14.4));
+  h.style.transform = `scale(${mix(1.08, 1, eOut(cur[0] === 0 ? prog(t, 0, 0.3) : p))})`;
+}
+window.seek(0);
+</script></body></html>
